@@ -24,7 +24,8 @@ from export_formats import EXPORT_FILES, staged_update
 BBC_URL = "https://www.bbc.co.uk/sport/football/scores-fixtures"
 LEAGUES = {"Premier League": 1, "Championship": 2, "League One": 3, "League Two": 4}
 DIVISIONS = {1: "Premier League", 2: "EFL Championship", 3: "EFL League One", 4: "EFL League Two"}
-COLUMNS = ["Date", "Season", "HomeTeam", "AwayTeam", "Score", "hGoal", "aGoal", "Division", "Tier", "Result"]
+SOURCE_COLUMNS = ["Date", "Season", "HomeTeam", "AwayTeam", "Score", "hGoal", "aGoal", "Division", "Tier", "Result"]
+COLUMNS = [*SOURCE_COLUMNS, "Expunged"]
 FIXTURE_KEY = ["Season", "HomeTeam", "AwayTeam"]
 RESULTS_FILE = "EnglandLeagueResults.csv"
 RANKED_FILE = "EnglandLeagueResults_wRanks.csv"
@@ -63,7 +64,7 @@ def result_row(match_date, season, tier, home, away, home_goals, away_goals):
     h, a = goal_count(home_goals), goal_count(away_goals)
     return dict(zip(COLUMNS, [
         match_date.isoformat(), f"{season}/{season + 1}", home.strip(), away.strip(),
-        f"{h}-{a}", h, a, DIVISIONS[tier], tier, model.determine_match_result(h, a),
+        f"{h}-{a}", h, a, DIVISIONS[tier], tier, model.determine_match_result(h, a), 0,
     ]))
 
 
@@ -164,14 +165,14 @@ def reconcile_results(existing, incoming, source, allow_new):
                 problems.append(f"{description}: missing from database (source score {row['Score']})")
             continue
         differences = [f"{column}: database={previous[column]!r}, source={row[column]!r}"
-                       for column in COLUMNS if previous[column] != row[column]]
+                       for column in SOURCE_COLUMNS if previous[column] != row[column]]
         if differences:
             problems.append(f"{description}: " + "; ".join(differences))
     if problems:
         raise ValueError(f"{source} consistency check failed ({len(problems)} discrepancies):\n" + "\n".join(problems))
     if not additions:
         return existing.copy(), 0
-    updated = pd.concat([existing, pd.DataFrame(additions, columns=COLUMNS)], ignore_index=True)
+    updated = pd.concat([existing, pd.DataFrame(additions, columns=existing.columns)], ignore_index=True)
     updated = updated.sort_values(["Date", "Division"], kind="stable").reset_index(drop=True)
     return updated, len(additions)
 

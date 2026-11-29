@@ -13,7 +13,7 @@
 
 ## Overview
 
-This is a plain text database of all England football (soccer) league results from 1888 to 2026/11/28 (covering 212,948 matches).
+This is a plain text database of all England football (soccer) league results from 1888 to 2026/11/28 (covering 212,984 matches).
 
 The database is updated nightly for the top four tiers in English football: Premier League, EFL Championship, EFL League One and EFL League Two.
 
@@ -27,7 +27,7 @@ The same seven datasets are also available as [SQLite](sqlite/README.md) and [Pa
 
 | Dataset file | Contents | Detailed schema |
 | --- | --- | --- |
-| [`EnglandLeagueResults.csv`](EnglandLeagueResults.csv) | Match results from 1888 to 2026/11/28 (212,948 matches). | [View schema](#england-league-results) |
+| [`EnglandLeagueResults.csv`](EnglandLeagueResults.csv) | Match results from 1888 to 2026/11/28 (212,984 matches). | [View schema](#england-league-results) |
 | [`EnglandLeagueResults_wRanks.csv`](EnglandLeagueResults_wRanks.csv) | Match results with chronological team-strength ratings and pre-match probabilities. | [View schema](#england-league-results-with-team-strength-rankings) |
 | [`EnglandLeagueNames.csv`](EnglandLeagueNames.csv) | Division names, their active seasons and their tiers. | [View schema](#england-league-names) |
 | [`EnglishTeamPointDeductions.csv`](EnglishTeamPointDeductions.csv) | Points deductions and additions, effective dates and reasons. | [View schema](#english-team-point-deductions) |
@@ -55,12 +55,15 @@ A comma (",") delimited CSV file of English football league results, with the fo
 | Division | name of the division the match was played in (string) |
 | Tier | numerical representation of the tier which the match was from: 1, 2, 3 or 4, where "1" is the top tier (currently the Premier League) (integer) |
 | Result | the result "H" (home win), "A" (away win), "D" (draw) (string) |
+| Expunged | 1 if the result was removed from the official league standings, otherwise 0 (integer) |
+
+To reproduce official standings, use rows where `Expunged = 0`. Historical flags follow [Jon Sinclair’s list of expunged league matches](https://wfc.net/AllLeagues/Expunged.php).
 
 ### England League Results with team strength rankings
 
 **File:** [`EnglandLeagueResults_wRanks.csv`](EnglandLeagueResults_wRanks.csv)
 
-This file contains the same data as `EnglandLeagueResults.csv`, with chronological team-strength ratings and probabilities issued before each result. The `*_before` ratings are the previous posterior ratings; the probability columns also include the elapsed-time forecast step.
+This file contains the same data as `EnglandLeagueResults.csv`, with chronological team-strength ratings and probabilities issued before each result. The ratings use all matches played, including expunged results. The `*_before` ratings are the previous posterior ratings; the probability columns also include the elapsed-time forecast step.
 
 The database is a comma (",") delimited csv file with the following columns:
 
@@ -76,6 +79,7 @@ The database is a comma (",") delimited csv file with the following columns:
 | Division | name of the division the match was played in (string) |
 | Tier | numerical representation of the tier which the match was from: 1, 2, 3 or 4, where "1" is the top tier (currently the Premier League) (integer) |
 | Result | the result "H" (home win), "A" (away win), "D" (draw) (string) |
+| Expunged | 1 if the result was removed from the official league standings, otherwise 0 (integer) |
 | HomeRank_before | the ranking of the home team before the fixture was played (integer) |
 | AwayRank_before | the ranking of the away team before the fixture was played (integer) |
 | HomeRank_after | the ranking of the home team after the fixture was played (integer) |
@@ -164,7 +168,7 @@ It has the following columns:
 Team names can be confusing across such a long record. The notes below answer the most common questions I have received about the names used in the database:
 
 * [Accrington F.C.](https://en.wikipedia.org/wiki/Accrington_F.C.) is a different team to [Accrington Stanley](https://en.wikipedia.org/wiki/Accrington_Stanley_F.C.). Accrington F.C. were one of the founder members of the Football League, but were dissolved in 1896.
-* [Aldershot](https://en.wikipedia.org/wiki/Aldershot_F.C.) and [Aldershot Town](https://en.wikipedia.org/wiki/Aldershot_Town_F.C.) are listed as separate teams (Aldershot Town was formed in the spring of 1992 after the closure of Aldershot).
+* The original Aldershot folded on 25 March 1992. Aldershot Town was formed on 22 April 1992 and is recorded separately. [Aldershot Town club history](https://www.theshots.co.uk/club/history/)
 * Throughout the database we refer to [Arsenal](https://en.wikipedia.org/wiki/Arsenal_F.C.) not "Woolwich Arsenal" (from 1893-1914) nor "The Arsenal" (from April 1914 - November 1919).
 * [Brighton & Hove Albion](https://en.wikipedia.org/wiki/Brighton_%26_Hove_Albion_F.C.), [New Brighton Tower](https://en.wikipedia.org/wiki/New_Brighton_Tower_F.C.) and [New Brighton](https://en.wikipedia.org/wiki/New_Brighton_A.F.C.) are all different clubs. New Brighton Tower were in existence from 1896-1901 and whilst Brighton & Hove Albion were formed in 1901, the "spiritual" successor to New Brighton Tower, was New Brighton (1921-1983 and 1993-2012; originally formed by the relocation of [South Liverpool](https://en.wikipedia.org/wiki/South_Liverpool_F.C._(1890s)))
 * Burton [Swifts](https://en.wikipedia.org/wiki/Burton_Swifts_F.C.), [Wanderers](https://en.wikipedia.org/wiki/Burton_Wanderers_F.C.), [United](https://en.wikipedia.org/wiki/Burton_United_F.C.), [Town](https://en.wikipedia.org/wiki/Burton_Town_F.C.) and [Albion](https://en.wikipedia.org/wiki/Burton_Albion_F.C.) are all different teams. Burton Swifts joined with Wanderers to form Burton United in 1901, which in 1924 merged with Burton Town and in 1950 merged with the newly formed Burton Albion.

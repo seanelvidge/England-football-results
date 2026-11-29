@@ -232,6 +232,14 @@ class BBCUpdateTests(unittest.TestCase):
         self.assertEqual(added, 4)
         self.assertEqual(self.contents(), before)
 
+    def test_feed_overlap_preserves_expunged_results_and_defaults_new_results_to_zero(self):
+        existing = stored_results()
+        incoming = pd.concat([existing, updater.parse_bbc_results(LIVE_HTML, DAY)], ignore_index=True)
+        existing["Expunged"] = 1
+        updated, added = updater.reconcile_results(existing, incoming, "BBC", allow_new=True)
+        self.assertEqual(added, 4)
+        self.assertEqual(updated.Expunged.tolist(), [1, 0, 0, 0, 0])
+
     def test_bbc_score_correction_fails_without_touching_any_artifact(self):
         self.update()
         before = self.contents()

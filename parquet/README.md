@@ -27,7 +27,7 @@ The release's `data-manifest.json` records the exact CSV commit and SHA-256 chec
 | [`EnglishTeamActivePeriods.parquet`](https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglishTeamActivePeriods.parquet) | Club names, short names and periods of league participation. |
 | [`EnglishTeamNamePeriods.parquet`](https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglishTeamNamePeriods.parquet) | Historic club names, start and end dates, and notes. |
 
-Column names and row order match the CSVs. Goals, tiers, rankings and points adjustments use 64-bit integers; probabilities use 64-bit floating-point numbers. Other columns are UTF-8 strings, including dates (`YYYY-MM-DD`), seasons (`YYYY/YYYY`) and scores. Empty CSV fields become null values. No dataframe index column is added.
+Column names and row order match the CSVs. Goals, tiers, rankings, points adjustments and the `Expunged` flag use 64-bit integers; probabilities use 64-bit floating-point numbers. Other columns are UTF-8 strings, including dates (`YYYY-MM-DD`), seasons (`YYYY/YYYY`) and scores. Empty CSV fields become null values. No dataframe index column is added.
 
 Files use Parquet format version 2.6 and Zstandard compression. The file metadata includes `source_csv`, `source_sha256` and `export_version`, identifying the source CSV and exporter format.
 

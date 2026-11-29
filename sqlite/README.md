@@ -30,7 +30,7 @@ Table names match the CSV filenames without the `.csv` extension. Column names m
 | `EnglishTeamActivePeriods` | Club names, short names and periods of league participation. |
 | `EnglishTeamNamePeriods` | Historic club names, start and end dates, and notes. |
 
-Goals, tiers, rankings and points adjustments use SQLite `INTEGER`; probabilities use `REAL`. All other columns use `TEXT`, including dates (`YYYY-MM-DD`), seasons (`YYYY/YYYY`) and scores. Empty CSV fields become SQL `NULL`. Unicode names and notes are preserved.
+Goals, tiers, rankings, points adjustments and the `Expunged` flag use SQLite `INTEGER`; probabilities use `REAL`. All other columns use `TEXT`, including dates (`YYYY-MM-DD`), seasons (`YYYY/YYYY`) and scores. Empty CSV fields become SQL `NULL`. Unicode names and notes are preserved.
 
 Both match tables have indexes on `Date` and on `(Season, Tier, Date)`. No extra identifier column is added. Use `ORDER BY` when the order of your query results matters.
 

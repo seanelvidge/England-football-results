@@ -22,7 +22,7 @@ DATASETS = (
 SQLITE_FILE = "sqlite/EnglandFootball.sqlite"
 EXPORT_FILES = [SQLITE_FILE, *[f"parquet/{name}.parquet" for name in DATASETS]]
 INTEGER_COLUMNS = {
-    "Tier", "hGoal", "aGoal", "Pts_deducted", "HomeRank_before",
+    "Tier", "hGoal", "aGoal", "Expunged", "Pts_deducted", "HomeRank_before",
     "AwayRank_before", "HomeRank_after", "AwayRank_after",
 }
 REAL_COLUMNS = {"HomeWinProbability", "DrawProbability", "AwayWinProbability"}

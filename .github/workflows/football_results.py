@@ -167,9 +167,12 @@ def load_tmp_results_matches(
             continue
 
         match_date = EXCEL_EPOCH + dt.timedelta(days=float(row["Date"]))
+        season_year = season_start_year(match_date)
+        season = f"{season_year}/{season_year + 1}"
         normalized_names = normalize_team_names(
             pd.DataFrame(
                 [{
+                    "Season": season,
                     "HomeTeam": row["Home Team"],
                     "AwayTeam": row["Away Team"],
                 }]
@@ -181,7 +184,6 @@ def load_tmp_results_matches(
         home_goals, away_goals = parse_score(score_text)
 
         formatted_date = match_date.strftime("%Y-%m-%d")
-        season_year = season_start_year(match_date)
 
         row_key = (
             formatted_date,
@@ -196,7 +198,7 @@ def load_tmp_results_matches(
         rows_to_add.append(
             {
                 "Date": formatted_date,
-                "Season": f"{season_year}/{season_year + 1}",
+                "Season": season,
                 "HomeTeam": home_team,
                 "AwayTeam": away_team,
                 "Score": f"{home_goals}-{away_goals}",
@@ -209,6 +211,7 @@ def load_tmp_results_matches(
                 "Result": determine_match_result(
                     home_goals, away_goals
                 ),
+                "Expunged": 0,
             }
         )
         existing_keys.add(row_key)
@@ -264,14 +267,6 @@ def add_current_season(
         df_db = pd.concat([df_db, fallback_rows])
 
     df_db = normalize_team_names(df_db)
-
-    pre_1992 = df_db.index <= "1992"
-    df_db.loc[pre_1992, ["HomeTeam", "AwayTeam"]] = (
-        df_db.loc[
-            pre_1992,
-            ["HomeTeam", "AwayTeam"],
-        ].replace("Aldershot Town", "Aldershot")
-    )
 
     # Aliases can become identical only after normalization. Include Date in
     # deduplication so distinct matches with the same teams and score survive.
@@ -341,6 +336,7 @@ def append_latest_matches(
             )
             df_year["Season"] = f"{season}/{season + 1}"
             df_year["Tier"] = div + 1
+            df_year["Expunged"] = 0
 
             df_year["Division"] = {
                 0: "Premier League",
@@ -447,9 +443,12 @@ def normalize_team_names(df: pd.DataFrame) -> pd.DataFrame:
         "York": "York City",
     }
     df = df.copy()
-    for column in ["HomeTeam", "AwayTeam"]:
-        if column in df:
-            df[column] = df[column].replace(names_to_change, regex=False)
+    team_columns = [column for column in ["HomeTeam", "AwayTeam"] if column in df]
+    df[team_columns] = df[team_columns].replace(names_to_change, regex=False)
+    if "Season" in df:
+        # The original Aldershot played through March of the 1991/1992 season.
+        original_club = df["Season"] <= "1991/1992"
+        df.loc[original_club, team_columns] = df.loc[original_club, team_columns].replace("Aldershot Town", "Aldershot")
     return df
 
 
@@ -814,12 +813,15 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '| Division | name of the division the match was played in (string) |\n'
         '| Tier | numerical representation of the tier which the match was from: 1, 2, 3 or 4, where "1" is the top tier (currently the Premier League) (integer) |\n'
         '| Result | the result "H" (home win), "A" (away win), "D" (draw) (string) |\n'
+        '| Expunged | 1 if the result was removed from the official league standings, otherwise 0 (integer) |\n'
+        '\n'
+        'To reproduce official standings, use rows where `Expunged = 0`. Historical flags follow [Jon Sinclair’s list of expunged league matches](https://wfc.net/AllLeagues/Expunged.php).\n'
         '\n'
         '### England League Results with team strength rankings\n'
         '\n'
         '**File:** [`EnglandLeagueResults_wRanks.csv`](EnglandLeagueResults_wRanks.csv)\n'
         '\n'
-        'This file contains the same data as `EnglandLeagueResults.csv`, with chronological team-strength ratings and probabilities issued before each result. The `*_before` ratings are the previous posterior ratings; the probability columns also include the elapsed-time forecast step.\n'
+        'This file contains the same data as `EnglandLeagueResults.csv`, with chronological team-strength ratings and probabilities issued before each result. The ratings use all matches played, including expunged results. The `*_before` ratings are the previous posterior ratings; the probability columns also include the elapsed-time forecast step.\n'
         '\n'
         'The database is a comma (",") delimited csv file with the following columns:\n'
         '\n'
@@ -835,6 +837,7 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '| Division | name of the division the match was played in (string) |\n'
         '| Tier | numerical representation of the tier which the match was from: 1, 2, 3 or 4, where "1" is the top tier (currently the Premier League) (integer) |\n'
         '| Result | the result "H" (home win), "A" (away win), "D" (draw) (string) |\n'
+        '| Expunged | 1 if the result was removed from the official league standings, otherwise 0 (integer) |\n'
         '| HomeRank_before | the ranking of the home team before the fixture was played (integer) |\n'
         '| AwayRank_before | the ranking of the away team before the fixture was played (integer) |\n'
         '| HomeRank_after | the ranking of the home team after the fixture was played (integer) |\n'
@@ -923,7 +926,7 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         'Team names can be confusing across such a long record. The notes below answer the most common questions I have received about the names used in the database:\n'
         '\n'
         '* [Accrington F.C.](https://en.wikipedia.org/wiki/Accrington_F.C.) is a different team to [Accrington Stanley](https://en.wikipedia.org/wiki/Accrington_Stanley_F.C.). Accrington F.C. were one of the founder members of the Football League, but were dissolved in 1896.\n'
-        '* [Aldershot](https://en.wikipedia.org/wiki/Aldershot_F.C.) and [Aldershot Town](https://en.wikipedia.org/wiki/Aldershot_Town_F.C.) are listed as separate teams (Aldershot Town was formed in the spring of 1992 after the closure of Aldershot).\n'
+        '* The original Aldershot folded on 25 March 1992. Aldershot Town was formed on 22 April 1992 and is recorded separately. [Aldershot Town club history](https://www.theshots.co.uk/club/history/)\n'
         '* Throughout the database we refer to [Arsenal](https://en.wikipedia.org/wiki/Arsenal_F.C.) not "Woolwich Arsenal" (from 1893-1914) nor "The Arsenal" (from April 1914 - November 1919).\n'
         '* [Brighton & Hove Albion](https://en.wikipedia.org/wiki/Brighton_%26_Hove_Albion_F.C.), [New Brighton Tower](https://en.wikipedia.org/wiki/New_Brighton_Tower_F.C.) and [New Brighton](https://en.wikipedia.org/wiki/New_Brighton_A.F.C.) are all different clubs. New Brighton Tower were in existence from 1896-1901 and whilst Brighton & Hove Albion were formed in 1901, the "spiritual" successor to New Brighton Tower, was New Brighton (1921-1983 and 1993-2012; originally formed by the relocation of [South Liverpool](https://en.wikipedia.org/wiki/South_Liverpool_F.C._(1890s)))\n'
         '* Burton [Swifts](https://en.wikipedia.org/wiki/Burton_Swifts_F.C.), [Wanderers](https://en.wikipedia.org/wiki/Burton_Wanderers_F.C.), [United](https://en.wikipedia.org/wiki/Burton_United_F.C.), [Town](https://en.wikipedia.org/wiki/Burton_Town_F.C.) and [Albion](https://en.wikipedia.org/wiki/Burton_Albion_F.C.) are all different teams. Burton Swifts joined with Wanderers to form Burton United in 1901, which in 1924 merged with Burton Town and in 1950 merged with the newly formed Burton Albion.\n'

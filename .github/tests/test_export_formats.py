@@ -65,6 +65,7 @@ class ExportTests(unittest.TestCase):
             self.assertEqual(connection.execute('SELECT Pts_deducted, typeof(Pts_deducted) FROM EnglishTeamPointDeductions ORDER BY rowid LIMIT 1').fetchone(), (-2, "integer"))
             self.assertEqual(connection.execute('SELECT ShortName FROM EnglishTeamActivePeriods ORDER BY rowid LIMIT 1').fetchone(), ("NA",))
             self.assertEqual(connection.execute('SELECT typeof(Date), typeof(hGoal), typeof(HomeWinProbability) FROM EnglandLeagueResults_wRanks LIMIT 1').fetchone(), ("text", "integer", "real"))
+            self.assertEqual(connection.execute('SELECT typeof(Expunged) FROM EnglandLeagueResults LIMIT 1').fetchone(), ("integer",))
         for name in exports.DATASETS:
             table = pq.read_table(self.root / f"parquet/{name}.parquet")
             self.assertEqual(table.num_rows, 3)

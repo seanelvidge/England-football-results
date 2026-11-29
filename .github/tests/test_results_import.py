@@ -14,7 +14,7 @@ class ResultsImportTests(unittest.TestCase):
         frame = pd.DataFrame([dict(
             Date=date, Season="2026/2027", HomeTeam=home, AwayTeam=away,
             Score="3-2", hGoal=3, aGoal=2, Division="EFL League Two", Tier=4,
-            Result="H",
+            Result="H", Expunged=1,
         )])
         return frame.set_index(pd.to_datetime(frame.pop("Date")))
 
@@ -36,6 +36,7 @@ class ResultsImportTests(unittest.TestCase):
                 self.assertEqual(len(updated), 2)
                 self.assertEqual(updated.HomeTeam.tolist(), ["York City", "Rotherham United"])
                 self.assertEqual(updated.AwayTeam.tolist(), ["Bristol Rovers", "York City"])
+                self.assertEqual(updated.Expunged.tolist(), [1, 0])
                 repeated, count, _ = model.append_latest_matches(2026, updated)
                 self.assertEqual(count, 0)
                 pd.testing.assert_frame_equal(updated, repeated)
@@ -46,6 +47,14 @@ class ResultsImportTests(unittest.TestCase):
         with patch.object(model.requests, "get", return_value=empty):
             updated, _, _ = model.append_latest_matches(2026, fixtures)
         pd.testing.assert_frame_equal(updated, fixtures)
+
+    def test_aldershot_names_follow_the_season(self):
+        rows = pd.DataFrame([
+            dict(Date="1992-03-20", Season="1991/1992", HomeTeam="Cardiff City", AwayTeam="Aldershot"),
+            dict(Date="2008-08-09", Season="2008/2009", HomeTeam="Accrington Stanley", AwayTeam="Aldershot"),
+        ])
+        fixed = model.normalize_team_names(rows)
+        self.assertEqual(fixed.AwayTeam.tolist(), ["Aldershot", "Aldershot Town"])
 
     def test_fallback_compares_canonical_names_on_both_sides(self):
         with tempfile.TemporaryDirectory() as tmp:
