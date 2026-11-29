@@ -4513,7 +4513,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result
 1900-04-21,1899/1900,Burnley,Preston North End,0-1,0,1,Football League First Division,1,A
 1900-04-21,1899/1900,Burton Swifts,Arsenal,2-0,2,0,Football League Second Division,2,H
 1900-04-21,1899/1900,Walsall,Sheffield Wednesday,1-1,1,1,Football League Second Division,2,D
-1900-04-21,1899/1900,Port Vale,Lincoln City,2-0,2,0,Football League Second Division,2,H
+1900-04-21,1899/1900,Port Vale,Lincoln City,2-1,2,1,Football League Second Division,2,H
 1900-04-21,1899/1900,Middlesbrough,Manchester United,2-0,2,0,Football League Second Division,2,H
 1900-04-21,1899/1900,Luton Town,Birmingham City,1-2,1,2,Football League Second Division,2,A
 1900-04-21,1899/1900,Bolton Wanderers,Gainsborough Trinity,3-0,3,0,Football League Second Division,2,H
@@ -8243,7 +8243,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result
 1906-04-03,1905/1906,Everton,Stoke City,0-3,0,3,Football League First Division,1,A
 1906-04-04,1905/1906,Newcastle United,Sheffield United,2-1,2,1,Football League First Division,1,H
 1906-04-05,1905/1906,Grimsby Town,Barnsley,2-1,2,1,Football League Second Division,2,H
-1906-04-06,1905/1906,Burton United,Gainsborough Trinity,3-1,3,1,Football League Second Division,2,H
+1905-09-06,1905/1906,Burton United,Gainsborough Trinity,3-1,3,1,Football League Second Division,2,H
 1906-04-07,1905/1906,Sheffield Wednesday,Sunderland,3-3,3,3,Football League First Division,1,D
 1906-04-07,1905/1906,Preston North End,Notts County,4-1,4,1,Football League First Division,1,H
 1906-04-07,1905/1906,Nottingham Forest,Blackburn Rovers,1-2,1,2,Football League First Division,1,A
