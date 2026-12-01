@@ -1,43 +1,50 @@
 ﻿Season,Date,Team,Pts_deducted,Notes
-1889/1890,1889-11-09,Notts County,0,Fielded an ineligible player (Tinsley Lindley) in a match against Aston Villa on 1889-11-09. Point deduction overturned on appeal - instead financial penalty was increased.
-1890/1891,1890-09-21,Sunderland,2,Fielded an ineligible player (Ned Doig) in a match against West Bromwich Albion on 1890-09-20
-1926/1927,1927-03-26,Stockport County,2,Fielded an ineligible player (Joe Smith) in a match against Stoke City on 1927-03-19. Relevant registration paperwork was only recieved by Football League morning after transfer deadline day [1927-03-16])
+1889/1890,1889-12-02,Notts County,1,One point deducted and £5 fine imposed for fielding Tinsley Lindley against Aston Villa on 1889-11-09 before he had been registered for fourteen days.
+1889/1890,1889-12-27,Notts County,-1,The League restored the point deducted on 1889-12-02 for fielding Tinsley Lindley against Aston Villa and increased the fine to £30.
+1890/1891,1890-10-17,Sunderland,2,Fielded an ineligible player (Ned Doig) in a match against West Bromwich Albion on 1890-09-20
+1926/1927,1927-03-25,Stockport County,2,Fielded an ineligible player (Joe Smith) in a match against Stoke City on 1927-03-19. Relevant registration paperwork was only recieved by Football League morning after transfer deadline day [1927-03-16])
 1967/1968,1968-05-11,Peterborough United,19,Making illegal bonus payments outside of standard player contracts
 1973/1974,1974-04-03,Scunthorpe United,-2,Points added after Exeter cancelled (without permission) fixture (scheduled for 1974-04-02) due to injuries and illness
-1973/1974,1974-03-10,Newport County,1,Fielded an ineligible player (David Jenkins) in a match against Peterborough United on 1974-03-09
-1973/1974,1973-11-18,Preston North End,1,Fielded an ineligible player (David Carrick) in a match against Oxford United on 1973-11-17
+1973/1974,1974-03-28,Newport County,1,Fielded an ineligible player (David Jenkins) in a match against Peterborough United on 1974-03-09
+1973/1974,1973-12-21,Preston North End,1,Fielded an ineligible player (David Carrick) in a match against Oxford United on 1973-11-17
 1974/1975,1974-08-17,Aldershot,1,Fielded an ineligible player (John Sainty) in a match against Hereford United on 1974-08-17
 1981/1982,1982-03-14,Mansfield Town,2,Fielded an unregistered player (Colin Calderwood) in a match against Crewe Alexandra on 1982-03-13
-1981/1982,1982-02-10,Bristol Rovers,2,Fielded an unregistered player (Steve Bailey) in a match against Exeter City on 1982-02-09
+1981/1982,1982-02-10,Bristol Rovers,2,Fielded Steve Bailey at Newport County on 1982-03-16 before his registration as a professional reached the Football League.
 1982/1983,1983-01-17,Blackpool,2,Fielded an ineligible player (John Butler) in two League games and one League Cup game without his registration having been confirmed
-1987/1988,1987-09-25,Tranmere Rovers,2,Postponed match against Bolton (on 1987-09-24) without permission 
+1986/1987,1987-03-25,Swansea City,3,Three points deducted for postponing the 1987-03-03 away fixture at Rochdale without Football League permission after illness and injuries.
+1986/1987,1987-04-23,Swansea City,-3,Three points reinstated after the FA appeals board upheld Swansea City’s appeal against the deduction for the unfulfilled Rochdale fixture.
+1987/1988,1987-10-08,Tranmere Rovers,2,Failed to fulfil the home fixture against Bolton Wanderers on 1987-09-29 after a dispute over policing.
 1987/1988,1987-08-16,Halifax Town,1,Fielded an unregistered player against Darlington on 1987-08-15
+1987/1988,1987-10-22,Doncaster Rovers,2,Two points deducted for failing to fulfil the Third Division fixture at Chester City on 1987-10-10 after illness affected the Doncaster squad.
+1987/1988,1987-12-09,Doncaster Rovers,-2,Two points restored on appeal at York after the deduction for failing to fulfil the fixture at Chester City on 1987-10-10.
+1988/1989,1988-10-17,Tottenham Hotspur,2,Two points deducted for the postponement of the opening home fixture against Coventry City after police found White Hart Lane unsafe.
+1988/1989,1988-11-30,Tottenham Hotspur,-2,"Two points restored on appeal against the penalty for the postponed Coventry City fixture. A £15,000 fine replaced the points deduction."
 1990/1991,1990-11-12,Manchester United,1,Bringing the game into disrepute during fixture against Arsenal on 1990-10-20
 1990/1991,1990-11-12,Arsenal,2,Bringing the game into disrepute during fixture against Manchester United on 1990-10-20 (2 pts because of similar incident in previous season against Norwich [1989-11-04])
 1994/1995,1994-08-01,Tottenham Hotspur,0,Were given a 12-point penalty for making irregular payments to players. This was first reduced to a 6-point penalty and then completely overturned in December 1994 following appeals
-1996/1997,1996-12-09,Brighton & Hove Albion,2,Pitch invasion in match against Lincoln City (on 1996-10-01). Had a suspended 3-point deduction following pitch invastion in match against York City on 1996-04-27
+1996/1997,1996-12-09,Brighton & Hove Albion,2,Pitch invasion in match against Lincoln City (on 1996-10-01). Had a suspended 3-point deduction following pitch invasion in match against York City on 1996-04-27
 1996/1997,1997-01-14,Middlesbrough,3,Postponed match against Blackburn Rovers (scheduled for 1996-12-21) without permission due to large number of players injured or ill
-1997/1998,1997-08-01,Leyton Orient,3,Fielded suspended players (Mark Warren; Simon Clark; Stuart Hicks) [unsure of exact date of point deduction]
+1997/1998,1998-04-17,Leyton Orient,3,Fielded suspended players (Mark Warren; Simon Clark; Stuart Hicks)
 2000/2001,2001-05-03,Chesterfield,9,Financial irregularities
-2002/2003,2002-08-01,Boston United,4,Financial irregularities
+2002/2003,2002-08-10,Boston United,4,Financial irregularities
 2004/2005,2005-04-29,Cambridge United,10,Entered administration
 2004/2005,2004-12-03,Wrexham,10,Entered administration
 2005/2006,2006-05-25,Bury,1,Fielded an ineligible player (Colin Marrison; in a match against Lincoln City on 2006-04-15 after his loan deal had expired)
-2006/2007,2007-05-05,Boston United,10,Entered administration
-2006/2007,2006-08-01,Rotherham United,10,Entered administration
+2006/2007,2007-04-25,Boston United,10,Company voluntary arrangement
+2006/2007,2006-08-05,Rotherham United,10,Ten-point sporting sanction for agreeing a Company Voluntary Arrangement (CVA) with creditors.
 2006/2007,2007-05-04,Leeds United,10,Entered administration
 2007/2008,2007-08-03,Leeds United,15,Breach of financial rules
 2007/2008,2007-11-22,Luton Town,10,Entered administration
 2007/2008,2008-02-08,AFC Bournemouth,10,Entered administration
 2007/2008,2008-03-18,Rotherham United,10,Entered administration
-2008/2009,2008-08-01,Luton Town,20,Breach of insolvency rules (leaving administration without a Company Voluntary Agreement [CVA])
-2008/2009,2008-08-01,Luton Town,10,Misconduct for paying agents via a third party
-2008/2009,2008-08-07,Rotherham United,17,Breach of insolvency rules (leaving administration without a Company Voluntary Agreement [CVA])
-2008/2009,2008-08-08,AFC Bournemouth,17,Breach of insolvency rules (leaving administration without a Company Voluntary Agreement [CVA])
+2008/2009,2008-08-09,Luton Town,20,Breach of insolvency rules (leaving administration without a Company Voluntary Arrangement [CVA])
+2008/2009,2008-08-09,Luton Town,10,Misconduct for paying agents via a third party
+2008/2009,2008-08-07,Rotherham United,17,Breach of insolvency rules (leaving administration without a Company Voluntary Arrangement [CVA])
+2008/2009,2008-08-08,AFC Bournemouth,17,Breach of insolvency rules (leaving administration without a Company Voluntary Arrangement [CVA])
 2008/2009,2009-02-25,Darlington,10,Entered administration
 2008/2009,2009-04-30,Stockport County,10,Entered administration
 2008/2009,2009-06-01,Crystal Palace,1,Fielded an ineligible player (Rui Fonte; in a match against Sheffield United on 2009-05-03 whose youth loan paperwork had expired)
-2009/2010,2009-08-01,Southampton,10,Entered administration
+2009/2010,2009-08-07,Southampton,10,Parent company Southampton Leisure Holdings plc entered administration; the Football League treated the group as one economic entity
 2009/2010,2010-05-06,Hartlepool United,3,Fielded an ineligible player (Gary Liddle) in match against Brighton & Hove Albion on 2010-04-05 (should have been serving first of two-match suspension)
 2009/2010,2010-01-28,Crystal Palace,10,Entered administration
 2009/2010,2010-03-17,Portsmouth,9,Entered administration
@@ -48,41 +55,41 @@
 2011/2012,2012-03-09,Port Vale,10,Entered administration
 2012/2013,2013-04-20,Portsmouth,10,Breach of insolvency rules when coming out of administration (Company Voluntary Arrangement [CVA] not fully compliant with the Football League's Insolvency Policy)
 2012/2013,2013-03-28,Coventry City,10,Entered administration
-2013/2014,2013-08-02,Coventry City,10,Went into liquidation (exited administration without a Company Voluntary Arrangement [CVA])
+2013/2014,2013-08-02,Coventry City,10,Accepted a ten-point deduction as a condition of transferring the Football League share to Otium Entertainment Group after creditors rejected Coventry City Football Club Limited's proposed Company Voluntary Arrangement (CVA).
 2013/2014,2014-04-28,AFC Wimbledon,3,Fielded an ineligible player (Jake Nicholson) in match against Cheltenham on 2014-03-22 (the player's multiplicity contract expired on 2014-03-19 and had not been renewed due to the illness of a key member of the club's administrative staff)
 2014/2015,2015-04-24,Rotherham United,3,Fielded an ineligible player (Farrend Rawson) in match against Brighton on 2015-04-06 (a day after the players youth loan had expired)
 2015/2016,2016-07-01,Bury,3,Fielded an ineligible player (Callum Styles) in match against Southend United on 2016-05-08 due to late administrative registration paperwork.
 2018/2019,2019-03-22,Birmingham City,9,Breach of financial rules
 2018/2019,2019-05-03,Brentford,-3,Brentford awarded 3-points for a default 0-1 win after the match against Bolton scheduled for 2019-04-27 was called off after Bolton players refused to play over unpaid wages
-2019/2020,2019-08-01,Bury,12,Insolvency. The club were expelled from the Football League on 2019-08-27.
-2019/2020,2019-08-01,Bolton Wanderers,12,Entered administration
+2019/2020,2019-07-18,Bury,12,Insolvency. The club were expelled from the Football League on 2019-08-27.
+2019/2020,2019-08-02,Bolton Wanderers,12,Entered administration
 2019/2020,2019-12-19,Macclesfield Town,6,Failure to pay player wages and failure to fulfil fixture (against Crewe Alexandra)
 2019/2020,2020-03-17,Macclesfield Town,-2,6-point deduction from 2019-12-19 reduced to 4 points on appeal
 2019/2020,2020-05-07,Macclesfield Town,7,Failure to pay player wages and failure to fulfil fixture (against Plymouth Argyle)
 2019/2020,2020-06-19,Macclesfield Town,2,Failure to pay player wages
-2019/2020,2020-08-11,Macclesfield Town,4,Failure to pay player wages and failure to act with utmost good faith in respect of matters with the EFL and for breaching an order requriement direction or instruction of the league
+2019/2020,2020-08-11,Macclesfield Town,4,Failure to pay player wages and failure to act with utmost good faith in respect of matters with the EFL and for breaching an order requirement direction or instruction of the league
 2019/2020,2020-07-22,Wigan Athletic,12,Entered administration (points deduction applied at the end of the season)
-2020/2021,2020-08-01,Sheffield Wednesday,12,Breach of Profitability and Sustainability Rules
+2020/2021,2020-09-11,Sheffield Wednesday,12,Breach of Profitability and Sustainability Rules
 2020/2021,2020-11-04,Sheffield Wednesday,-6,12-point deduction from start of season reduced to 6 points following a decision from an Independent League Arbitration panel on appeal
 2021/2022,2021-09-22,Derby County,12,Entered administration
 2021/2022,2021-11-16,Derby County,9,Breach of EFL accounting rules
 2021/2022,2021-11-17,Reading,6,Breach of financial rules
-2022/2023,2023-04-04,Reading,6,Failure to follow league-opposed financial business plan
+2022/2023,2023-04-04,Reading,6,Failure to comply with the financial business plan agreed with the EFL
 2022/2023,2023-03-20,Wigan Athletic,3,Activation of suspended penalty from January 2023 for late wage payments in June July and October 2022
 2022/2023,2023-05-19,Wigan Athletic,3,Late payment of player wages in March 2023
 2023/2024,2023-11-17,Everton,10,Breach of profit and sustainability rules
 2023/2024,2024-02-26,Everton,-4,10-point deduction from 2023-11-17 reduced to 6 points on appeal
 2023/2024,2024-04-08,Everton,2,Breach of profit and sustainability rules
 2023/2024,2024-03-18,Nottingham Forest,4,Breach of profit and sustainability rules
-2023/2024,2023-08-01,Wigan Athletic,4,Late payment of player and staff wages in May 2023
-2023/2024,2023-08-01,Wigan Athletic,4,Breach of financial rules (missed deadline to deposit 125% of monthly wage bill)
+2023/2024,2023-08-04,Wigan Athletic,4,Late payment of player wages in May 2023
+2023/2024,2023-08-04,Wigan Athletic,4,Breach of financial rules (missed deadline to deposit 125% of monthly wage bill)
 2023/2024,2023-08-16,Reading,1,Late payment of player wages during 2022/2023 season
-2023/2024,2023-09-13,Reading,3,Late payment of player and staff wages
+2023/2024,2023-09-13,Reading,3,"Failure to fund the required wage deposit, activating a suspended three-point deduction"
 2023/2024,2024-02-27,Reading,2,Late HMRC payment
-2023/2024,2024-04-09,Morecambe,3,Late payment of player wages
-2024/2025,2024-08-01,Sheffield United,2,Default on payments to other clubs during 2022/2023 season
+2023/2024,2024-04-11,Morecambe,3,"Failure to replenish the wage deposit account, activating a suspended deduction for late payment of player wages"
+2024/2025,2024-08-09,Sheffield United,2,Default on payments to other clubs during 2022/2023 season
 2025/2026,2025-10-24,Sheffield Wednesday,12,Entered administration
 2025/2026,2025-12-01,Sheffield Wednesday,6,Multiple breaches of EFL Regulations relating to payment obligations
 2025/2026,2026-02-05,Leicester City,6,Breached the EFL's profit and sustainability rules during the 2023/2024 season
 2025/2026,2026-04-24,West Bromwich Albion,2,Breaking the EFL's profit and sustainability rules in the three seasons to 2024-25
-2026/2027,2026-08-01,Southampton,4,Multiple breaches of EFL Regulations related to the unauthorised filming of other Clubs' training
+2026/2027,2026-08-14,Southampton,4,Multiple breaches of EFL Regulations related to the unauthorised filming of other Clubs' training
