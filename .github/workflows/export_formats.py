@@ -15,9 +15,9 @@ import pyarrow.parquet as parquet
 
 
 DATASETS = (
-    "EnglandLeagueNames", "EnglandLeagueResults", "EnglandLeagueResults_wRanks",
-    "EnglishTeamActivePeriods", "EnglishTeamLogos", "EnglishTeamNamePeriods",
-    "EnglishTeamPointDeductions",
+    "League_Divisions", "League_Results", "League_Results_Rankings",
+    "Club_League_Participation", "Club_Logos_Colours", "Club_Name_History",
+    "Club_Points_Adjustments",
 )
 SQLITE_FILE = "sqlite/EnglandFootball.sqlite"
 EXPORT_FILES = [SQLITE_FILE, *[f"parquet/{name}.parquet" for name in DATASETS]]
@@ -64,10 +64,10 @@ def load_tables(root, overrides=None):
             b"source_csv": filename.encode(), b"source_sha256": sha256(path).encode(),
             b"export_version": b"1",
         })
-    results = tables["EnglandLeagueResults"]
-    ranked = tables["EnglandLeagueResults_wRanks"]
+    results = tables["League_Results"]
+    ranked = tables["League_Results_Rankings"]
     if not set(results.column_names).issubset(ranked.column_names) or not ranked.select(results.column_names).equals(results):
-        raise ValueError("Ranked results do not match EnglandLeagueResults.csv; update rankings before exporting")
+        raise ValueError("Ranked results do not match League_Results.csv; update rankings before exporting")
     return tables
 
 
@@ -98,7 +98,7 @@ def write_sqlite(path, tables):
             insert = f"INSERT INTO {quote_identifier(name)} VALUES ({', '.join('?' for _ in table.schema)})"
             for rows in row_batches(table):
                 connection.executemany(insert, rows)
-            if name in {"EnglandLeagueResults", "EnglandLeagueResults_wRanks"}:
+            if name in {"League_Results", "League_Results_Rankings"}:
                 connection.execute(f'CREATE INDEX {quote_identifier(name + "_season_tier_date")} ON {quote_identifier(name)} ("Season", "Tier", "Date")')
                 connection.execute(f'CREATE INDEX {quote_identifier(name + "_date")} ON {quote_identifier(name)} ("Date")')
             metadata = table.schema.metadata

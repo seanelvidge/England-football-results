@@ -5,6 +5,7 @@ from datetime import date
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -211,6 +212,15 @@ class BBCUpdateTests(unittest.TestCase):
     def update(self, html=LIVE_HTML, dry_run=False):
         with patch.object(updater, "download_text", return_value=html):
             return updater.update_bbc_results(self.root, DAY, DAY, dry_run=dry_run)
+
+    def test_readme_csv_links_match_the_repository(self):
+        self.update()
+        expected = {(path.name, path.name) for path in ROOT.glob("*.csv")}
+        for root in (ROOT, self.root):
+            with self.subTest(root=root):
+                readme = (root / "README.md").read_text(encoding="utf-8")
+                links = re.findall(r"\[`([^`]+)`\]\(([^)]+\.csv)\)", readme)
+                self.assertEqual(set(links), expected)
 
     def test_full_update_refreshes_rankings_and_is_byte_identical_on_repeat(self):
         result, added = self.update()

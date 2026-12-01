@@ -27,8 +27,8 @@ DIVISIONS = {1: "Premier League", 2: "EFL Championship", 3: "EFL League One", 4:
 SOURCE_COLUMNS = ["Date", "Season", "HomeTeam", "AwayTeam", "Score", "hGoal", "aGoal", "Division", "Tier", "Result"]
 COLUMNS = [*SOURCE_COLUMNS, "Expunged"]
 FIXTURE_KEY = ["Season", "HomeTeam", "AwayTeam"]
-RESULTS_FILE = "EnglandLeagueResults.csv"
-RANKED_FILE = "EnglandLeagueResults_wRanks.csv"
+RESULTS_FILE = "League_Results.csv"
+RANKED_FILE = "League_Results_Rankings.csv"
 STATE_FILE = ".github/rankings.csv"
 # Publish the state manifest last, matching the ranking writer's crash recovery.
 ARTIFACTS = [RESULTS_FILE, RANKED_FILE, STATE_FILE, ".github/football_model.json", "README.md", *EXPORT_FILES, STATE_FILE + ".meta.json"]

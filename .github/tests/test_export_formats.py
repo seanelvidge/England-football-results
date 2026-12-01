@@ -53,25 +53,25 @@ class ExportTests(unittest.TestCase):
 
     def test_all_datasets_preserve_types_nulls_unicode_and_notes(self):
         note = 'Comma, quoted "name"; café\nsecond line'
-        self.edit("EnglishTeamNamePeriods", lambda rows: rows[0].update(
+        self.edit("Club_Name_History", lambda rows: rows[0].update(
             Team="Café United", StartDate="", EndDate="", Notes=note))
-        self.edit("EnglishTeamPointDeductions", lambda rows: rows[0].update(Pts_deducted="-2"))
-        self.edit("EnglishTeamActivePeriods", lambda rows: rows[0].update(ShortName="NA"))
+        self.edit("Club_Points_Adjustments", lambda rows: rows[0].update(Pts_deducted="-2"))
+        self.edit("Club_League_Participation", lambda rows: rows[0].update(ShortName="NA"))
         exports.export_formats(self.root)
         exports.verify_exports(self.root)
         with closing(sqlite3.connect(self.root / exports.SQLITE_FILE)) as connection:
-            record = connection.execute('SELECT Team, StartDate, EndDate, Notes FROM EnglishTeamNamePeriods ORDER BY rowid LIMIT 1').fetchone()
+            record = connection.execute('SELECT Team, StartDate, EndDate, Notes FROM Club_Name_History ORDER BY rowid LIMIT 1').fetchone()
             self.assertEqual(record, ("Café United", None, None, note))
-            self.assertEqual(connection.execute('SELECT Pts_deducted, typeof(Pts_deducted) FROM EnglishTeamPointDeductions ORDER BY rowid LIMIT 1').fetchone(), (-2, "integer"))
-            self.assertEqual(connection.execute('SELECT ShortName FROM EnglishTeamActivePeriods ORDER BY rowid LIMIT 1').fetchone(), ("NA",))
-            self.assertEqual(connection.execute('SELECT typeof(Date), typeof(hGoal), typeof(HomeWinProbability) FROM EnglandLeagueResults_wRanks LIMIT 1').fetchone(), ("text", "integer", "real"))
-            self.assertEqual(connection.execute('SELECT typeof(Expunged) FROM EnglandLeagueResults LIMIT 1').fetchone(), ("integer",))
+            self.assertEqual(connection.execute('SELECT Pts_deducted, typeof(Pts_deducted) FROM Club_Points_Adjustments ORDER BY rowid LIMIT 1').fetchone(), (-2, "integer"))
+            self.assertEqual(connection.execute('SELECT ShortName FROM Club_League_Participation ORDER BY rowid LIMIT 1').fetchone(), ("NA",))
+            self.assertEqual(connection.execute('SELECT typeof(Date), typeof(hGoal), typeof(HomeWinProbability) FROM League_Results_Rankings LIMIT 1').fetchone(), ("text", "integer", "real"))
+            self.assertEqual(connection.execute('SELECT typeof(Expunged) FROM League_Results LIMIT 1').fetchone(), ("integer",))
         for name in exports.DATASETS:
             table = pq.read_table(self.root / f"parquet/{name}.parquet")
             self.assertEqual(table.num_rows, 3)
             self.assertNotIn("__index_level_0__", table.column_names)
             self.assertEqual(table.schema.metadata[b"source_sha256"].decode(), hashlib.sha256((self.root / f"{name}.csv").read_bytes()).hexdigest())
-        names = pq.read_table(self.root / "parquet/EnglishTeamNamePeriods.parquet")
+        names = pq.read_table(self.root / "parquet/Club_Name_History.parquet")
         self.assertEqual(names["Notes"][0].as_py(), note)
         self.assertIsNone(names["StartDate"][0].as_py())
         self.assertEqual(names.schema.field("StartDate").type, pa.string())
@@ -85,20 +85,20 @@ class ExportTests(unittest.TestCase):
     def test_reference_only_edit_refreshes_sqlite_and_affected_parquet(self):
         exports.export_formats(self.root)
         old = {name: (self.root / name).read_bytes() for name in exports.EXPORT_FILES}
-        self.edit("EnglishTeamLogos", lambda rows: rows[0].update(LogoURL="https://example.com/new.svg"))
+        self.edit("Club_Logos_Colours", lambda rows: rows[0].update(LogoURL="https://example.com/new.svg"))
         exports.export_formats(self.root)
         exports.verify_exports(self.root)
         changed = {name for name in old if old[name] != (self.root / name).read_bytes()}
-        self.assertEqual(changed, {exports.SQLITE_FILE, "parquet/EnglishTeamLogos.parquet"})
+        self.assertEqual(changed, {exports.SQLITE_FILE, "parquet/Club_Logos_Colours.parquet"})
 
     def test_deleted_rows_and_empty_reference_table_are_exported(self):
         exports.export_formats(self.root)
-        self.edit("EnglishTeamLogos", lambda rows: rows.pop())
-        self.edit("EnglishTeamNamePeriods", lambda rows: rows.clear())
+        self.edit("Club_Logos_Colours", lambda rows: rows.pop())
+        self.edit("Club_Name_History", lambda rows: rows.clear())
         exports.export_formats(self.root)
         exports.verify_exports(self.root)
-        self.assertEqual(pq.read_table(self.root / "parquet/EnglishTeamLogos.parquet").num_rows, 2)
-        self.assertEqual(pq.read_table(self.root / "parquet/EnglishTeamNamePeriods.parquet").num_rows, 0)
+        self.assertEqual(pq.read_table(self.root / "parquet/Club_Logos_Colours.parquet").num_rows, 2)
+        self.assertEqual(pq.read_table(self.root / "parquet/Club_Name_History.parquet").num_rows, 0)
 
     def test_failed_parquet_write_preserves_existing_exports(self):
         exports.export_formats(self.root)
@@ -109,13 +109,13 @@ class ExportTests(unittest.TestCase):
 
     def test_missing_csv_and_invalid_numeric_value_preserve_exports(self):
         exports.export_formats(self.root)
-        missing = self.root / "EnglishTeamLogos.csv"
+        missing = self.root / "Club_Logos_Colours.csv"
         missing.unlink()
         before = self.contents()
         with self.assertRaises(FileNotFoundError):
             exports.export_formats(self.root)
         self.assertEqual(before, self.contents())
-        self.edit("EnglandLeagueResults", lambda rows: rows[0].update(hGoal="bad"))
+        self.edit("League_Results", lambda rows: rows[0].update(hGoal="bad"))
         before = self.contents()
         with self.assertRaises(pa.ArrowInvalid):
             exports.export_formats(self.root)
@@ -123,7 +123,7 @@ class ExportTests(unittest.TestCase):
 
     def test_stale_rankings_are_rejected_before_any_exports_are_replaced(self):
         exports.export_formats(self.root)
-        self.edit("EnglandLeagueResults_wRanks", lambda rows: rows[0].update(Score="9-9"))
+        self.edit("League_Results_Rankings", lambda rows: rows[0].update(Score="9-9"))
         before = self.contents()
         with self.assertRaisesRegex(ValueError, "Ranked results do not match"):
             exports.export_formats(self.root)
@@ -132,13 +132,13 @@ class ExportTests(unittest.TestCase):
     def test_check_detects_sqlite_data_corruption_even_with_matching_source_hash(self):
         exports.export_formats(self.root)
         with closing(sqlite3.connect(self.root / exports.SQLITE_FILE)) as connection, connection:
-            connection.execute("UPDATE EnglandLeagueResults SET Score = '9-9' WHERE rowid = 1")
+            connection.execute("UPDATE League_Results SET Score = '9-9' WHERE rowid = 1")
         with self.assertRaisesRegex(ValueError, "SQLite values differ"):
             exports.verify_exports(self.root)
 
     def test_check_detects_parquet_data_corruption(self):
         exports.export_formats(self.root)
-        path = self.root / "parquet/EnglishTeamPointDeductions.parquet"
+        path = self.root / "parquet/Club_Points_Adjustments.parquet"
         table = pq.read_table(path)
         index = table.schema.get_field_index("Pts_deducted")
         table = table.set_column(index, table.schema.field(index), pa.array([99, 99, 99], type=pa.int64()))
@@ -155,15 +155,15 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(before, self.contents())
 
     def test_rankings_only_command_updates_all_formats(self):
-        original_csv = (self.root / "EnglandLeagueResults.csv").read_bytes()
+        original_csv = (self.root / "League_Results.csv").read_bytes()
         with patch.object(sys, "argv", ["football_results.py", "--root-dir", str(self.root), "--rankings-only"]):
             model.main()
         exports.verify_exports(self.root)
-        self.assertEqual((self.root / "EnglandLeagueResults.csv").read_bytes(), original_csv)
+        self.assertEqual((self.root / "League_Results.csv").read_bytes(), original_csv)
         self.assertTrue((self.root / ".github/football_model.json").is_file())
 
     def test_legacy_results_command_adds_matches_in_all_formats(self):
-        rows = pd.read_csv(self.root / "EnglandLeagueResults.csv")
+        rows = pd.read_csv(self.root / "League_Results.csv")
         new_match = rows.iloc[:1].copy()
         new_match.loc[:, ["Date", "Season", "Division"]] = ["2026-10-31", "2026/2027", "Premier League"]
         updated = pd.concat([rows, new_match], ignore_index=True)
@@ -172,12 +172,12 @@ class ExportTests(unittest.TestCase):
             model.main()
         exports.verify_exports(self.root)
         with closing(sqlite3.connect(self.root / exports.SQLITE_FILE)) as connection:
-            self.assertEqual(connection.execute("SELECT COUNT(*) FROM EnglandLeagueResults").fetchone(), (4,))
-        self.assertEqual(pq.read_table(self.root / "parquet/EnglandLeagueResults_wRanks.parquet").num_rows, 4)
+            self.assertEqual(connection.execute("SELECT COUNT(*) FROM League_Results").fetchone(), (4,))
+        self.assertEqual(pq.read_table(self.root / "parquet/League_Results_Rankings.parquet").num_rows, 4)
 
     def test_custom_relative_csv_paths_are_supported(self):
         (self.root / "custom").mkdir()
-        overrides = {"EnglandLeagueResults": "custom/results.csv", "EnglandLeagueResults_wRanks": "custom/ranked.csv"}
+        overrides = {"League_Results": "custom/results.csv", "League_Results_Rankings": "custom/ranked.csv"}
         for name, destination in overrides.items():
             (self.root / f"{name}.csv").rename(self.root / destination)
         with patch.object(sys, "argv", ["football_results.py", "--root-dir", str(self.root), "--rankings-only",

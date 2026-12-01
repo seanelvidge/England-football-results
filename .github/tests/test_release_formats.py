@@ -90,7 +90,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(set(manifest["assets"]), set(releases.ASSETS))
 
     def test_uncommitted_and_staged_csv_changes_block_publication(self):
-        path = self.root / "EnglishTeamLogos.csv"
+        path = self.root / "Club_Logos_Colours.csv"
         path.write_bytes(path.read_bytes() + b"\n")
         with self.assertRaises(subprocess.CalledProcessError):
             releases.prepare_release(self.root, self.remote)
@@ -112,7 +112,7 @@ class ReleaseTests(unittest.TestCase):
         command.assert_not_called()
 
     def test_wrong_csv_snapshot_and_commit_are_rejected(self):
-        self.edit_manifest(lambda m: m["csv_sources"].update({"EnglandLeagueResults.csv": "wrong"}))
+        self.edit_manifest(lambda m: m["csv_sources"].update({"League_Results.csv": "wrong"}))
         with patch.object(releases, "run", side_effect=self.gh), self.assertRaisesRegex(ValueError, "CSV snapshot"):
             releases.check_release(self.root, "example/repo", self.info())
         self.edit_manifest(lambda m: m.update(commit="0" * 40))
@@ -130,7 +130,7 @@ class ReleaseTests(unittest.TestCase):
         connection = sqlite3.connect(path)
         try:
             with connection:
-                connection.execute("UPDATE EnglandLeagueResults SET Score = '9-9' WHERE rowid = 1")
+                connection.execute("UPDATE League_Results SET Score = '9-9' WHERE rowid = 1")
         finally:
             connection.close()
         self.edit_manifest(lambda m: m["assets"][path.name].update(sha256=exports.sha256(path)))

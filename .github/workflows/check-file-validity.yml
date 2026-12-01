@@ -3,7 +3,7 @@ name: Check File Validity
 on:
   push:
     paths:
-      - EnglandLeagueResults.csv
+      - League_Results.csv
   workflow_dispatch:
 
 jobs:
@@ -13,9 +13,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Check EnglandLeagueResults.csv
+      - name: Check League_Results.csv
         run: |
-          FILE="EnglandLeagueResults.csv"
+          FILE="League_Results.csv"
           if [ ! -s "$FILE" ]; then
             echo "$FILE is empty."
             exit 1

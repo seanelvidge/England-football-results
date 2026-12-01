@@ -19,27 +19,27 @@ The database is updated nightly for the top four tiers in English football: Prem
 
 The seven CSV files cover match results, team-strength ratings, division names, points deductions and additions, club logos and colours, periods of league participation and historic name changes of clubs.
 
+## Getting the data
+
+Open a CSV from the index below, or download the SQLite database and Parquet files from the [latest data release](https://github.com/seanelvidge/England-football-results/releases/latest). For example, `League_Results.csv` is available as the `League_Results` table in SQLite and as `League_Results.parquet`.
+
 ## Dataset index
-
-Each file link opens the CSV in this repository. The schema links jump to its documentation below.
-
-The same seven datasets are also available as [SQLite](sqlite/README.md) and [Parquet](parquet/README.md) release downloads, with usage examples in each folder.
 
 | Dataset file | Contents | Detailed schema |
 | --- | --- | --- |
-| [`EnglandLeagueResults.csv`](EnglandLeagueResults.csv) | Match results from 1888 to 2026/11/28 (212,984 matches). | [View schema](#england-league-results) |
-| [`EnglandLeagueResults_wRanks.csv`](EnglandLeagueResults_wRanks.csv) | Match results with chronological team-strength ratings and pre-match probabilities. | [View schema](#england-league-results-with-team-strength-rankings) |
-| [`EnglandLeagueNames.csv`](EnglandLeagueNames.csv) | Division names, their active seasons and their tiers. | [View schema](#england-league-names) |
-| [`EnglishTeamPointDeductions.csv`](EnglishTeamPointDeductions.csv) | Points deductions and additions, effective dates and reasons. | [View schema](#english-team-point-deductions) |
-| [`EnglishTeamLogos.csv`](EnglishTeamLogos.csv) | Club logos/crests and primary and secondary club colours. | [View schema](#english-team-logos) |
-| [`EnglishTeamActivePeriods.csv`](EnglishTeamActivePeriods.csv) | Club participation periods in the top four tiers, with short team names. | [View schema](#english-team-active-years) |
-| [`EnglishTeamNamePeriods.csv`](EnglishTeamNamePeriods.csv) | Historical club name changes with dates and notes. | [View schema](#english-team-names) |
+| [`League_Results.csv`](League_Results.csv) | Match results from 1888 to 2026/11/28 (212,984 matches). | [View schema](#england-league-results) |
+| [`League_Results_Rankings.csv`](League_Results_Rankings.csv) | Match results with chronological team-strength ratings and pre-match probabilities. | [View schema](#england-league-results-with-team-strength-rankings) |
+| [`League_Divisions.csv`](League_Divisions.csv) | Division names, their active seasons and their tiers. | [View schema](#england-league-names) |
+| [`Club_Points_Adjustments.csv`](Club_Points_Adjustments.csv) | Points deductions and additions, effective dates and reasons. | [View schema](#english-team-point-deductions) |
+| [`Club_Logos_Colours.csv`](Club_Logos_Colours.csv) | Club logos/crests and primary and secondary club colours. | [View schema](#english-team-logos) |
+| [`Club_League_Participation.csv`](Club_League_Participation.csv) | Club participation periods in the top four tiers, with short team names. | [View schema](#english-team-active-years) |
+| [`Club_Name_History.csv`](Club_Name_History.csv) | Historical club name changes with dates and notes. | [View schema](#english-team-names) |
 
 ## Detailed schemas
 
 ### England League Results
 
-**File:** [`EnglandLeagueResults.csv`](EnglandLeagueResults.csv)
+**File:** [`League_Results.csv`](League_Results.csv)
 
 A comma (",") delimited CSV file of English football league results, with the following columns:
 
@@ -61,9 +61,9 @@ To reproduce official standings, use rows where `Expunged = 0`. Historical flags
 
 ### England League Results with team strength rankings
 
-**File:** [`EnglandLeagueResults_wRanks.csv`](EnglandLeagueResults_wRanks.csv)
+**File:** [`League_Results_Rankings.csv`](League_Results_Rankings.csv)
 
-This file contains the same data as `EnglandLeagueResults.csv`, with chronological team-strength ratings and probabilities issued before each result. The ratings use all matches played, including expunged results. The `*_before` ratings are the previous posterior ratings; the probability columns also include the elapsed-time forecast step.
+This file contains the same data as `League_Results.csv`, with chronological team-strength ratings and probabilities issued before each result. The ratings use all matches played, including expunged results. The `*_before` ratings are the previous posterior ratings; the probability columns also include the elapsed-time forecast step.
 
 The database is a comma (",") delimited csv file with the following columns:
 
@@ -90,7 +90,7 @@ The database is a comma (",") delimited csv file with the following columns:
 
 ### England League Names
 
-**File:** [`EnglandLeagueNames.csv`](EnglandLeagueNames.csv)
+**File:** [`League_Divisions.csv`](League_Divisions.csv)
 
 A comma (",") delimited csv file of the names of the English football divisions and the years they were active. It has the following columns:
 
@@ -102,7 +102,7 @@ A comma (",") delimited csv file of the names of the English football divisions 
 
 ### English Team Point Deductions
 
-**File:** [`EnglishTeamPointDeductions.csv`](EnglishTeamPointDeductions.csv)
+**File:** [`Club_Points_Adjustments.csv`](Club_Points_Adjustments.csv)
 
 A comma (",") delimited csv file of all point deductions (and in two cases, additions), with reasoning, applied to English football league teams.
 
@@ -120,7 +120,7 @@ This information is nicely presented by Jon Sinclair on [wfc.net](https://wfc.ne
 
 ### English Team Logos
 
-**File:** [`EnglishTeamLogos.csv`](EnglishTeamLogos.csv)
+**File:** [`Club_Logos_Colours.csv`](Club_Logos_Colours.csv)
 
 A comma (",") delimited csv file of all (known) English football league team logos/crests. The primary and secondary club colours are also included, these are not necessarily the same colours as the logo/crest. Where this should be white, a slightly off white colour (#808080) is used.
 
@@ -128,14 +128,14 @@ It has the following columns:
 
 | Column | Details |
 | ------ | ------- |
-| Team Name | the English football league team name (matching the names in EnglandLeagueResults.csv) |
+| Team Name | the English football league team name (matching the names in League_Results.csv) |
 | URL | the link to image (png or svg), usually on Wikipedia |
 | PriColour | the primary club colour as a Hex colour code |
 | SecColour | the secondary club colour as a Hex colour code |
 
 ### English Team Active Years
 
-**File:** [`EnglishTeamActivePeriods.csv`](EnglishTeamActivePeriods.csv)
+**File:** [`Club_League_Participation.csv`](Club_League_Participation.csv)
 
 A comma (",") delimited csv file of the periods which each club, which appears at least once in the database, was active within the top four tiers of English football (Premier League and English Football League). Breaks in appearances in these divisions are separated by a semicolon (";").
 
@@ -143,13 +143,13 @@ It has the following columns:
 
 | Column | Details |
 | ------ | ------- |
-| Team | the English football league team name (matching the names in EnglandLeagueResults.csv) |
+| Team | the English football league team name (matching the names in League_Results.csv) |
 | ShortName | the short form name of the team (if they have one). E.g. "West Ham United" becomes "West Ham", "Manchester City" becomes "Man City" |
 | Years | semicolon delimited list of active years, e.g. of the form YYYY-YYYY; YYYY-YYYY; YYYY-present. YYYY represents the initial year of that season, e.g. a club appearing in the top 4 tiers in the 1991/1992 season, leaving in 1995/1996 and then coming back from 2004 to present day would be: 1991-1995; 2004-present |
 
 ### English Team Names
 
-**File:** [`EnglishTeamNamePeriods.csv`](EnglishTeamNamePeriods.csv)
+**File:** [`Club_Name_History.csv`](Club_Name_History.csv)
 
 A comma (",") delimited csv file of the changing names of Football League clubs.
 
@@ -157,7 +157,7 @@ It has the following columns:
 
 | Column | Details |
 | ------ | ------- |
-| Team | the English football league team name used throughout the database (e.g. matching the names in EnglandLeagueResults.csv) |
+| Team | the English football league team name used throughout the database (e.g. matching the names in League_Results.csv) |
 | Name | a historic version of the team name (if they have one), e.g. "Arsenal" have been "Dial Square", "Royal Arsneal", "Woolwich Arsneal" and "The Arsenal". |
 | StartDate | the date that the `Name` was used from, if the exact month and year are unknown it is set to Jan 1st of the year, format is YYYY-MM-DD |
 | EndDate | the date that the `Name` was no longer used, if the exact month and year are unknown it is set to Dec 31st of the year, format is YYYY-MM-DD, if this is blank then the name is still used |

@@ -21,7 +21,7 @@ Use [git-filter-repo](https://github.com/newren/git-filter-repo) to remove these
 - `sqlite/*.sqlite` and `parquet/*.parquet`
 - `.github/rankings.csv` and `.github/rankings.csv.meta.json`
 - `.github/rankings.p` and `.github/workflows/rankings.p`
-- `EnglandLeagueResults.csv` and `EnglandLeagueResults_wRanks.csv`
+- `EnglandLeagueResults.csv` and `EnglandLeagueResults_wRanks.csv` (now `League_Results.csv` and `League_Results_Rankings.csv`)
 - `experimental/EnglandLeagueResults_wRanks.csv`
 
 Restore the current results CSVs in a final commit alongside the workflow changes. Keep the smaller reference CSV histories, code, documentation, authorship and commit messages. Commits made empty by filtering can disappear, and retained commits receive new IDs when their content or ancestors change. Earlier commits will no longer contain the removed datasets, so they cannot reproduce historical database snapshots by themselves.
