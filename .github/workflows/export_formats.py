@@ -1,11 +1,10 @@
 """Build and verify SQLite and Parquet copies of the seven public CSV datasets."""
 import argparse
-from contextlib import closing, contextmanager
+from contextlib import closing
 import csv
 import hashlib
 import os
 from pathlib import Path
-import shutil
 import sqlite3
 import tempfile
 
@@ -139,7 +138,6 @@ def verify_exports(root, tables=None, overrides=None):
 
 
 def publish_files(stage, root, files):
-    # The workflow commits CSVs and publishes a release after this step succeeds.
     # Each file replacement is atomic; all conversion/validation happens first.
     for name in files:
         destination = Path(root) / name
@@ -162,29 +160,6 @@ def export_formats(root, overrides=None):
         verify_exports(stage, tables)
         publish_files(stage, root, EXPORT_FILES)
     print(f"Exported and verified {len(tables)} CSV datasets as SQLite and Parquet.")
-
-
-@contextmanager
-def staged_update(root, artifacts, overrides=None):
-    """Publish updated CSVs, rankings and exports only after a successful build."""
-    root = Path(root)
-    sources = csv_sources(overrides)
-    for name in artifacts:
-        if Path(name).is_absolute() or ".." in Path(name).parts:
-            raise ValueError("Artifact paths must be relative to the repository root")
-    (root / ".github").mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".update-", dir=root / ".github") as temporary:
-        stage = Path(temporary)
-        # Copy all reference CSVs as well as the mutable artifacts. The legacy
-        # importer also needs its optional spreadsheet fallback in the stage.
-        inputs = dict.fromkeys([*sources.values(), *artifacts, ".github/tmp_results.xlsx"])
-        for name in inputs:
-            if name not in EXPORT_FILES and (root / name).exists():
-                (stage / name).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(root / name, stage / name)
-        yield stage
-        export_formats(stage, overrides)
-        publish_files(stage, root, artifacts)
 
 
 def main():

@@ -1,20 +1,11 @@
 # English Football League Data — SQLite
 
-[`EnglandFootball.sqlite`](https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglandFootball.sqlite) contains all seven CSV datasets in one SQLite database. It can be used directly without running a database server.
-
-The CSV files in the [main repository](../README.md) are the source data. SQLite and Parquet are built and checked during the same nightly update, then published as release downloads. The database is not included in a Git clone.
-
-## Download
-
-Download the database from the [latest data release](https://github.com/seanelvidge/England-football-results/releases/latest) and save it in this folder. From the repository root:
+The SQLite database contains all seven CSV datasets in one file. The nightly update maintains the [CSV datasets](../README.md#dataset-index). To build and verify both formats locally, run these commands from the repository root.
 
 ```sh
-curl --fail --location \
-  https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglandFootball.sqlite \
-  --output sqlite/EnglandFootball.sqlite
+python -m pip install 'pyarrow>=18'
+python .github/workflows/export_formats.py
 ```
-
-The release's `data-manifest.json` records the exact CSV commit and SHA-256 checksums. When combining this database with CSV or Parquet data, use files from that same commit or release. To match an older checkout exactly, build the exports locally using the commands below.
 
 ## Tables
 
@@ -38,7 +29,7 @@ The additional `_csv_sources` table records each source filename, row count and 
 
 ## Examples
 
-Run these examples from the repository root, after downloading or building the database.
+Run these examples from the repository root, after building the database.
 
 ### SQLite command line
 
@@ -103,7 +94,3 @@ with closing(sqlite3.connect(
 for match in matches[:10]:
     print(match)
 ```
-
-## Updating and checking the files
-
-The database is updated and checked each night. Only the latest data release is retained.

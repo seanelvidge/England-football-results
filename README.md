@@ -23,8 +23,6 @@ The seven CSV files cover match results, team-strength ratings, division names, 
 
 Each file link opens the CSV in this repository. The schema links jump to its documentation below.
 
-The same seven datasets are also available as [SQLite](sqlite/README.md) and [Parquet](parquet/README.md) release downloads, with usage examples in each folder.
-
 | Dataset file | Contents | Detailed schema |
 | --- | --- | --- |
 | [`EnglandLeagueResults.csv`](EnglandLeagueResults.csv) | Match results from 1888 to 2026/11/29 (212,955 matches). | [View schema](#england-league-results) |

@@ -5,7 +5,6 @@ from datetime import date
 import io
 import json
 from pathlib import Path
-import shutil
 import sys
 import tempfile
 import unittest
@@ -197,9 +196,6 @@ class BBCUpdateTests(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
         stored_results().to_csv(self.root / updater.RESULTS_FILE, index=False)
-        for source in ROOT.glob("*.csv"):
-            if source.name not in {updater.RESULTS_FILE, updater.RANKED_FILE}:
-                shutil.copyfile(source, self.root / source.name)
         self.output = io.StringIO()
         self.quiet = contextlib.redirect_stdout(self.output)
         self.quiet.__enter__()
@@ -217,6 +213,8 @@ class BBCUpdateTests(unittest.TestCase):
         self.assertEqual(added, 4)
         ranked = pd.read_csv(self.root / updater.RANKED_FILE)
         pd.testing.assert_frame_equal(ranked[updater.COLUMNS], result)
+        self.assertFalse(list(self.root.rglob("*.sqlite")))
+        self.assertFalse(list(self.root.rglob("*.parquet")))
         manifest = json.loads((self.root / (updater.STATE_FILE + ".meta.json")).read_text())
         self.assertEqual(manifest["matches"], 5)
         self.assertEqual(manifest["results_sha256"], updater.model.file_sha256(self.root / updater.RESULTS_FILE))
@@ -248,9 +246,10 @@ class BBCUpdateTests(unittest.TestCase):
         self.assertEqual(self.contents(), before)
         self.assertFalse(list((self.root / ".github").glob(".update-*")))
 
-    def test_export_failure_does_not_publish_results_or_rankings(self):
+    def test_stale_ranked_csv_does_not_publish_new_results(self):
+        stored_results().to_csv(self.root / updater.RANKED_FILE, index=False)
         before = self.contents()
-        with patch("export_formats.write_sqlite", side_effect=OSError("Export failed")), self.assertRaisesRegex(OSError, "Export failed"):
+        with patch.object(updater.model, "update_rankings"), self.assertRaisesRegex(ValueError, "Ranked results do not match"):
             self.update()
         self.assertEqual(self.contents(), before)
 

@@ -39,22 +39,12 @@ Publishing the rewritten history is a separate maintenance operation:
 3. Filter a fresh, separate copy, restore the exact current CSVs, and include the reviewed workflow and documentation changes.
 4. Verify every current CSV checksum, run the tests, and check a normal clone of the cleaned copy. Keep the original backup intact.
 5. Replace only remote `main`, using `--force-with-lease` against the previously recorded commit. If branch protection prevents this, its settings must be handled explicitly.
-6. Resume the workflows and run **Nightly BBC Football Results Update** to publish the first data release.
+6. Resume the workflows and run **Nightly BBC Football Results Update** to update the CSVs.
 
-Perform this cleanup before the first data release where possible. Release tags retain the history reachable from their commits; tags created before a cleanup would need separate consideration.
+Release tags retain the history reachable from their commits. When planning a history cleanup, review any existing tags.
 
 Existing clones keep their old objects and branches. After the rewrite, collaborators should save local work and clone the repository again. Merging an old branch into the rewritten branch can reintroduce the removed history. GitHub may retain cached old commit pages or pull-request references; those are separate from the ordinary clone of `main`.
 
-## Future updates
+## Nightly updates
 
-The nightly workflow builds and verifies CSV, SQLite and Parquet together, commits the CSVs and small model snapshot, then publishes the exports in a release tagged `data-<commit SHA>`. The release stays private as a draft until every uploaded file has been downloaded and verified. Its `data-manifest.json` records the commit and checksums. A failed upload or validation fails the action, and a rerun can resume an unpublished draft.
-
-The **Nightly BBC Football Results Update** runs at 22:30 UK time and can also be started using **Actions → Nightly BBC Football Results Update → Run workflow** on `main`. Its `.github/workflows/release_formats.py publish` step keeps only the latest verified data release, deleting older `data-<commit SHA>` releases, assets and tags after the replacement is published. This also clears abandoned data drafts and tags left by interrupted cleanup. Releases with other names are left alone. Cleanup failures fail the action; rerunning the workflow checks the published release and retries cleanup. When retrying an already-published release, cleanup refuses to run if another release has become latest.
-
-Use the stable `releases/latest/download/…` links to fetch current exports. Older release URLs are removed by cleanup. Where a historical CSV snapshot is still available in Git, its exports can be rebuilt locally with `.github/workflows/export_formats.py`.
-
-The internal rankings state and manifest use an optional Actions cache. A missing, expired or invalid cache triggers a rebuild from the CSVs. Generated exports and cache files remain available locally when built, but are ignored by Git.
-
-The release uploader runs only on the default branch. The overnight consistency workflow checks football-data.co.uk and downloads the latest published data release to verify it against the CSVs. This also detects a failed or missing publication after a CSV update.
-
-For readers who only need current data, the main README documents `git clone --depth 1`. Release downloads are separate from both shallow and full clones.
+The **Nightly BBC Football Results Update** runs at 22:30 UK time on the default branch. It commits the results CSVs, README and model snapshot. The rankings cache can be rebuilt from the CSVs. The overnight consistency workflow compares the CSV results with football-data.co.uk.

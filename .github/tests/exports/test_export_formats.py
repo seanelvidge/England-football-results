@@ -11,14 +11,12 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / ".github/workflows"))
 import export_formats as exports
-import football_results as model
 
 
 class ExportTests(unittest.TestCase):
@@ -152,39 +150,6 @@ class ExportTests(unittest.TestCase):
         with self.assertRaises(sqlite3.OperationalError):
             exports.verify_exports(self.root)
         self.assertEqual(before, self.contents())
-
-    def test_rankings_only_command_updates_all_formats(self):
-        original_csv = (self.root / "EnglandLeagueResults.csv").read_bytes()
-        with patch.object(sys, "argv", ["football_results.py", "--root-dir", str(self.root), "--rankings-only"]):
-            model.main()
-        exports.verify_exports(self.root)
-        self.assertEqual((self.root / "EnglandLeagueResults.csv").read_bytes(), original_csv)
-        self.assertTrue((self.root / ".github/football_model.json").is_file())
-
-    def test_legacy_results_command_adds_matches_in_all_formats(self):
-        rows = pd.read_csv(self.root / "EnglandLeagueResults.csv")
-        new_match = rows.iloc[:1].copy()
-        new_match.loc[:, ["Date", "Season", "Division"]] = ["2026-10-31", "2026/2027", "Premier League"]
-        updated = pd.concat([rows, new_match], ignore_index=True)
-        updated = updated.set_index(pd.to_datetime(updated.pop("Date")))
-        with patch.object(sys, "argv", ["football_results.py", "--root-dir", str(self.root)]), patch.object(model, "append_latest_matches", return_value=(updated, 1, set())):
-            model.main()
-        exports.verify_exports(self.root)
-        with closing(sqlite3.connect(self.root / exports.SQLITE_FILE)) as connection:
-            self.assertEqual(connection.execute("SELECT COUNT(*) FROM EnglandLeagueResults").fetchone(), (4,))
-        self.assertEqual(pq.read_table(self.root / "parquet/EnglandLeagueResults_wRanks.parquet").num_rows, 4)
-
-    def test_custom_relative_csv_paths_are_supported(self):
-        (self.root / "custom").mkdir()
-        overrides = {"EnglandLeagueResults": "custom/results.csv", "EnglandLeagueResults_wRanks": "custom/ranked.csv"}
-        for name, destination in overrides.items():
-            (self.root / f"{name}.csv").rename(self.root / destination)
-        with patch.object(sys, "argv", ["football_results.py", "--root-dir", str(self.root), "--rankings-only",
-                                        "--db-file", "custom/results.csv", "--ranked-file", "custom/ranked.csv",
-                                        "--rankings-state", "custom/state.csv"]):
-            model.main()
-        exports.verify_exports(self.root, overrides=overrides)
-        self.assertTrue((self.root / "custom/state.csv.meta.json").is_file())
 
 
 if __name__ == "__main__":

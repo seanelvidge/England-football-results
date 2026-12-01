@@ -5,7 +5,10 @@ import hashlib
 import json
 import math
 import os
+import shutil
+import tempfile
 import zipfile
+from contextlib import contextmanager
 from pathlib import Path
 from datetime import datetime
 from io import StringIO
@@ -782,8 +785,6 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '\n'
         'Each file link opens the CSV in this repository. The schema links jump to its documentation below.\n'
         '\n'
-        'The same seven datasets are also available as [SQLite](sqlite/README.md) and [Parquet](parquet/README.md) release downloads, with usage examples in each folder.\n'
-        '\n'
         '| Dataset file | Contents | Detailed schema |\n'
         '| --- | --- | --- |\n'
         f'| [`EnglandLeagueResults.csv`](EnglandLeagueResults.csv) | Match results from 1888 to {update_date} ({num_matches} matches). | [View schema](#england-league-results) |\n'
@@ -980,18 +981,41 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def main() -> None:
-    from export_formats import EXPORT_FILES, staged_update
+@contextmanager
+def staged_update(root, db_file, ranked_file, rankings_state, inputs=()):
+    """Apply the update only after the results and ranked CSVs agree."""
+    root = Path(root)
+    # Install the state manifest last so an interrupted update invalidates the cache.
+    outputs = [db_file, ranked_file, rankings_state, ".github/football_model.json",
+               "README.md", rankings_state + ".meta.json"]
+    files = [*outputs, *inputs]
+    for name in files:
+        if Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError("Artifact paths must be relative to the repository root")
+    (root / ".github").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".update-", dir=root / ".github") as temporary:
+        stage = Path(temporary)
+        for name in files:
+            if (root / name).is_file():
+                (stage / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(root / name, stage / name)
+        yield stage
+        results = pd.read_csv(stage / db_file, keep_default_na=False)
+        ranked = pd.read_csv(stage / ranked_file, usecols=results.columns, keep_default_na=False)
+        if not ranked[results.columns].equals(results):
+            raise ValueError("Ranked results do not match the results CSV")
+        for name in outputs:
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            os.replace(stage / name, root / name)
 
+
+def main() -> None:
     args = parse_args()
     today = dt.date.today()
     season = today.year if today.month >= 8 else today.year - 1
 
-    artifacts = [args.db_file, args.ranked_file, args.rankings_state,
-                 ".github/football_model.json", "README.md", *EXPORT_FILES,
-                 args.rankings_state + ".meta.json"]
-    overrides = {"EnglandLeagueResults": args.db_file, "EnglandLeagueResults_wRanks": args.ranked_file}
-    with staged_update(args.root_dir, artifacts, overrides) as stage:
+    with staged_update(args.root_dir, args.db_file, args.ranked_file, args.rankings_state,
+                       inputs=["EnglandLeagueNames.csv", ".github/tmp_results.xlsx"]) as stage:
         if not args.rankings_only:
             add_current_season(str(stage), args.db_file, season)
         update_rankings(str(stage), args.db_file, args.ranked_file, args.rankings_state, rebuild=args.rebuild_rankings)

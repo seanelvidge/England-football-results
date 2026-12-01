@@ -2,4 +2,3 @@ numpy>=2.0
 pandas
 requests
 urllib3
-pyarrow>=18

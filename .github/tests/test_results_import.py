@@ -1,5 +1,6 @@
 """Import regressions for aliases and fixtures stored with Date as the index."""
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
@@ -80,6 +81,47 @@ class ResultsImportTests(unittest.TestCase):
             # Conflicting scores must still be rejected by the ranking validator.
             with self.assertRaisesRegex(ValueError, "Duplicate fixtures"):
                 model.update_rankings(tmp, "results.csv", "ranked.csv", "state.csv")
+
+
+class ResultsCommandTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        source = Path(__file__).resolve().parents[2] / "EnglandLeagueResults.csv"
+        pd.read_csv(source, nrows=3).to_csv(self.root / source.name, index=False)
+
+    def test_rankings_only_command_preserves_results(self):
+        original_csv = (self.root / "EnglandLeagueResults.csv").read_bytes()
+        with patch.object(sys, "argv", ["football_results.py", "--root-dir", str(self.root), "--rankings-only"]):
+            model.main()
+        self.assertEqual((self.root / "EnglandLeagueResults.csv").read_bytes(), original_csv)
+        self.assertTrue((self.root / ".github/football_model.json").is_file())
+        self.assertFalse(list(self.root.rglob("*.sqlite")))
+        self.assertFalse(list(self.root.rglob("*.parquet")))
+
+    def test_legacy_results_command_adds_matches_to_both_csvs(self):
+        rows = pd.read_csv(self.root / "EnglandLeagueResults.csv")
+        new_match = rows.iloc[:1].copy()
+        new_match.loc[:, ["Date", "Season", "Division"]] = ["2026-10-31", "2026/2027", "Premier League"]
+        updated = pd.concat([rows, new_match], ignore_index=True)
+        updated = updated.set_index(pd.to_datetime(updated.pop("Date")))
+        with patch.object(sys, "argv", ["football_results.py", "--root-dir", str(self.root)]), patch.object(model, "append_latest_matches", return_value=(updated, 1, set())):
+            model.main()
+        results = pd.read_csv(self.root / "EnglandLeagueResults.csv")
+        ranked = pd.read_csv(self.root / "EnglandLeagueResults_wRanks.csv")
+        self.assertEqual(len(results), 4)
+        pd.testing.assert_frame_equal(results, ranked[results.columns])
+
+    def test_custom_relative_csv_paths_are_supported(self):
+        (self.root / "custom").mkdir()
+        (self.root / "EnglandLeagueResults.csv").rename(self.root / "custom/results.csv")
+        with patch.object(sys, "argv", ["football_results.py", "--root-dir", str(self.root), "--rankings-only",
+                                        "--db-file", "custom/results.csv", "--ranked-file", "custom/ranked.csv",
+                                        "--rankings-state", "custom/state.csv"]):
+            model.main()
+        self.assertTrue((self.root / "custom/ranked.csv").is_file())
+        self.assertTrue((self.root / "custom/state.csv.meta.json").is_file())
 
 
 if __name__ == "__main__":

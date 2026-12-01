@@ -18,7 +18,6 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 import football_results as model
-from export_formats import EXPORT_FILES, staged_update
 
 
 BBC_URL = "https://www.bbc.co.uk/sport/football/scores-fixtures"
@@ -29,8 +28,6 @@ FIXTURE_KEY = ["Season", "HomeTeam", "AwayTeam"]
 RESULTS_FILE = "EnglandLeagueResults.csv"
 RANKED_FILE = "EnglandLeagueResults_wRanks.csv"
 STATE_FILE = ".github/rankings.csv"
-# Publish the state manifest last, matching the ranking writer's crash recovery.
-ARTIFACTS = [RESULTS_FILE, RANKED_FILE, STATE_FILE, ".github/football_model.json", "README.md", *EXPORT_FILES, STATE_FILE + ".meta.json"]
 
 
 def download_session():
@@ -188,7 +185,7 @@ def bbc_date_range(existing, start_date, end_date):
 
 
 def save_bbc_update(root, updated, added):
-    with staged_update(root, ARTIFACTS) as stage:
+    with model.staged_update(root, RESULTS_FILE, RANKED_FILE, STATE_FILE) as stage:
         if added:
             updated.to_csv(stage / RESULTS_FILE, index=False)
         model.update_rankings(str(stage), RESULTS_FILE, RANKED_FILE, STATE_FILE)

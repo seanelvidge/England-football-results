@@ -50,7 +50,7 @@ jobs:
           restore-keys: |
             rankings-v1-${{ runner.os }}-${{ hashFiles('.github/workflows/football_results.py', '.github/workflows/requirements.txt') }}-
 
-      - name: Import BBC results, update rankings and export all formats
+      - name: Import BBC results and update rankings
         run: python .github/workflows/bbc_results.py --root-dir "$GITHUB_WORKSPACE"
 
       - name: Commit and push changed files
@@ -67,12 +67,6 @@ jobs:
           current_date="$(TZ=Europe/London date +'%Y/%m/%d')"
           git commit -m "Updated results on ${current_date}"
           git push
-
-      - name: Publish verified exports and remove older data releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: python .github/workflows/release_formats.py publish --root-dir "$GITHUB_WORKSPACE"
 
       - name: Save optional rankings cache
         if: steps.rankings-cache.outputs.cache-matched-key != format('rankings-v1-{0}-{1}-{2}', runner.os, hashFiles('.github/workflows/football_results.py', '.github/workflows/requirements.txt'), hashFiles('EnglandLeagueResults_wRanks.csv', '.github/football_model.json'))

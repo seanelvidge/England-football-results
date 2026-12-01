@@ -1,31 +1,23 @@
 # English Football League Data — Parquet
 
-One Apache Parquet file is available for each of the seven CSV datasets. Parquet stores data by column, allowing tools to read selected columns and filter rows without loading the whole dataset into a dataframe.
-
-The CSV files in the [main repository](../README.md) are the source data. SQLite and Parquet are built and checked during the same nightly update, then published as release downloads. The Parquet files are not included in a Git clone.
-
-## Download
-
-Download the files from the [latest data release](https://github.com/seanelvidge/England-football-results/releases/latest) and save them in this folder. Alternatively, use the [GitHub CLI](https://cli.github.com/) from the repository root to download all seven files from one release:
+The exporter writes one Parquet file for each of the seven CSV datasets. The nightly update maintains the [CSV datasets](../README.md#dataset-index). To build and verify both formats locally, run these commands from the repository root.
 
 ```sh
-gh release download --repo seanelvidge/England-football-results \
-  --pattern '*.parquet' --dir parquet --clobber
+python -m pip install 'pyarrow>=18'
+python .github/workflows/export_formats.py
 ```
-
-The release's `data-manifest.json` records the exact CSV commit and SHA-256 checksums. When combining formats, use files from that same commit or release. To match an older checkout exactly, build the exports locally using the commands below.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| [`EnglandLeagueResults.parquet`](https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglandLeagueResults.parquet) | Match dates, teams, scores, divisions and results. |
-| [`EnglandLeagueResults_wRanks.parquet`](https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglandLeagueResults_wRanks.parquet) | The same matches with team-strength ratings and pre-match probabilities. |
-| [`EnglandLeagueNames.parquet`](https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglandLeagueNames.parquet) | Division names, their active seasons and tiers. |
-| [`EnglishTeamPointDeductions.parquet`](https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglishTeamPointDeductions.parquet) | Points deductions and additions, effective dates and notes. |
-| [`EnglishTeamLogos.parquet`](https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglishTeamLogos.parquet) | Club names, logo URLs and colours. |
-| [`EnglishTeamActivePeriods.parquet`](https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglishTeamActivePeriods.parquet) | Club names, short names and periods of league participation. |
-| [`EnglishTeamNamePeriods.parquet`](https://github.com/seanelvidge/England-football-results/releases/latest/download/EnglishTeamNamePeriods.parquet) | Historic club names, start and end dates, and notes. |
+| `EnglandLeagueResults.parquet` | Match dates, teams, scores, divisions and results. |
+| `EnglandLeagueResults_wRanks.parquet` | The same matches with team-strength ratings and pre-match probabilities. |
+| `EnglandLeagueNames.parquet` | Division names, their active seasons and tiers. |
+| `EnglishTeamPointDeductions.parquet` | Points deductions and additions, effective dates and notes. |
+| `EnglishTeamLogos.parquet` | Club names, logo URLs and colours. |
+| `EnglishTeamActivePeriods.parquet` | Club names, short names and periods of league participation. |
+| `EnglishTeamNamePeriods.parquet` | Historic club names, start and end dates, and notes. |
 
 Column names and row order match the CSVs. Goals, tiers, rankings and points adjustments use 64-bit integers; probabilities use 64-bit floating-point numbers. Other columns are UTF-8 strings, including dates (`YYYY-MM-DD`), seasons (`YYYY/YYYY`) and scores. Empty CSV fields become null values. No dataframe index column is added.
 
@@ -33,7 +25,7 @@ Files use Parquet format version 2.6 and Zstandard compression. The file metadat
 
 ## Examples
 
-Run these examples from the repository root, after downloading or building the Parquet files.
+Run these examples from the repository root, after building the Parquet files.
 
 ### Python and pandas
 
@@ -104,11 +96,6 @@ for batch in source.iter_batches(batch_size=10000, columns=["hGoal", "aGoal"]):
 print(total_goals)
 ```
 
-## Updating and checking the files
-
-The database is updated and checked each night. Only the latest data release is retained.
-
-Edit the source CSVs when making corrections; rebuilding replaces the Parquet files. The older results importer also regenerates both exports when run normally.
 
 ## Licence and attribution
 
