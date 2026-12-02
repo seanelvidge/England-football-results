@@ -26,10 +26,10 @@ jobs:
             echo "skip=false" >> $GITHUB_OUTPUT
           fi
 
-      - name: Check last commit time of EnglandLeagueResults.csv
+      - name: Check last commit time of League_Results.csv
         if: steps.datecheck.outputs.skip == 'false'
         run: |
-          LAST_COMMIT_DATE=$(git log -1 --format=%ct -- EnglandLeagueResults.csv)
+          LAST_COMMIT_DATE=$(git log -1 --format=%ct -- League_Results.csv)
           NOW=$(date +%s)
           SEVEN_DAYS_SECONDS=$((7 * 24 * 60 * 60))
 
@@ -40,7 +40,7 @@ jobs:
 
           AGE=$((NOW - LAST_COMMIT_DATE))
           if [ "$AGE" -gt "$SEVEN_DAYS_SECONDS" ]; then
-            echo "Last commit to EnglandLeagueResults.csv is older than 7 days."
+            echo "Last commit to League_Results.csv is older than 7 days."
             exit 1
           else
             echo "File was updated within the last 7 days."

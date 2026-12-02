@@ -5,6 +5,7 @@ from datetime import date
 import io
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -208,6 +209,15 @@ class BBCUpdateTests(unittest.TestCase):
         with patch.object(updater, "download_text", return_value=html):
             return updater.update_bbc_results(self.root, DAY, DAY, dry_run=dry_run)
 
+    def test_readme_csv_links_match_the_repository(self):
+        self.update()
+        expected = {(path.name, path.name) for path in ROOT.glob("*.csv")}
+        for root in (ROOT, self.root):
+            with self.subTest(root=root):
+                readme = (root / "README.md").read_text(encoding="utf-8")
+                links = re.findall(r"\[`([^`]+)`\]\(([^)]+\.csv)\)", readme)
+                self.assertEqual(set(links), expected)
+
     def test_full_update_refreshes_rankings_and_is_byte_identical_on_repeat(self):
         result, added = self.update()
         self.assertEqual(added, 4)
@@ -229,6 +239,14 @@ class BBCUpdateTests(unittest.TestCase):
         _, added = self.update(dry_run=True)
         self.assertEqual(added, 4)
         self.assertEqual(self.contents(), before)
+
+    def test_feed_overlap_preserves_expunged_results_and_defaults_new_results_to_zero(self):
+        existing = stored_results()
+        incoming = pd.concat([existing, updater.parse_bbc_results(LIVE_HTML, DAY)], ignore_index=True)
+        existing["Expunged"] = 1
+        updated, added = updater.reconcile_results(existing, incoming, "BBC", allow_new=True)
+        self.assertEqual(added, 4)
+        self.assertEqual(updated.Expunged.tolist(), [1, 0, 0, 0, 0])
 
     def test_bbc_score_correction_fails_without_touching_any_artifact(self):
         self.update()

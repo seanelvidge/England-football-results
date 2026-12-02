@@ -63,7 +63,7 @@ def parse_years_active(years_active: str) -> Tuple[int, Optional[int]]:
 
 
 def load_division_lookup(root_dir: str) -> List[Dict[str, Optional[int]]]:
-    lookup_path = os.path.join(root_dir, "EnglandLeagueNames.csv")
+    lookup_path = os.path.join(root_dir, "League_Divisions.csv")
     divisions: List[Dict[str, Optional[int]]] = []
     with open(lookup_path, newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
@@ -170,9 +170,12 @@ def load_tmp_results_matches(
             continue
 
         match_date = EXCEL_EPOCH + dt.timedelta(days=float(row["Date"]))
+        season_year = season_start_year(match_date)
+        season = f"{season_year}/{season_year + 1}"
         normalized_names = normalize_team_names(
             pd.DataFrame(
                 [{
+                    "Season": season,
                     "HomeTeam": row["Home Team"],
                     "AwayTeam": row["Away Team"],
                 }]
@@ -184,7 +187,6 @@ def load_tmp_results_matches(
         home_goals, away_goals = parse_score(score_text)
 
         formatted_date = match_date.strftime("%Y-%m-%d")
-        season_year = season_start_year(match_date)
 
         row_key = (
             formatted_date,
@@ -199,7 +201,7 @@ def load_tmp_results_matches(
         rows_to_add.append(
             {
                 "Date": formatted_date,
-                "Season": f"{season_year}/{season_year + 1}",
+                "Season": season,
                 "HomeTeam": home_team,
                 "AwayTeam": away_team,
                 "Score": f"{home_goals}-{away_goals}",
@@ -212,6 +214,7 @@ def load_tmp_results_matches(
                 "Result": determine_match_result(
                     home_goals, away_goals
                 ),
+                "Expunged": 0,
             }
         )
         existing_keys.add(row_key)
@@ -267,14 +270,6 @@ def add_current_season(
         df_db = pd.concat([df_db, fallback_rows])
 
     df_db = normalize_team_names(df_db)
-
-    pre_1992 = df_db.index <= "1992"
-    df_db.loc[pre_1992, ["HomeTeam", "AwayTeam"]] = (
-        df_db.loc[
-            pre_1992,
-            ["HomeTeam", "AwayTeam"],
-        ].replace("Aldershot Town", "Aldershot")
-    )
 
     # Aliases can become identical only after normalization. Include Date in
     # deduplication so distinct matches with the same teams and score survive.
@@ -344,6 +339,7 @@ def append_latest_matches(
             )
             df_year["Season"] = f"{season}/{season + 1}"
             df_year["Tier"] = div + 1
+            df_year["Expunged"] = 0
 
             df_year["Division"] = {
                 0: "Premier League",
@@ -450,9 +446,12 @@ def normalize_team_names(df: pd.DataFrame) -> pd.DataFrame:
         "York": "York City",
     }
     df = df.copy()
-    for column in ["HomeTeam", "AwayTeam"]:
-        if column in df:
-            df[column] = df[column].replace(names_to_change, regex=False)
+    team_columns = [column for column in ["HomeTeam", "AwayTeam"] if column in df]
+    df[team_columns] = df[team_columns].replace(names_to_change, regex=False)
+    if "Season" in df:
+        # The original Aldershot played through March of the 1991/1992 season.
+        original_club = df["Season"] <= "1991/1992"
+        df.loc[original_club, team_columns] = df.loc[original_club, team_columns].replace("Aldershot Town", "Aldershot")
     return df
 
 
@@ -775,31 +774,31 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '\n'
         '## Overview\n'
         '\n'
-        f'This is a plain text database of all England football (soccer) league results from 1888 to {update_date} (covering {num_matches} matches).\n'
+        f'This is a comprehensive, verified, plain text database of all England football (soccer) league results from 1888 to {update_date} (covering {num_matches} matches).\n'
         '\n'
         'The database is updated nightly for the top four tiers in English football: Premier League, EFL Championship, EFL League One and EFL League Two.\n'
         '\n'
         'The seven CSV files cover match results, team-strength ratings, division names, points deductions and additions, club logos and colours, periods of league participation and historic name changes of clubs.\n'
         '\n'
-        '## Dataset index\n'
+        'Whilst numerous databases of English football league results are available online, both as interactive websites and downloadable datasets, this database aims to be the most comprehensive, accurate and thoroughly verified record available. An extensive historical audit, combining human expertise with AI-assisted research, has identified and corrected hundreds of errors that have persisted across existing historical databases, including incorrect scorelines and fixture dates. Alongside this, a comprehensive record of league points deductions, additions and reinstatements, together with the reasons behind each adjustment, has been compiled and meticulously fact-checked against historical sources.'
         '\n'
-        'Each file link opens the CSV in this repository. The schema links jump to its documentation below.\n'
+        '## Dataset index\n'
         '\n'
         '| Dataset file | Contents | Detailed schema |\n'
         '| --- | --- | --- |\n'
-        f'| [`EnglandLeagueResults.csv`](EnglandLeagueResults.csv) | Match results from 1888 to {update_date} ({num_matches} matches). | [View schema](#england-league-results) |\n'
-        '| [`EnglandLeagueResults_wRanks.csv`](EnglandLeagueResults_wRanks.csv) | Match results with chronological team-strength ratings and pre-match probabilities. | [View schema](#england-league-results-with-team-strength-rankings) |\n'
-        '| [`EnglandLeagueNames.csv`](EnglandLeagueNames.csv) | Division names, their active seasons and their tiers. | [View schema](#england-league-names) |\n'
-        '| [`EnglishTeamPointDeductions.csv`](EnglishTeamPointDeductions.csv) | Points deductions and additions, effective dates and reasons. | [View schema](#english-team-point-deductions) |\n'
-        '| [`EnglishTeamLogos.csv`](EnglishTeamLogos.csv) | Club logos/crests and primary and secondary club colours. | [View schema](#english-team-logos) |\n'
-        '| [`EnglishTeamActivePeriods.csv`](EnglishTeamActivePeriods.csv) | Club participation periods in the top four tiers, with short team names. | [View schema](#english-team-active-years) |\n'
-        '| [`EnglishTeamNamePeriods.csv`](EnglishTeamNamePeriods.csv) | Historical club name changes with dates and notes. | [View schema](#english-team-names) |\n'
+        f'| [`League_Results.csv`](League_Results.csv) | Match results from 1888 to {update_date} ({num_matches} matches). | [View schema](#league-results) |\n'
+        '| [`League_Results_Rankings.csv`](League_Results_Rankings.csv) | Match results with chronological team-strength ratings and pre-match probabilities. | [View schema](#league-results-with-team-strength-rankings) |\n'
+        '| [`League_Divisions.csv`](League_Divisions.csv) | Division names, their active seasons and their tiers. | [View schema](#league-names) |\n'
+        '| [`Club_Points_Adjustments.csv`](Club_Points_Adjustments.csv) | Points deductions and additions, effective dates and reasons. | [View schema](#team-point-deductions) |\n'
+        '| [`Club_Logos_Colours.csv`](Club_Logos_Colours.csv) | Club logos/crests and primary and secondary club colours. | [View schema](#team-logos) |\n'
+        '| [`Club_League_Participation.csv`](Club_League_Participation.csv) | Club participation periods in the top four tiers, with short team names. | [View schema](#team-active-years) |\n'
+        '| [`Club_Name_History.csv`](Club_Name_History.csv) | Historical club name changes with dates and notes. | [View schema](#english-team-names) |\n'
         '\n'
         '## Detailed schemas\n'
         '\n'
-        '### England League Results\n'
+        '### League Results\n'
         '\n'
-        '**File:** [`EnglandLeagueResults.csv`](EnglandLeagueResults.csv)\n'
+        '**File:** [`League_Results.csv`](League_Results.csv)\n'
         '\n'
         'A comma (",") delimited CSV file of English football league results, with the following columns:\n'
         '\n'
@@ -815,12 +814,15 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '| Division | name of the division the match was played in (string) |\n'
         '| Tier | numerical representation of the tier which the match was from: 1, 2, 3 or 4, where "1" is the top tier (currently the Premier League) (integer) |\n'
         '| Result | the result "H" (home win), "A" (away win), "D" (draw) (string) |\n'
+        '| Expunged | 1 if the result was removed from the official league standings, otherwise 0 (integer) |\n'
         '\n'
-        '### England League Results with team strength rankings\n'
+        'To reproduce official standings, use rows where `Expunged = 0`. Historical flags follow [Jon Sinclair’s list of expunged league matches](https://wfc.net/AllLeagues/Expunged.php).\n'
         '\n'
-        '**File:** [`EnglandLeagueResults_wRanks.csv`](EnglandLeagueResults_wRanks.csv)\n'
+        '### League Results with team strength rankings\n'
         '\n'
-        'This file contains the same data as `EnglandLeagueResults.csv`, with chronological team-strength ratings and probabilities issued before each result. The `*_before` ratings are the previous posterior ratings; the probability columns also include the elapsed-time forecast step.\n'
+        '**File:** [`League_Results_Rankings.csv`](League_Results_Rankings.csv)\n'
+        '\n'
+        'This file contains the same data as `League_Results.csv`, with chronological team-strength ratings and probabilities issued before each result. The ratings use all matches played, including expunged results. The `*_before` ratings are the previous posterior ratings; the probability columns also include the elapsed-time forecast step.\n'
         '\n'
         'The database is a comma (",") delimited csv file with the following columns:\n'
         '\n'
@@ -836,6 +838,7 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '| Division | name of the division the match was played in (string) |\n'
         '| Tier | numerical representation of the tier which the match was from: 1, 2, 3 or 4, where "1" is the top tier (currently the Premier League) (integer) |\n'
         '| Result | the result "H" (home win), "A" (away win), "D" (draw) (string) |\n'
+        '| Expunged | 1 if the result was removed from the official league standings, otherwise 0 (integer) |\n'
         '| HomeRank_before | the ranking of the home team before the fixture was played (integer) |\n'
         '| AwayRank_before | the ranking of the away team before the fixture was played (integer) |\n'
         '| HomeRank_after | the ranking of the home team after the fixture was played (integer) |\n'
@@ -844,9 +847,9 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '| DrawProbability | probability of a draw issued before the match |\n'
         '| AwayWinProbability | probability of an away win issued before the match |\n'
         '\n'
-        '### England League Names\n'
+        '### League Names\n'
         '\n'
-        '**File:** [`EnglandLeagueNames.csv`](EnglandLeagueNames.csv)\n'
+        '**File:** [`League_Divisions.csv`](League_Divisions.csv)\n'
         '\n'
         'A comma (",") delimited csv file of the names of the English football divisions and the years they were active. It has the following columns:\n'
         '\n'
@@ -856,9 +859,9 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '| Years Active | the seasons [inclusive - exclusive) that the name was/is active (string) |\n'
         '| Tier | numerical representation of the tier which the match was from: 1, 2, 3 or 4, where "1" is the top tier (integer) |\n'
         '\n'
-        '### English Team Point Deductions\n'
+        '### Team Point Deductions\n'
         '\n'
-        '**File:** [`EnglishTeamPointDeductions.csv`](EnglishTeamPointDeductions.csv)\n'
+        '**File:** [`Club_Points_Adjustments.csv`](Club_Points_Adjustments.csv)\n'
         '\n'
         'A comma (",") delimited csv file of all point deductions (and in two cases, additions), with reasoning, applied to English football league teams.\n'
         '\n'
@@ -876,7 +879,7 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '\n'
         '### English Team Logos\n'
         '\n'
-        '**File:** [`EnglishTeamLogos.csv`](EnglishTeamLogos.csv)\n'
+        '**File:** [`Club_Logos_Colours.csv`](Club_Logos_Colours.csv)\n'
         '\n'
         'A comma (",") delimited csv file of all (known) English football league team logos/crests. The primary and secondary club colours are also included, these are not necessarily the same colours as the logo/crest. Where this should be white, a slightly off white colour (#808080) is used.\n'
         '\n'
@@ -884,14 +887,14 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '\n'
         '| Column | Details |\n'
         '| ------ | ------- |\n'
-        '| Team Name | the English football league team name (matching the names in EnglandLeagueResults.csv) |\n'
+        '| Team Name | the English football league team name (matching the names in League_Results.csv) |\n'
         '| URL | the link to image (png or svg), usually on Wikipedia |\n'
         '| PriColour | the primary club colour as a Hex colour code |\n'
         '| SecColour | the secondary club colour as a Hex colour code |\n'
         '\n'
         '### English Team Active Years\n'
         '\n'
-        '**File:** [`EnglishTeamActivePeriods.csv`](EnglishTeamActivePeriods.csv)\n'
+        '**File:** [`Club_League_Participation.csv`](Club_League_Participation.csv)\n'
         '\n'
         'A comma (",") delimited csv file of the periods which each club, which appears at least once in the database, was active within the top four tiers of English football (Premier League and English Football League). Breaks in appearances in these divisions are separated by a semicolon (";").\n'
         '\n'
@@ -899,13 +902,13 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '\n'
         '| Column | Details |\n'
         '| ------ | ------- |\n'
-        '| Team | the English football league team name (matching the names in EnglandLeagueResults.csv) |\n'
+        '| Team | the English football league team name (matching the names in League_Results.csv) |\n'
         '| ShortName | the short form name of the team (if they have one). E.g. "West Ham United" becomes "West Ham", "Manchester City" becomes "Man City" |\n'
         '| Years | semicolon delimited list of active years, e.g. of the form YYYY-YYYY; YYYY-YYYY; YYYY-present. YYYY represents the initial year of that season, e.g. a club appearing in the top 4 tiers in the 1991/1992 season, leaving in 1995/1996 and then coming back from 2004 to present day would be: 1991-1995; 2004-present |\n'
         '\n'
         '### English Team Names\n'
         '\n'
-        '**File:** [`EnglishTeamNamePeriods.csv`](EnglishTeamNamePeriods.csv)\n'
+        '**File:** [`Club_Name_History.csv`](Club_Name_History.csv)\n'
         '\n'
         'A comma (",") delimited csv file of the changing names of Football League clubs.\n'
         '\n'
@@ -913,7 +916,7 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '\n'
         '| Column | Details |\n'
         '| ------ | ------- |\n'
-        '| Team | the English football league team name used throughout the database (e.g. matching the names in EnglandLeagueResults.csv) |\n'
+        '| Team | the English football league team name used throughout the database (e.g. matching the names in League_Results.csv) |\n'
         '| Name | a historic version of the team name (if they have one), e.g. "Arsenal" have been "Dial Square", "Royal Arsneal", "Woolwich Arsneal" and "The Arsenal". |\n'
         '| StartDate | the date that the `Name` was used from, if the exact month and year are unknown it is set to Jan 1st of the year, format is YYYY-MM-DD |\n'
         '| EndDate | the date that the `Name` was no longer used, if the exact month and year are unknown it is set to Dec 31st of the year, format is YYYY-MM-DD, if this is blank then the name is still used |\n'
@@ -921,18 +924,17 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '\n'
         '## Club naming conventions\n'
         '\n'
-        'Team names can be confusing across such a long record. The notes below answer the most common questions I have received about the names used in the database:\n'
+        'Club names can be a source of confusion when dealing with such an extensive historical record. A detailed history of club name changes is available [here](#english-team-names). For consistency, the most recent name of each club is used throughout the database, rather than the name under which it competed at the time of each fixture. Whilst this means that some fixtures are presented differently from contemporary records, it greatly simplifies statistical analysis across the full history of English league football.\n'
+        '\n'
+        'To complement the [club name history dataset](#english-team-names), the following additional clarifications are provided:\n'
         '\n'
         '* [Accrington F.C.](https://en.wikipedia.org/wiki/Accrington_F.C.) is a different team to [Accrington Stanley](https://en.wikipedia.org/wiki/Accrington_Stanley_F.C.). Accrington F.C. were one of the founder members of the Football League, but were dissolved in 1896.\n'
-        '* [Aldershot](https://en.wikipedia.org/wiki/Aldershot_F.C.) and [Aldershot Town](https://en.wikipedia.org/wiki/Aldershot_Town_F.C.) are listed as separate teams (Aldershot Town was formed in the spring of 1992 after the closure of Aldershot).\n'
-        '* Throughout the database we refer to [Arsenal](https://en.wikipedia.org/wiki/Arsenal_F.C.) not "Woolwich Arsenal" (from 1893-1914) nor "The Arsenal" (from April 1914 - November 1919).\n'
+        '* The original Aldershot folded on 25 March 1992. Aldershot Town was formed on 22 April 1992 and is recorded separately. [Aldershot Town club history](https://www.theshots.co.uk/club/history/)\n'
         '* [Brighton & Hove Albion](https://en.wikipedia.org/wiki/Brighton_%26_Hove_Albion_F.C.), [New Brighton Tower](https://en.wikipedia.org/wiki/New_Brighton_Tower_F.C.) and [New Brighton](https://en.wikipedia.org/wiki/New_Brighton_A.F.C.) are all different clubs. New Brighton Tower were in existence from 1896-1901 and whilst Brighton & Hove Albion were formed in 1901, the "spiritual" successor to New Brighton Tower, was New Brighton (1921-1983 and 1993-2012; originally formed by the relocation of [South Liverpool](https://en.wikipedia.org/wiki/South_Liverpool_F.C._(1890s)))\n'
         '* Burton [Swifts](https://en.wikipedia.org/wiki/Burton_Swifts_F.C.), [Wanderers](https://en.wikipedia.org/wiki/Burton_Wanderers_F.C.), [United](https://en.wikipedia.org/wiki/Burton_United_F.C.), [Town](https://en.wikipedia.org/wiki/Burton_Town_F.C.) and [Albion](https://en.wikipedia.org/wiki/Burton_Albion_F.C.) are all different teams. Burton Swifts joined with Wanderers to form Burton United in 1901, which in 1924 merged with Burton Town and in 1950 merged with the newly formed Burton Albion.\n'
         '* The Gateshead in the database refers to [Gateshead A.F.C](https://en.wikipedia.org/wiki/Gateshead_A.F.C.) not [Gateshead F.C.](https://en.wikipedia.org/wiki/Gateshead_F.C.).\n'
         '* Whilst [Leeds United](https://en.wikipedia.org/wiki/Leeds_United_F.C.) were formed following/replacing [Leeds City](https://en.wikipedia.org/wiki/Leeds_City_F.C.) (and played in the same ground). No players or management from Leeds City moved to Leeds United so we treat them as separate football clubs.\n'
         '* [Middlesbrough Ironopolis](https://en.wikipedia.org/wiki/Middlesbrough_Ironopolis_F.C.) (1889-1894) is separate team from [Middlesbrough](https://en.wikipedia.org/wiki/Middlesbrough_F.C.) (1876-).\n'
-        '* [Rotherham County](https://en.wikipedia.org/wiki/Rotherham_County_F.C.) merged with [Rotherham Town](https://en.wikipedia.org/wiki/Rotherham_Town_F.C._(1899)) in 1925 to form [Rotherham United](https://en.wikipedia.org/wiki/Rotherham_United_F.C.).\n'
-        '* Throughout the database we refer to [Stevenage](https://en.wikipedia.org/wiki/Stevenage_F.C.) not Stevenage Borough ("Borough" was dropped in June 2010).\n'
         '* [Wigan Athletic](https://en.wikipedia.org/wiki/Wigan_Athletic_F.C.) were formed (1932) a year after [Wigan Borough](https://en.wikipedia.org/wiki/Wigan_Borough_F.C.) were wound up (1931) and we treat them separately. Wigan Athletic was the sixth attempt to create a stable football club in Wigan following the dissolving of Wigan A.F.C., [County](https://en.wikipedia.org/wiki/Wigan_County_F.C.) (1897-1900), [United](https://en.wikipedia.org/wiki/Wigan_United_A.F.C.) (1896-1914), [Town](https://en.wikipedia.org/wiki/Wigan_Town_A.F.C.) (1905-1908) and [Borough](https://en.wikipedia.org/wiki/Wigan_Borough_F.C.) (1920-1931).\n'
         '\n'
         '## Sources and tools\n'
@@ -940,11 +942,13 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '### Data sources\n'
         '\n'
         'The results in the database are based on those from a wide variety of sources, these sources have been used to both build the database, keep it updated and cross-check for accuracy. For a full description see the appropriate section in the [LICENCE](LICENCE.md).\n'
-        'Many thanks to Jon Sinclair of [wfc.net](https://wfc.net/) for flagging a number of corrections/additions in the database.\n'
+        'Many thanks to Jon Sinclair of [wfc.net](https://wfc.net/) for flagging a number of corrections/additions in the databases.\n'
         '\n'
         '### Tools\n'
         '\n'
-        'A number of tools making use of the data, such as a [league table generator](https://seanelvidge.com/leaguetable) and [head-to-head statistics](https://seanelvidge.com/h2h) are available at [seanelvidge.com/tools](https://seanelvidge.com/tools/)\n'
+        'A number of tools make use of the data, I have made a few demonstrations such as a [historic league table generator](https://seanelvidge.com/leaguetable), [head-to-head statistics](https://seanelvidge.com/h2h) and a [match outcome predictor](https://seanelvidge.com/matchProbs) which are all available at [seanelvidge.com/tools](https://seanelvidge.com/tools/).\n'
+        '\n'
+        'Excellent "third-party" tools both commerical and non-commercial also use the data provided here. These include the incredibly nicely presented [historic league tables built by Jon Sinclair](https://wfc.net/AllLeagues/index.php) and the [FourFours game by Why We Bother](https://whywebother.com/play/four-fours/).\n'
         '\n'
         '## Licence and attribution\n'
         '\n'
@@ -952,11 +956,11 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '\n'
         'Suggested attribution:\n'
         '\n'
-        '> English Football League Data, compiled and maintained by Sean Elvidge, drawing on data from the Rec.Sport.Soccer Statistics Foundation (RSSSF), Curley & Malmedal (2014), and references therein. Source: [https://github.com/seanelvidge/England-football-results](https://github.com/seanelvidge/England-football-results). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (original contributions only; third-party rights reserved).\n'
+        '> English Football League Data, compiled and maintained by Sean Elvidge. Source: [https://github.com/seanelvidge/England-football-results](https://github.com/seanelvidge/England-football-results). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).\n'
         '\n'
         'When sharing the licensed material, retain the attribution and licence notice, link to the source and licence, and indicate any changes you have made. Existing source credits must also be retained where required.\n'
         '\n'
-        'Third-party source data and linked club logos in the database may have separate rights and usage terms.\n'
+        'Third-party source data (e.g. the linked club logos) have separate rights and usage terms.\n'
         '\n'
         '## Contact\n'
         '\n'
@@ -972,8 +976,8 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Update England football results and rankings.")
     parser.add_argument("--root-dir", default=os.environ.get("FOOTBALL_RESULTS_ROOT_DIR", "."))
-    parser.add_argument("--db-file", default="EnglandLeagueResults.csv")
-    parser.add_argument("--ranked-file", default="EnglandLeagueResults_wRanks.csv")
+    parser.add_argument("--db-file", default="League_Results.csv")
+    parser.add_argument("--ranked-file", default="League_Results_Rankings.csv")
     parser.add_argument("--rankings-state", default=".github/rankings.csv")
     parser.add_argument("--rankings-pickle", dest="rankings_state", help=argparse.SUPPRESS)
     parser.add_argument("--rankings-only", action="store_true", help="Use local results without downloading matches.")
@@ -1015,7 +1019,7 @@ def main() -> None:
     season = today.year if today.month >= 8 else today.year - 1
 
     with staged_update(args.root_dir, args.db_file, args.ranked_file, args.rankings_state,
-                       inputs=["EnglandLeagueNames.csv", ".github/tmp_results.xlsx"]) as stage:
+                       inputs=["League_Divisions.csv", ".github/tmp_results.xlsx"]) as stage:
         if not args.rankings_only:
             add_current_season(str(stage), args.db_file, season)
         update_rankings(str(stage), args.db_file, args.ranked_file, args.rankings_state, rebuild=args.rebuild_rankings)
