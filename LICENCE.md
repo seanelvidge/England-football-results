@@ -21,7 +21,9 @@ Letting the maintainer know how you use the data is welcome.
 
 This repository incorporates data from other sources. This licence does not establish unrestricted commercial reuse rights for everything in the database. Club logo URLs point to third-party images. Those images and related trademarks are not licensed by this file; check their individual terms.
 
-The database has been compiled, updated and verified, using data from a wide variety of sources (many of these sites contain contradictory information which has been distilled into this one, definitive, database):
+This database has been compiled, maintained and extensively verified using a wide range of historical and contemporary sources. Where discrepancies exist between sources, considerable effort has been made to investigate and reconcile conflicting information to establish the most accurate record possible.
+
+Individual club websites and historical archives have been particularly valuable in compiling and verifying the data. In addition, the following independent football databases and reference websites have been invaluable resources, and their contributions are gratefully acknowledged:
 
 - [English National Football Archive](https://www.enfa.co.uk/)
 - [Rec.Sport.Soccer Statistics Foundation](https://www.rsssf.org/) 
@@ -29,9 +31,7 @@ The database has been compiled, updated and verified, using data from a wide var
 - [wfc.net](https://wfc.net/)
 - [https://github.com/footballcsv/en-england](https://github.com/footballcsv/en-england)
 - [football.db](https://openfootball.github.io/)
-- [Wikipedia](https://en.wikipedia.org/)
 - [Statto](http://www.statto.com)
-- [11v11](http://www.11v11.com)
 - [football-data.co.uk](https://football-data.co.uk/)
 - [BBC](https://www.bbc.co.uk/)
 
