@@ -6154,7 +6154,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1903-01-24,1902/1903,Burnley,Leicester City,1-3,1,3,Football League Second Division,2,A,0
 1903-01-24,1902/1903,Bristol City,Stockport County,7-1,7,1,Football League Second Division,2,H,0
 1903-01-24,1902/1903,Barnsley,Doncaster Rovers,2-0,2,0,Football League Second Division,2,H,0
-1903-01-31,1902/1903,Lincoln City,Barnsley,1-3,1,3,Football League Second Division,2,A,0
 1903-01-31,1902/1903,West Bromwich Albion,Wolverhampton Wanderers,2-2,2,2,Football League First Division,1,D,0
 1903-01-31,1902/1903,Stoke City,Grimsby Town,1-1,1,1,Football League First Division,1,D,0
 1903-01-31,1902/1903,Sheffield Wednesday,Liverpool,3-1,3,1,Football League First Division,1,H,0
@@ -6164,6 +6163,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1903-01-31,1902/1903,Bolton Wanderers,Middlesbrough,2-1,2,1,Football League First Division,1,H,0
 1903-01-31,1902/1903,Blackburn Rovers,Nottingham Forest,2-2,2,2,Football League First Division,1,D,0
 1903-01-31,1902/1903,Sunderland,Aston Villa,1-0,1,0,Football League First Division,1,H,0
+1903-01-31,1902/1903,Lincoln City,Barnsley,1-3,1,3,Football League Second Division,2,A,0
 1903-01-31,1902/1903,Stockport County,Glossop North End,2-3,2,3,Football League Second Division,2,A,0
 1903-01-31,1902/1903,Manchester City,Burnley,6-0,6,0,Football League Second Division,2,H,0
 1903-01-31,1902/1903,Leicester City,Preston North End,1-1,1,1,Football League Second Division,2,D,0
@@ -7176,7 +7176,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1904-11-05,1904/1905,Barnsley,Glossop North End,0-0,0,0,Football League Second Division,2,D,0
 1904-11-07,1904/1905,West Bromwich Albion,Blackpool,4-2,4,2,Football League Second Division,2,H,0
 1904-11-09,1904/1905,Manchester City,Aston Villa,2-1,2,1,Football League First Division,1,H,0
-1904-11-12,1904/1905,Burton United,Doncaster Rovers,1-0,1,0,Football League Second Division,2,H,0
 1904-11-12,1904/1905,Wolverhampton Wanderers,Newcastle United,1-3,1,3,Football League First Division,1,A,0
 1904-11-12,1904/1905,Sunderland,Derby County,3-0,3,0,Football League First Division,1,H,0
 1904-11-12,1904/1905,Nottingham Forest,Birmingham City,0-2,0,2,Football League First Division,1,A,0
@@ -7186,6 +7185,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1904-11-12,1904/1905,Aston Villa,Notts County,4-2,4,2,Football League First Division,1,H,0
 1904-11-12,1904/1905,Arsenal,Stoke City,2-1,2,1,Football League First Division,1,H,0
 1904-11-12,1904/1905,Sheffield Wednesday,Everton,5-5,5,5,Football League First Division,1,D,0
+1904-11-12,1904/1905,Burton United,Doncaster Rovers,1-0,1,0,Football League Second Division,2,H,0
 1904-11-12,1904/1905,Manchester United,Burnley,1-0,1,0,Football League Second Division,2,H,0
 1904-11-12,1904/1905,Chesterfield,Barnsley,2-0,2,0,Football League Second Division,2,H,0
 1904-11-12,1904/1905,Bristol City,Grimsby Town,5-0,5,0,Football League Second Division,2,H,0
@@ -9691,7 +9691,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1908-03-11,1907/1908,Newcastle United,Preston North End,0-0,0,0,Football League First Division,1,D,0
 1908-03-11,1907/1908,Manchester City,Sheffield United,0-2,0,2,Football League First Division,1,A,0
 1908-03-11,1907/1908,Bristol City,Aston Villa,2-2,2,2,Football League First Division,1,D,0
-1908-03-14,1907/1908,Stoke City,West Bromwich Albion,1-1,1,1,Football League Second Division,2,D,0
 1908-03-14,1907/1908,Liverpool,Manchester City,0-1,0,1,Football League First Division,1,A,0
 1908-03-14,1907/1908,Nottingham Forest,Arsenal,1-0,1,0,Football League First Division,1,H,0
 1908-03-14,1907/1908,Newcastle United,Bury,3-0,3,0,Football League First Division,1,H,0
@@ -9702,6 +9701,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1908-03-14,1907/1908,Blackburn Rovers,Everton,2-0,2,0,Football League First Division,1,H,0
 1908-03-14,1907/1908,Aston Villa,Preston North End,3-0,3,0,Football League First Division,1,H,0
 1908-03-14,1907/1908,Sheffield United,Bristol City,2-0,2,0,Football League First Division,1,H,0
+1908-03-14,1907/1908,Stoke City,West Bromwich Albion,1-1,1,1,Football League Second Division,2,D,0
 1908-03-14,1907/1908,Gainsborough Trinity,Fulham,3-3,3,3,Football League Second Division,2,D,0
 1908-03-14,1907/1908,Stockport County,Lincoln City,1-1,1,1,Football League Second Division,2,D,0
 1908-03-14,1907/1908,Leyton Orient,Burnley,0-1,0,1,Football League Second Division,2,A,0
@@ -9761,7 +9761,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1908-04-01,1907/1908,Bolton Wanderers,Newcastle United,4-0,4,0,Football League First Division,1,H,0
 1908-04-01,1907/1908,Fulham,Wolverhampton Wanderers,2-1,2,1,Football League Second Division,2,H,0
 1908-04-01,1907/1908,Blackpool,Grimsby Town,3-0,3,0,Football League Second Division,2,H,0
-1908-04-04,1907/1908,Burnley,Gainsborough Trinity,2-0,2,0,Football League Second Division,2,H,0
 1908-04-04,1907/1908,Sunderland,Birmingham City,1-0,1,0,Football League First Division,1,H,0
 1908-04-04,1907/1908,Preston North End,Sheffield United,0-0,0,0,Football League First Division,1,D,0
 1908-04-04,1907/1908,Notts County,Nottingham Forest,2-0,2,0,Football League First Division,1,H,0
@@ -9772,6 +9771,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1908-04-04,1907/1908,Aston Villa,Liverpool,5-1,5,1,Football League First Division,1,H,0
 1908-04-04,1907/1908,Arsenal,Bolton Wanderers,1-1,1,1,Football League First Division,1,D,0
 1908-04-04,1907/1908,Sheffield Wednesday,Blackburn Rovers,2-0,2,0,Football League First Division,1,H,0
+1908-04-04,1907/1908,Burnley,Gainsborough Trinity,2-0,2,0,Football League Second Division,2,H,0
 1908-04-04,1907/1908,Derby County,Stoke City,3-0,3,0,Football League Second Division,2,H,0
 1908-04-04,1907/1908,Stockport County,Chesterfield,1-0,1,0,Football League Second Division,2,H,0
 1908-04-04,1907/1908,Oldham Athletic,Wolverhampton Wanderers,2-0,2,0,Football League Second Division,2,H,0
@@ -30967,7 +30967,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1928-11-24,1928/1929,Bradford Park Avenue,Wolverhampton Wanderers,4-1,4,1,Football League Second Division,2,H,0
 1928-11-24,1928/1929,Blackpool,Millwall,3-0,3,0,Football League Second Division,2,H,0
 1928-11-24,1928/1929,Swansea City,Notts County,1-0,1,0,Football League Second Division,2,H,0
-1928-12-01,1928/1929,Rotherham United,Chesterfield,2-0,2,0,Football League Third Division North,3,H,0
 1928-12-01,1928/1929,Aston Villa,Everton,2-0,2,0,Football League First Division,1,H,0
 1928-12-01,1928/1929,Burnley,Portsmouth,4-1,4,1,Football League First Division,1,H,0
 1928-12-01,1928/1929,Bury,Huddersfield Town,2-1,2,1,Football League First Division,1,H,0
@@ -30990,6 +30989,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1928-12-01,1928/1929,Preston North End,Nottingham Forest,3-2,3,2,Football League Second Division,2,H,0
 1928-12-01,1928/1929,Tottenham Hotspur,Barnsley,2-0,2,0,Football League Second Division,2,H,0
 1928-12-01,1928/1929,Reading,Bristol City,2-1,2,1,Football League Second Division,2,H,0
+1928-12-01,1928/1929,Rotherham United,Chesterfield,2-0,2,0,Football League Third Division North,3,H,0
 1928-12-01,1928/1929,Accrington Stanley,Rochdale,2-2,2,2,Football League Third Division North,3,D,0
 1928-12-01,1928/1929,Bradford City,Southport,5-0,5,0,Football League Third Division North,3,H,0
 1928-12-01,1928/1929,Carlisle United,Wrexham,1-1,1,1,Football League Third Division North,3,D,0
@@ -37798,8 +37798,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1932-09-05,1932/1933,Luton Town,Leyton Orient,4-1,4,1,Football League Third Division South,3,H,0
 1932-09-05,1932/1933,Newport County,Swindon Town,1-2,1,2,Football League Third Division South,3,A,0
 1932-09-05,1932/1933,Norwich City,Gillingham,2-0,2,0,Football League Third Division South,3,H,0
-1932-09-06,1932/1933,Southport,Chester,2-1,2,1,Football League Third Division North,3,H,0
 1932-09-06,1932/1933,Grimsby Town,Plymouth Argyle,2-3,2,3,Football League Second Division,2,A,0
+1932-09-06,1932/1933,Southport,Chester,2-1,2,1,Football League Third Division North,3,H,0
 1932-09-06,1932/1933,Rochdale,Barrow,0-0,0,0,Football League Third Division North,3,D,0
 1932-09-07,1932/1933,Sunderland,Aston Villa,1-1,1,1,Football League First Division,1,D,0
 1932-09-07,1932/1933,Liverpool,Sheffield United,2-2,2,2,Football League First Division,1,D,0
@@ -41020,7 +41020,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1934-03-30,1933/1934,Newport County,Norwich City,0-0,0,0,Football League Third Division South,3,D,0
 1934-03-30,1933/1934,Queens Park Rangers,Bristol City,1-0,1,0,Football League Third Division South,3,H,0
 1934-03-30,1933/1934,Swindon Town,Northampton Town,1-1,1,1,Football League Third Division South,3,D,0
-1934-03-31,1933/1934,Bolton Wanderers,Bradford City,3-0,3,0,Football League Second Division,2,H,0
 1934-03-31,1933/1934,Aston Villa,Blackburn Rovers,1-1,1,1,Football League First Division,1,D,0
 1934-03-31,1933/1934,Chelsea,West Bromwich Albion,3-2,3,2,Football League First Division,1,H,0
 1934-03-31,1933/1934,Huddersfield Town,Manchester City,1-0,1,0,Football League First Division,1,H,0
@@ -41032,6 +41031,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1934-03-31,1933/1934,Tottenham Hotspur,Leeds United,5-1,5,1,Football League First Division,1,H,0
 1934-03-31,1933/1934,Sheffield United,Middlesbrough,3-1,3,1,Football League First Division,1,H,0
 1934-03-31,1933/1934,Wolverhampton Wanderers,Everton,2-0,2,0,Football League First Division,1,H,0
+1934-03-31,1933/1934,Bolton Wanderers,Bradford City,3-0,3,0,Football League Second Division,2,H,0
 1934-03-31,1933/1934,West Ham United,Fulham,5-1,5,1,Football League Second Division,2,H,0
 1934-03-31,1933/1934,Bradford Park Avenue,Lincoln City,2-1,2,1,Football League Second Division,2,H,0
 1934-03-31,1933/1934,Brentford,Port Vale,2-0,2,0,Football League Second Division,2,H,0
@@ -41302,7 +41302,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1934-04-30,1933/1934,Aston Villa,Leeds United,3-0,3,0,Football League First Division,1,H,0
 1934-05-02,1933/1934,Liverpool,Manchester City,3-2,3,2,Football League First Division,1,H,0
 1934-05-02,1933/1934,Charlton Athletic,Swindon Town,1-0,1,0,Football League Third Division South,3,H,0
-1934-05-05,1933/1934,Chester,Southport,1-0,1,0,Football League Third Division North,3,H,0
 1934-05-05,1933/1934,Arsenal,Sheffield United,2-0,2,0,Football League First Division,1,H,0
 1934-05-05,1933/1934,Birmingham City,Huddersfield Town,1-3,1,3,Football League First Division,1,A,0
 1934-05-05,1933/1934,Everton,Aston Villa,2-2,2,2,Football League First Division,1,D,0
@@ -41322,6 +41321,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1934-05-05,1933/1934,Port Vale,Nottingham Forest,3-1,3,1,Football League Second Division,2,H,0
 1934-05-05,1933/1934,Bradford City,Grimsby Town,2-1,2,1,Football League Second Division,2,H,0
 1934-05-05,1933/1934,Southampton,Preston North End,0-1,0,1,Football League Second Division,2,A,0
+1934-05-05,1933/1934,Chester,Southport,1-0,1,0,Football League Third Division North,3,H,0
 1934-05-05,1933/1934,Barrow,Gateshead,12-1,12,1,Football League Third Division North,3,H,0
 1934-05-05,1933/1934,Carlisle United,Accrington Stanley,3-0,3,0,Football League Third Division North,3,H,0
 1934-05-05,1933/1934,Crewe Alexandra,Tranmere Rovers,3-1,3,1,Football League Third Division North,3,H,0
@@ -41423,8 +41423,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1934-08-29,1934/1935,Reading,Bristol City,2-0,2,0,Football League Third Division South,3,H,0
 1934-08-29,1934/1935,Southend United,Aldershot,2-1,2,1,Football League Third Division South,3,H,0
 1934-08-29,1934/1935,Watford,Brighton & Hove Albion,0-1,0,1,Football League Third Division South,3,A,0
-1934-08-30,1934/1935,Queens Park Rangers,Crystal Palace,3-3,3,3,Football League Third Division South,3,D,0
 1934-08-30,1934/1935,Carlisle United,Accrington Stanley,2-0,2,0,Football League Third Division North,3,H,0
+1934-08-30,1934/1935,Queens Park Rangers,Crystal Palace,3-3,3,3,Football League Third Division South,3,D,0
 1934-08-30,1934/1935,Leyton Orient,Coventry City,0-1,0,1,Football League Third Division South,3,A,0
 1934-09-01,1934/1935,Arsenal,Liverpool,8-1,8,1,Football League First Division,1,H,0
 1934-09-01,1934/1935,Aston Villa,Derby County,3-2,3,2,Football League First Division,1,H,0
@@ -41796,6 +41796,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1934-10-20,1934/1935,Stoke City,Aston Villa,4-1,4,1,Football League First Division,1,H,0
 1934-10-20,1934/1935,Arsenal,Tottenham Hotspur,5-1,5,1,Football League First Division,1,H,0
 1934-10-20,1934/1935,West Bromwich Albion,Huddersfield Town,4-1,4,1,Football League First Division,1,H,0
+1934-10-20,1934/1935,Portsmouth,Preston North End,4-0,4,0,Football League First Division,1,H,0
 1934-10-20,1934/1935,Plymouth Argyle,Barnsley,3-1,3,1,Football League Second Division,2,H,0
 1934-10-20,1934/1935,Bradford Park Avenue,Sheffield United,1-3,1,3,Football League Second Division,2,A,0
 1934-10-20,1934/1935,Brentford,Notts County,4-1,4,1,Football League Second Division,2,H,0
@@ -41829,7 +41830,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1934-10-20,1934/1935,Northampton Town,Swindon Town,4-2,4,2,Football League Third Division South,3,H,0
 1934-10-20,1934/1935,Reading,Torquay United,3-1,3,1,Football League Third Division South,3,H,0
 1934-10-20,1934/1935,Watford,Cardiff City,1-3,1,3,Football League Third Division South,3,A,0
-1934-10-20,1934/1935,Portsmouth,Preston North End,4-0,4,0,Football League First Division,1,H,0
 1934-10-27,1934/1935,Aston Villa,Manchester City,4-2,4,2,Football League First Division,1,H,0
 1934-10-27,1934/1935,Chelsea,Stoke City,0-2,0,2,Football League First Division,1,A,0
 1934-10-27,1934/1935,Derby County,Middlesbrough,2-0,2,0,Football League First Division,1,H,0
@@ -42518,7 +42518,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1935-02-06,1934/1935,Manchester United,Port Vale,2-1,2,1,Football League Second Division,2,H,0
 1935-02-06,1934/1935,Stockport County,Crewe Alexandra,4-0,4,0,Football League Third Division North,3,H,0
 1935-02-06,1934/1935,Bristol City,Bristol Rovers,1-1,1,1,Football League Third Division South,3,D,0
-1935-02-09,1934/1935,Rotherham United,Lincoln City,5-0,5,0,Football League Third Division North,3,H,0
 1935-02-09,1934/1935,Birmingham City,Arsenal,3-0,3,0,Football League First Division,1,H,0
 1935-02-09,1934/1935,Everton,Wolverhampton Wanderers,5-2,5,2,Football League First Division,1,H,0
 1935-02-09,1934/1935,Grimsby Town,Chelsea,3-1,3,1,Football League First Division,1,H,0
@@ -42541,6 +42540,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1935-02-09,1934/1935,Norwich City,Newcastle United,2-0,2,0,Football League Second Division,2,H,0
 1935-02-09,1934/1935,Nottingham Forest,Notts County,2-3,2,3,Football League Second Division,2,A,0
 1935-02-09,1934/1935,Oldham Athletic,Barnsley,1-4,1,4,Football League Second Division,2,A,0
+1935-02-09,1934/1935,Rotherham United,Lincoln City,5-0,5,0,Football League Third Division North,3,H,0
 1935-02-09,1934/1935,Accrington Stanley,Crewe Alexandra,3-0,3,0,Football League Third Division North,3,H,0
 1935-02-09,1934/1935,Chesterfield,Carlisle United,3-0,3,0,Football League Third Division North,3,H,0
 1935-02-09,1934/1935,Darlington,Hartlepool United,3-0,3,0,Football League Third Division North,3,H,0
@@ -45391,6 +45391,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1936-10-03,1936/1937,Sunderland,Everton,3-1,3,1,Football League First Division,1,H,0
 1936-10-03,1936/1937,Manchester United,Arsenal,2-0,2,0,Football League First Division,1,H,0
 1936-10-03,1936/1937,Wolverhampton Wanderers,Bolton Wanderers,2-3,2,3,Football League First Division,1,A,0
+1936-10-03,1936/1937,Derby County,Brentford,2-3,2,3,Football League First Division,1,A,0
 1936-10-03,1936/1937,Swansea City,Fulham,3-0,3,0,Football League Second Division,2,H,0
 1936-10-03,1936/1937,Tottenham Hotspur,Sheffield United,2-2,2,2,Football League Second Division,2,D,0
 1936-10-03,1936/1937,Aston Villa,Coventry City,0-0,0,0,Football League Second Division,2,D,0
@@ -45424,7 +45425,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1936-10-03,1936/1937,Southend United,Millwall,0-0,0,0,Football League Third Division South,3,D,0
 1936-10-03,1936/1937,Torquay United,Leyton Orient,4-1,4,1,Football League Third Division South,3,H,0
 1936-10-03,1936/1937,Watford,Bristol Rovers,3-0,3,0,Football League Third Division South,3,H,0
-1936-10-03,1936/1937,Derby County,Brentford,2-3,2,3,Football League First Division,1,A,0
 1936-10-10,1936/1937,Arsenal,Sheffield Wednesday,1-1,1,1,Football League First Division,1,D,0
 1936-10-10,1936/1937,Birmingham City,Leeds United,2-1,2,1,Football League First Division,1,H,0
 1936-10-10,1936/1937,Bolton Wanderers,Derby County,1-3,1,3,Football League First Division,1,A,0
@@ -46219,6 +46219,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1937-02-06,1936/1937,Newcastle United,Bury,1-3,1,3,Football League Second Division,2,A,0
 1937-02-06,1936/1937,Norwich City,Leicester City,1-2,1,2,Football League Second Division,2,A,0
 1937-02-06,1936/1937,Plymouth Argyle,Chesterfield,1-1,1,1,Football League Second Division,2,D,0
+1937-02-06,1936/1937,Barnsley,Blackpool,2-1,2,1,Football League Second Division,2,H,0
 1937-02-06,1936/1937,Accrington Stanley,Wrexham,2-2,2,2,Football League Third Division North,3,D,0
 1937-02-06,1936/1937,Barrow,York City,2-2,2,2,Football League Third Division North,3,D,0
 1937-02-06,1936/1937,Chester,Hartlepool United,3-0,3,0,Football League Third Division North,3,H,0
@@ -46241,7 +46242,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1937-02-06,1936/1937,Notts County,AFC Bournemouth,4-3,4,3,Football League Third Division South,3,H,0
 1937-02-06,1936/1937,Swindon Town,Newport County,1-2,1,2,Football League Third Division South,3,A,0
 1937-02-06,1936/1937,Walsall,Bristol City,1-5,1,5,Football League Third Division South,3,A,0
-1937-02-06,1936/1937,Barnsley,Blackpool,2-1,2,1,Football League Second Division,2,H,0
 1937-02-10,1936/1937,Sunderland,Bolton Wanderers,3-0,3,0,Football League First Division,1,H,0
 1937-02-10,1936/1937,Wolverhampton Wanderers,Brentford,4-0,4,0,Football League First Division,1,H,0
 1937-02-10,1936/1937,Bury,Norwich City,3-2,3,2,Football League Second Division,2,H,0
@@ -46972,8 +46972,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1937-09-01,1937/1938,Swindon Town,Crystal Palace,4-0,4,0,Football League Third Division South,3,H,0
 1937-09-01,1937/1938,Watford,Bristol City,3-1,3,1,Football League Third Division South,3,H,0
 1937-09-02,1937/1938,Norwich City,Bradford Park Avenue,1-1,1,1,Football League Second Division,2,D,0
-1937-09-02,1937/1938,Carlisle United,Chester,1-3,1,3,Football League Third Division North,3,A,0
 1937-09-02,1937/1938,Sheffield Wednesday,Fulham,2-1,2,1,Football League Second Division,2,H,0
+1937-09-02,1937/1938,Carlisle United,Chester,1-3,1,3,Football League Third Division North,3,A,0
 1937-09-04,1937/1938,Arsenal,Wolverhampton Wanderers,5-0,5,0,Football League First Division,1,H,0
 1937-09-04,1937/1938,Birmingham City,Portsmouth,2-2,2,2,Football League First Division,1,D,0
 1937-09-04,1937/1938,Blackpool,Everton,1-0,1,0,Football League First Division,1,H,0
@@ -47146,7 +47146,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1937-09-16,1937/1938,Brentford,Blackpool,2-4,2,4,Football League First Division,1,A,0
 1937-09-16,1937/1938,Sheffield Wednesday,Tottenham Hotspur,0-3,0,3,Football League Second Division,2,A,0
 1937-09-16,1937/1938,Norwich City,Aston Villa,1-0,1,0,Football League Second Division,2,H,0
-1937-09-18,1937/1938,Tranmere Rovers,Carlisle United,5-0,5,0,Football League Third Division North,3,H,0
 1937-09-18,1937/1938,Birmingham City,Charlton Athletic,1-1,1,1,Football League First Division,1,D,0
 1937-09-18,1937/1938,Blackpool,Leicester City,2-4,2,4,Football League First Division,1,A,0
 1937-09-18,1937/1938,Bolton Wanderers,Everton,1-2,1,2,Football League First Division,1,A,0
@@ -47169,6 +47168,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1937-09-18,1937/1938,Nottingham Forest,Bury,1-0,1,0,Football League Second Division,2,H,0
 1937-09-18,1937/1938,Plymouth Argyle,Swansea City,2-2,2,2,Football League Second Division,2,D,0
 1937-09-18,1937/1938,Southampton,West Ham United,3-3,3,3,Football League Second Division,2,D,0
+1937-09-18,1937/1938,Tranmere Rovers,Carlisle United,5-0,5,0,Football League Third Division North,3,H,0
 1937-09-18,1937/1938,Barrow,Darlington,1-1,1,1,Football League Third Division North,3,D,0
 1937-09-18,1937/1938,Bradford City,Chester,2-2,2,2,Football League Third Division North,3,D,0
 1937-09-18,1937/1938,Crewe Alexandra,Port Vale,1-2,1,2,Football League Third Division North,3,A,0
@@ -78077,8 +78077,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1960-04-02,1959/1960,Barnsley,Wrexham,6-1,6,1,Football League Third Division,3,H,0
 1960-04-04,1959/1960,Mansfield Town,Coventry City,2-4,2,4,Football League Third Division,3,A,0
 1960-04-06,1959/1960,Sheffield Wednesday,Leicester City,2-2,2,2,Football League First Division,1,D,0
-1960-04-06,1959/1960,Liverpool,Derby County,4-1,4,1,Football League Second Division,2,H,0
 1960-04-06,1959/1960,Bradford Park Avenue,Northampton Town,3-0,3,0,Football League Fourth Division,4,H,0
+1960-04-06,1959/1960,Liverpool,Derby County,4-1,4,1,Football League Second Division,2,H,0
 1960-04-09,1959/1960,Arsenal,Chelsea,1-4,1,4,Football League First Division,1,A,0
 1960-04-09,1959/1960,Blackburn Rovers,Newcastle United,1-1,1,1,Football League First Division,1,D,0
 1960-04-09,1959/1960,Blackpool,Birmingham City,0-1,0,1,Football League First Division,1,A,0
@@ -97887,8 +97887,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1970-01-27,1969/1970,Scunthorpe United,Colchester United,1-1,1,1,Football League Fourth Division,4,D,0
 1970-01-27,1969/1970,Halifax Town,Barrow,3-0,3,0,Football League Third Division,3,H,0
 1970-01-27,1969/1970,Walsall,Fulham,1-3,1,3,Football League Third Division,3,A,0
-1970-01-28,1969/1970,Crewe Alexandra,Southend United,5-3,5,3,Football League Fourth Division,4,H,0
 1970-01-28,1969/1970,Sheffield Wednesday,Coventry City,0-1,0,1,Football League First Division,1,A,0
+1970-01-28,1969/1970,Crewe Alexandra,Southend United,5-3,5,3,Football League Fourth Division,4,H,0
 1970-01-31,1969/1970,Burnley,West Ham United,3-2,3,2,Football League First Division,1,H,0
 1970-01-31,1969/1970,Chelsea,Sunderland,3-1,3,1,Football League First Division,1,H,0
 1970-01-31,1969/1970,Coventry City,Arsenal,2-0,2,0,Football League First Division,1,H,0
@@ -105070,7 +105070,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1973-09-28,1973/1974,Stockport County,Newport County,1-1,1,1,Football League Fourth Division,4,D,0
 1973-09-28,1973/1974,Colchester United,Exeter City,1-0,1,0,Football League Fourth Division,4,H,0
 1973-09-28,1973/1974,Tranmere Rovers,Halifax Town,0-1,0,1,Football League Third Division,3,A,0
-1973-09-29,1973/1974,Oxford United,Fulham,0-0,0,0,Football League Second Division,2,D,0
 1973-09-29,1973/1974,Birmingham City,Ipswich Town,0-3,0,3,Football League First Division,1,A,0
 1973-09-29,1973/1974,Burnley,Manchester City,3-0,3,0,Football League First Division,1,H,0
 1973-09-29,1973/1974,Chelsea,Wolverhampton Wanderers,2-2,2,2,Football League First Division,1,D,0
@@ -105092,6 +105091,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1973-09-29,1973/1974,Torquay United,Swansea City,3-1,3,1,Football League Fourth Division,4,H,0
 1973-09-29,1973/1974,Workington,Northampton Town,1-0,1,0,Football League Fourth Division,4,H,0
 1973-09-29,1973/1974,Brentford,Barnsley,5-1,5,1,Football League Fourth Division,4,H,0
+1973-09-29,1973/1974,Oxford United,Fulham,0-0,0,0,Football League Second Division,2,D,0
 1973-09-29,1973/1974,Sheffield Wednesday,Crystal Palace,4-0,4,0,Football League Second Division,2,H,0
 1973-09-29,1973/1974,West Bromwich Albion,Sunderland,1-1,1,1,Football League Second Division,2,D,0
 1973-09-29,1973/1974,Bolton Wanderers,Nottingham Forest,1-0,1,0,Football League Second Division,2,H,0
@@ -109423,6 +109423,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1975-11-01,1975/1976,Rochdale,Tranmere Rovers,4-1,4,1,Football League Fourth Division,4,H,0
 1975-11-01,1975/1976,Torquay United,Newport County,1-1,1,1,Football League Fourth Division,4,D,0
 1975-11-01,1975/1976,Bradford City,Darlington,2-0,2,0,Football League Fourth Division,4,H,0
+1975-11-01,1975/1976,Workington,Southport,2-1,2,1,Football League Fourth Division,4,H,0
 1975-11-01,1975/1976,York City,Sunderland,1-4,1,4,Football League Second Division,2,A,0
 1975-11-01,1975/1976,Portsmouth,Fulham,0-1,0,1,Football League Second Division,2,A,0
 1975-11-01,1975/1976,Bolton Wanderers,Blackpool,1-0,1,0,Football League Second Division,2,H,0
@@ -109442,7 +109443,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1975-11-01,1975/1976,Shrewsbury Town,Chester,2-0,2,0,Football League Third Division,3,H,0
 1975-11-01,1975/1976,Wrexham,Mansfield Town,1-0,1,0,Football League Third Division,3,H,0
 1975-11-01,1975/1976,Grimsby Town,Bury,0-0,0,0,Football League Third Division,3,D,0
-1975-11-01,1975/1976,Workington,Southport,2-1,2,1,Football League Fourth Division,4,H,0
 1975-11-03,1975/1976,Stockport County,Newport County,0-1,0,1,Football League Fourth Division,4,A,0
 1975-11-03,1975/1976,Rochdale,Northampton Town,0-2,0,2,Football League Fourth Division,4,A,0
 1975-11-03,1975/1976,Darlington,Hartlepool United,1-2,1,2,Football League Fourth Division,4,A,0
@@ -113258,7 +113258,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1977-10-03,1977/1978,Southend United,Stockport County,0-2,0,2,Football League Fourth Division,4,A,0
 1977-10-03,1977/1978,Wrexham,Cambridge United,4-1,4,1,Football League Third Division,3,H,0
 1977-10-03,1977/1978,Tranmere Rovers,Exeter City,2-1,2,1,Football League Third Division,3,H,0
-1977-10-04,1977/1978,Bolton Wanderers,Blackburn Rovers,4-2,4,2,Football League Second Division,2,H,0
 1977-10-04,1977/1978,Coventry City,Manchester City,4-2,4,2,Football League First Division,1,H,0
 1977-10-04,1977/1978,Arsenal,Liverpool,0-0,0,0,Football League First Division,1,D,0
 1977-10-04,1977/1978,Birmingham City,Queens Park Rangers,2-1,2,1,Football League First Division,1,H,0
@@ -113272,6 +113271,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1977-10-04,1977/1978,Rochdale,Halifax Town,3-1,3,1,Football League Fourth Division,4,H,0
 1977-10-04,1977/1978,Swansea City,Southport,1-1,1,1,Football League Fourth Division,4,D,0
 1977-10-04,1977/1978,Darlington,Northampton Town,2-0,2,0,Football League Fourth Division,4,H,0
+1977-10-04,1977/1978,Bolton Wanderers,Blackburn Rovers,4-2,4,2,Football League Second Division,2,H,0
 1977-10-04,1977/1978,Sunderland,Cardiff City,1-1,1,1,Football League Second Division,2,D,0
 1977-10-04,1977/1978,Sheffield United,Notts County,4-1,4,1,Football League Second Division,2,H,0
 1977-10-04,1977/1978,Blackpool,Crystal Palace,3-1,3,1,Football League Second Division,2,H,0
@@ -116027,8 +116027,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1979-02-21,1978/1979,Reading,Hereford United,3-0,3,0,Football League Fourth Division,4,H,0
 1979-02-21,1978/1979,Stockport County,Doncaster Rovers,0-1,0,1,Football League Fourth Division,4,A,0
 1979-02-21,1978/1979,Chester,Gillingham,1-1,1,1,Football League Third Division,3,D,0
-1979-02-23,1978/1979,Colchester United,Lincoln City,2-0,2,0,Football League Third Division,3,H,0
 1979-02-23,1978/1979,Crewe Alexandra,Darlington,1-1,1,1,Football League Fourth Division,4,D,0
+1979-02-23,1978/1979,Colchester United,Lincoln City,2-0,2,0,Football League Third Division,3,H,0
 1979-02-24,1978/1979,Arsenal,Wolverhampton Wanderers,0-1,0,1,Football League First Division,1,A,0
 1979-02-24,1978/1979,Birmingham City,Tottenham Hotspur,1-0,1,0,Football League First Division,1,H,0
 1979-02-24,1978/1979,Bolton Wanderers,Chelsea,2-1,2,1,Football League First Division,1,H,0
@@ -117305,9 +117305,9 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1979-10-02,1979/1980,Grimsby Town,Bury,1-0,1,0,Football League Third Division,3,H,0
 1979-10-02,1979/1980,Barnsley,Blackburn Rovers,1-1,1,1,Football League Third Division,3,D,0
 1979-10-03,1979/1980,Bradford City,Port Vale,2-0,2,0,Football League Fourth Division,4,H,0
-1979-10-03,1979/1980,Blackpool,Sheffield United,2-3,2,3,Football League Third Division,3,A,0
 1979-10-03,1979/1980,Hereford United,Torquay United,0-0,0,0,Football League Fourth Division,4,D,0
 1979-10-03,1979/1980,Lincoln City,Walsall,2-2,2,2,Football League Fourth Division,4,D,0
+1979-10-03,1979/1980,Blackpool,Sheffield United,2-3,2,3,Football League Third Division,3,A,0
 1979-10-03,1979/1980,Exeter City,Brentford,0-0,0,0,Football League Third Division,3,D,0
 1979-10-05,1979/1980,Stockport County,Hereford United,2-1,2,1,Football League Fourth Division,4,H,0
 1979-10-05,1979/1980,Colchester United,Reading,1-1,1,1,Football League Third Division,3,D,0
@@ -117477,6 +117477,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1979-10-20,1979/1980,Preston North End,Burnley,3-2,3,2,Football League Second Division,2,H,0
 1979-10-20,1979/1980,Shrewsbury Town,Wrexham,3-1,3,1,Football League Second Division,2,H,0
 1979-10-20,1979/1980,Sunderland,Queens Park Rangers,3-0,3,0,Football League Second Division,2,H,0
+1979-10-20,1979/1980,Cambridge United,Leyton Orient,1-1,1,1,Football League Second Division,2,D,0
 1979-10-20,1979/1980,Bury,Sheffield United,1-2,1,2,Football League Third Division,3,A,0
 1979-10-20,1979/1980,Carlisle United,Barnsley,3-1,3,1,Football League Third Division,3,H,0
 1979-10-20,1979/1980,Chester,Hull City,2-1,2,1,Football League Third Division,3,H,0
@@ -117488,7 +117489,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1979-10-20,1979/1980,Sheffield Wednesday,Oxford United,2-2,2,2,Football League Third Division,3,D,0
 1979-10-20,1979/1980,Swindon Town,Southend United,1-0,1,0,Football League Third Division,3,H,0
 1979-10-20,1979/1980,Brentford,Blackburn Rovers,2-0,2,0,Football League Third Division,3,H,0
-1979-10-20,1979/1980,Cambridge United,Leyton Orient,1-1,1,1,Football League Second Division,2,D,0
 1979-10-22,1979/1980,Port Vale,Tranmere Rovers,0-1,0,1,Football League Fourth Division,4,A,0
 1979-10-22,1979/1980,Stockport County,Hartlepool United,0-0,0,0,Football League Fourth Division,4,D,0
 1979-10-22,1979/1980,Brentford,Sheffield United,1-2,1,2,Football League Third Division,3,A,0
@@ -117678,8 +117678,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1979-11-13,1979/1980,Gillingham,Southend United,1-0,1,0,Football League Third Division,3,H,0
 1979-11-14,1979/1980,Chelsea,West Ham United,2-1,2,1,Football League Second Division,2,H,0
 1979-11-14,1979/1980,Blackburn Rovers,Chesterfield,1-0,1,0,Football League Third Division,3,H,0
-1979-11-16,1979/1980,Colchester United,Plymouth Argyle,5-2,5,2,Football League Third Division,3,H,0
 1979-11-16,1979/1980,Stockport County,Newport County,0-5,0,5,Football League Fourth Division,4,A,0
+1979-11-16,1979/1980,Colchester United,Plymouth Argyle,5-2,5,2,Football League Third Division,3,H,0
 1979-11-17,1979/1980,Arsenal,Everton,2-0,2,0,Football League First Division,1,H,0
 1979-11-17,1979/1980,Aston Villa,Stoke City,2-1,2,1,Football League First Division,1,H,0
 1979-11-17,1979/1980,Bolton Wanderers,Manchester City,0-1,0,1,Football League First Division,1,A,0
@@ -118067,7 +118067,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1980-01-18,1979/1980,Newport County,Huddersfield Town,2-2,2,2,Football League Fourth Division,4,D,0
 1980-01-18,1979/1980,Colchester United,Chesterfield,0-1,0,1,Football League Third Division,3,A,0
 1980-01-18,1979/1980,Blackpool,Southend United,1-0,1,0,Football League Third Division,3,H,0
-1980-01-19,1979/1980,Newcastle United,Leyton Orient,2-0,2,0,Football League Second Division,2,H,0
 1980-01-19,1979/1980,Arsenal,Derby County,2-0,2,0,Football League First Division,1,H,0
 1980-01-19,1979/1980,Bristol City,Ipswich Town,0-3,0,3,Football League First Division,1,A,0
 1980-01-19,1979/1980,Coventry City,Liverpool,1-0,1,0,Football League First Division,1,H,0
@@ -118077,6 +118076,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1980-01-19,1979/1980,Leeds United,Nottingham Forest,1-2,1,2,Football League First Division,1,A,0
 1980-01-19,1979/1980,Darlington,Hartlepool United,0-1,0,1,Football League Fourth Division,4,A,0
 1980-01-19,1979/1980,Torquay United,Doncaster Rovers,2-2,2,2,Football League Fourth Division,4,D,0
+1980-01-19,1979/1980,Newcastle United,Leyton Orient,2-0,2,0,Football League Second Division,2,H,0
 1980-01-19,1979/1980,Wrexham,Charlton Athletic,3-2,3,2,Football League Second Division,2,H,0
 1980-01-19,1979/1980,West Ham United,Preston North End,2-0,2,0,Football League Second Division,2,H,0
 1980-01-19,1979/1980,Watford,Bristol Rovers,0-0,0,0,Football League Second Division,2,D,0
@@ -121373,7 +121373,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1981-10-16,1981/1982,Colchester United,York City,4-0,4,0,Football League Fourth Division,4,H,0
 1981-10-16,1981/1982,Stockport County,Crewe Alexandra,2-0,2,0,Football League Fourth Division,4,H,0
 1981-10-16,1981/1982,Leicester City,Chelsea,1-1,1,1,Football League Second Division,2,D,0
-1981-10-17,1981/1982,Doncaster Rovers,Millwall,1-0,1,0,Football League Third Division,3,H,0
 1981-10-17,1981/1982,Arsenal,Manchester City,1-0,1,0,Football League First Division,1,H,0
 1981-10-17,1981/1982,Aston Villa,West Ham United,3-2,3,2,Football League First Division,1,H,0
 1981-10-17,1981/1982,Everton,Ipswich Town,2-1,2,1,Football League First Division,1,H,0
@@ -121404,6 +121403,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1981-10-17,1981/1982,Luton Town,Grimsby Town,6-0,6,0,Football League Second Division,2,H,0
 1981-10-17,1981/1982,Norwich City,Shrewsbury Town,2-1,2,1,Football League Second Division,2,H,0
 1981-10-17,1981/1982,Rotherham United,Oldham Athletic,1-2,1,2,Football League Second Division,2,A,0
+1981-10-17,1981/1982,Doncaster Rovers,Millwall,1-0,1,0,Football League Third Division,3,H,0
 1981-10-17,1981/1982,Carlisle United,Plymouth Argyle,3-1,3,1,Football League Third Division,3,H,0
 1981-10-17,1981/1982,Chesterfield,Southend United,1-2,1,2,Football League Third Division,3,A,0
 1981-10-17,1981/1982,Fulham,Newport County,3-1,3,1,Football League Third Division,3,H,0
@@ -126477,8 +126477,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1984-03-13,1983/1984,Coventry City,Aston Villa,3-3,3,3,Football League First Division,1,D,0
 1984-03-13,1983/1984,Bristol City,Rochdale,1-1,1,1,Football League Fourth Division,4,D,0
 1984-03-13,1983/1984,Barnsley,Shrewsbury Town,3-0,3,0,Football League Second Division,2,H,0
-1984-03-14,1983/1984,Oxford United,Gillingham,0-1,0,1,Football League Third Division,3,A,0
 1984-03-14,1983/1984,Nottingham Forest,Everton,1-0,1,0,Football League First Division,1,H,0
+1984-03-14,1983/1984,Oxford United,Gillingham,0-1,0,1,Football League Third Division,3,A,0
 1984-03-16,1983/1984,Southampton,Liverpool,2-0,2,0,Football League First Division,1,H,0
 1984-03-16,1983/1984,Stockport County,Chesterfield,2-0,2,0,Football League Fourth Division,4,H,0
 1984-03-16,1983/1984,Chelsea,Blackburn Rovers,2-1,2,1,Football League Second Division,2,H,0
@@ -128619,9 +128619,9 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1985-04-03,1984/1985,Hereford United,Rochdale,1-2,1,2,Football League Fourth Division,4,A,0
 1985-04-03,1984/1985,Hartlepool United,Stockport County,5-1,5,1,Football League Fourth Division,4,H,0
 1985-04-03,1984/1985,Derby County,Millwall,1-2,1,2,Football League Third Division,3,A,0
+1985-04-05,1984/1985,Chester,Peterborough United,1-3,1,3,Football League Fourth Division,4,A,0
 1985-04-05,1984/1985,Grimsby Town,Birmingham City,1-0,1,0,Football League Second Division,2,H,0
 1985-04-05,1984/1985,Plymouth Argyle,Bristol City,1-0,1,0,Football League Third Division,3,H,0
-1985-04-05,1984/1985,Chester,Peterborough United,1-3,1,3,Football League Fourth Division,4,A,0
 1985-04-06,1984/1985,West Ham United,Tottenham Hotspur,1-1,1,1,Football League First Division,1,D,0
 1985-04-06,1984/1985,Arsenal,Norwich City,2-0,2,0,Football League First Division,1,H,0
 1985-04-06,1984/1985,Aston Villa,Sheffield Wednesday,3-0,3,0,Football League First Division,1,H,0
@@ -135109,8 +135109,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1988-05-04,1987/1988,Nottingham Forest,Norwich City,2-0,2,0,Football League First Division,1,H,0
 1988-05-04,1987/1988,Tottenham Hotspur,Luton Town,2-1,2,1,Football League First Division,1,H,0
 1988-05-04,1987/1988,Burnley,Torquay United,1-0,1,0,Football League Fourth Division,4,H,0
-1988-05-06,1987/1988,Birmingham City,Leeds United,0-0,0,0,Football League Second Division,2,D,0
 1988-05-06,1987/1988,Colchester United,Tranmere Rovers,0-0,0,0,Football League Fourth Division,4,D,0
+1988-05-06,1987/1988,Birmingham City,Leeds United,0-0,0,0,Football League Second Division,2,D,0
 1988-05-07,1987/1988,Everton,Arsenal,1-2,1,2,Football League First Division,1,A,0
 1988-05-07,1987/1988,Manchester United,Portsmouth,4-1,4,1,Football League First Division,1,H,0
 1988-05-07,1987/1988,Newcastle United,West Ham United,2-1,2,1,Football League First Division,1,H,0
@@ -146692,6 +146692,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1994-02-22,1993/1994,Luton Town,Portsmouth,4-1,4,1,Football League First Division,2,H,0
 1994-02-22,1993/1994,Charlton Athletic,Sunderland,0-0,0,0,Football League First Division,2,D,0
 1994-02-22,1993/1994,Stoke City,Bolton Wanderers,2-0,2,0,Football League First Division,2,H,0
+1994-02-22,1993/1994,Derby County,Middlesbrough,0-1,0,1,Football League First Division,2,A,0
 1994-02-22,1993/1994,Brentford,Hull City,0-3,0,3,Football League Second Division,3,A,0
 1994-02-22,1993/1994,Wrexham,Fulham,2-0,2,0,Football League Second Division,3,H,0
 1994-02-22,1993/1994,Plymouth Argyle,Blackpool,2-1,2,1,Football League Second Division,3,H,0
@@ -146700,7 +146701,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1994-02-22,1993/1994,Norwich City,Blackburn Rovers,2-2,2,2,Premier League,1,D,0
 1994-02-22,1993/1994,Aston Villa,Manchester City,0-0,0,0,Premier League,1,D,0
 1994-02-22,1993/1994,Ipswich Town,Sheffield United,3-2,3,2,Premier League,1,H,0
-1994-02-22,1993/1994,Derby County,Middlesbrough,0-1,0,1,Football League First Division,2,A,0
 1994-02-23,1993/1994,Leicester City,Tranmere Rovers,1-1,1,1,Football League First Division,2,D,0
 1994-02-23,1993/1994,Bristol Rovers,Brighton & Hove Albion,1-0,1,0,Football League Second Division,3,H,0
 1994-02-23,1993/1994,Newcastle United,Coventry City,4-0,4,0,Premier League,1,H,0
@@ -147254,12 +147254,12 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1994-04-23,1993/1994,West Ham United,Liverpool,1-2,1,2,Premier League,1,A,0
 1994-04-24,1993/1994,Nottingham Forest,West Bromwich Albion,2-1,2,1,Football League First Division,2,H,0
 1994-04-24,1993/1994,Blackburn Rovers,Queens Park Rangers,1-1,1,1,Premier League,1,D,0
-1994-04-26,1993/1994,Bradford City,Stockport County,1-2,1,2,Football League Second Division,3,A,0
 1994-04-26,1993/1994,Luton Town,Millwall,1-1,1,1,Football League First Division,2,D,0
 1994-04-26,1993/1994,Sunderland,Oxford United,2-3,2,3,Football League First Division,2,A,0
 1994-04-26,1993/1994,Portsmouth,Leicester City,0-1,0,1,Football League First Division,2,A,0
 1994-04-26,1993/1994,Middlesbrough,Barnsley,5-0,5,0,Football League First Division,2,H,0
 1994-04-26,1993/1994,Tranmere Rovers,Charlton Athletic,2-0,2,0,Football League First Division,2,H,0
+1994-04-26,1993/1994,Bradford City,Stockport County,1-2,1,2,Football League Second Division,3,A,0
 1994-04-26,1993/1994,Burnley,Rotherham United,0-0,0,0,Football League Second Division,3,D,0
 1994-04-26,1993/1994,Wrexham,Plymouth Argyle,0-3,0,3,Football League Second Division,3,A,0
 1994-04-26,1993/1994,Swansea City,Port Vale,0-1,0,1,Football League Second Division,3,A,0
@@ -148357,6 +148357,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1994-12-27,1994/1995,Southend United,West Bromwich Albion,2-1,2,1,Football League First Division,2,H,0
 1994-12-27,1994/1995,Swindon Town,Sheffield United,1-3,1,3,Football League First Division,2,A,0
 1994-12-27,1994/1995,Millwall,Watford,2-1,2,1,Football League First Division,2,H,0
+1994-12-27,1994/1995,Grimsby Town,Oldham Athletic,1-3,1,3,Football League First Division,2,A,0
 1994-12-27,1994/1995,Oxford United,Wycombe Wanderers,0-2,0,2,Football League Second Division,3,A,0
 1994-12-27,1994/1995,Wrexham,Peterborough United,3-3,3,3,Football League Second Division,3,D,0
 1994-12-27,1994/1995,Huddersfield Town,Rotherham United,1-0,1,0,Football League Second Division,3,H,0
@@ -148377,7 +148378,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1994-12-27,1994/1995,Fulham,Colchester United,1-2,1,2,Football League Third Division,4,A,0
 1994-12-27,1994/1995,Nottingham Forest,Norwich City,1-0,1,0,Premier League,1,H,0
 1994-12-27,1994/1995,Tottenham Hotspur,Crystal Palace,0-0,0,0,Premier League,1,D,0
-1994-12-27,1994/1995,Grimsby Town,Oldham Athletic,1-3,1,3,Football League First Division,2,A,0
 1994-12-28,1994/1995,Middlesbrough,Notts County,2-1,2,1,Football League First Division,2,H,0
 1994-12-28,1994/1995,Port Vale,Reading,0-2,0,2,Football League First Division,2,A,0
 1994-12-28,1994/1995,Wolverhampton Wanderers,Charlton Athletic,2-0,2,0,Football League First Division,2,H,0
@@ -148981,11 +148981,11 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1995-03-21,1994/1995,Brentford,Wycombe Wanderers,0-0,0,0,Football League Second Division,3,D,0
 1995-03-21,1994/1995,Bradford City,Swansea City,1-3,1,3,Football League Second Division,3,A,0
 1995-03-21,1994/1995,AFC Bournemouth,Stockport County,2-0,2,0,Football League Second Division,3,H,0
-1995-03-21,1994/1995,Wimbledon,Manchester City,2-0,2,0,Premier League,1,H,0
 1995-03-21,1994/1995,Scarborough,Bury,1-2,1,2,Football League Third Division,4,A,0
 1995-03-21,1994/1995,Rochdale,Darlington,2-0,2,0,Football League Third Division,4,H,0
 1995-03-21,1994/1995,Exeter City,Preston North End,0-1,0,1,Football League Third Division,4,A,0
 1995-03-21,1994/1995,Hartlepool United,Doncaster Rovers,2-1,2,1,Football League Third Division,4,H,0
+1995-03-21,1994/1995,Wimbledon,Manchester City,2-0,2,0,Premier League,1,H,0
 1995-03-22,1994/1995,Bolton Wanderers,Sheffield United,1-1,1,1,Football League First Division,2,D,0
 1995-03-22,1994/1995,West Bromwich Albion,Millwall,3-0,3,0,Football League First Division,2,H,0
 1995-03-22,1994/1995,Derby County,Swindon Town,3-1,3,1,Football League First Division,2,H,0
@@ -151032,13 +151032,13 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1996-03-23,1995/1996,Rochdale,Wigan Athletic,0-2,0,2,Football League Third Division,4,A,0
 1996-03-23,1995/1996,Scunthorpe United,Fulham,3-1,3,1,Football League Third Division,4,H,0
 1996-03-23,1995/1996,Colchester United,Torquay United,3-1,3,1,Football League Third Division,4,H,0
+1996-03-23,1995/1996,Darlington,Hereford United,1-0,1,0,Football League Third Division,4,H,0
 1996-03-23,1995/1996,Everton,Wimbledon,2-4,2,4,Premier League,1,A,0
 1996-03-23,1995/1996,Arsenal,Newcastle United,2-0,2,0,Premier League,1,H,0
 1996-03-23,1995/1996,Bolton Wanderers,Sheffield Wednesday,2-1,2,1,Premier League,1,H,0
 1996-03-23,1995/1996,Chelsea,Queens Park Rangers,1-1,1,1,Premier League,1,D,0
 1996-03-23,1995/1996,Nottingham Forest,Liverpool,1-0,1,0,Premier League,1,H,0
 1996-03-23,1995/1996,West Ham United,Manchester City,4-2,4,2,Premier League,1,H,0
-1996-03-23,1995/1996,Darlington,Hereford United,1-0,1,0,Football League Third Division,4,H,0
 1996-03-24,1995/1996,Huddersfield Town,Grimsby Town,1-3,1,3,Football League First Division,2,A,0
 1996-03-24,1995/1996,Manchester United,Tottenham Hotspur,1-0,1,0,Premier League,1,H,0
 1996-03-25,1995/1996,Doncaster Rovers,Mansfield Town,0-0,0,0,Football League Third Division,4,D,0
@@ -151329,7 +151329,6 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1996-04-20,1995/1996,Torquay United,Chester,1-1,1,1,Football League Third Division,4,D,0
 1996-04-20,1995/1996,Fulham,Wigan Athletic,1-0,1,0,Football League Third Division,4,H,0
 1996-04-21,1995/1996,Sunderland,Stoke City,0-0,0,0,Football League First Division,2,D,0
-1996-04-23,1995/1996,Hereford United,Darlington,0-1,0,1,Football League Third Division,4,A,0
 1996-04-23,1995/1996,Watford,Grimsby Town,6-3,6,3,Football League First Division,2,H,0
 1996-04-23,1995/1996,Port Vale,Luton Town,1-0,1,0,Football League First Division,2,H,0
 1996-04-23,1995/1996,Walsall,Hull City,3-0,3,0,Football League Second Division,3,H,0
@@ -151339,6 +151338,7 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1996-04-23,1995/1996,Carlisle United,York City,2-0,2,0,Football League Second Division,3,H,0
 1996-04-23,1995/1996,Burnley,Bristol Rovers,0-1,0,1,Football League Second Division,3,A,0
 1996-04-23,1995/1996,Notts County,Brighton & Hove Albion,2-1,2,1,Football League Second Division,3,H,0
+1996-04-23,1995/1996,Hereford United,Darlington,0-1,0,1,Football League Third Division,4,A,0
 1996-04-23,1995/1996,Scunthorpe United,Doncaster Rovers,2-2,2,2,Football League Third Division,4,D,0
 1996-04-23,1995/1996,Mansfield Town,Torquay United,2-0,2,0,Football League Third Division,4,H,0
 1996-04-23,1995/1996,Chester,Northampton Town,1-0,1,0,Football League Third Division,4,H,0
@@ -154043,8 +154043,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1997-10-22,1997/1998,Charlton Athletic,Birmingham City,1-1,1,1,Football League First Division,2,D,0
 1997-10-22,1997/1998,Brighton & Hove Albion,Lincoln City,0-1,0,1,Football League Third Division,4,A,0
 1997-10-22,1997/1998,Derby County,Wimbledon,1-1,1,1,Premier League,1,D,0
-1997-10-24,1997/1998,Doncaster Rovers,Swansea City,0-3,0,3,Football League Third Division,4,A,0
 1997-10-24,1997/1998,Reading,Nottingham Forest,3-3,3,3,Football League First Division,2,D,0
+1997-10-24,1997/1998,Doncaster Rovers,Swansea City,0-3,0,3,Football League Third Division,4,A,0
 1997-10-25,1997/1998,Bradford City,Crewe Alexandra,1-0,1,0,Football League First Division,2,H,0
 1997-10-25,1997/1998,Birmingham City,Oxford United,0-0,0,0,Football League First Division,2,D,0
 1997-10-25,1997/1998,Ipswich Town,Bury,2-0,2,0,Football League First Division,2,H,0
@@ -154300,8 +154300,8 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 1997-11-23,1997/1998,West Bromwich Albion,Birmingham City,1-0,1,0,Football League First Division,2,H,0
 1997-11-23,1997/1998,Leeds United,West Ham United,3-1,3,1,Premier League,1,H,0
 1997-11-24,1997/1998,Tottenham Hotspur,Crystal Palace,0-1,0,1,Premier League,1,A,0
-1997-11-26,1997/1998,Chester,Swansea City,2-0,2,0,Football League Third Division,4,H,0
 1997-11-26,1997/1998,Middlesbrough,Nottingham Forest,0-0,0,0,Football League First Division,2,D,0
+1997-11-26,1997/1998,Chester,Swansea City,2-0,2,0,Football League Third Division,4,H,0
 1997-11-26,1997/1998,Chelsea,Everton,2-0,2,0,Premier League,1,H,0
 1997-11-28,1997/1998,Charlton Athletic,Swindon Town,3-0,3,0,Football League First Division,2,H,0
 1997-11-29,1997/1998,Sheffield United,Crewe Alexandra,1-0,1,0,Football League First Division,2,H,0
@@ -212990,3 +212990,27 @@ Date,Season,HomeTeam,AwayTeam,Score,hGoal,aGoal,Division,Tier,Result,Expunged
 2026-11-29,2026/2027,Fulham,AFC Bournemouth,1-2,1,2,Premier League,1,A,0
 2026-11-29,2026/2027,Sunderland,Tottenham Hotspur,0-2,0,2,Premier League,1,A,0
 2026-11-29,2026/2027,Arsenal,Manchester City,2-2,2,2,Premier League,1,D,0
+2026-12-01,2026/2027,Leyton Orient,Peterborough United,2-1,2,1,EFL League One,3,H,0
+2026-12-01,2026/2027,Barnsley,Wycombe Wanderers,2-2,2,2,EFL League One,3,D,0
+2026-12-01,2026/2027,Blackpool,Luton Town,0-2,0,2,EFL League One,3,A,0
+2026-12-01,2026/2027,Bradford City,Milton Keynes Dons,1-1,1,1,EFL League One,3,D,0
+2026-12-01,2026/2027,Burton Albion,Wigan Athletic,1-1,1,1,EFL League One,3,D,0
+2026-12-01,2026/2027,Cambridge United,Leicester City,3-0,3,0,EFL League One,3,H,0
+2026-12-01,2026/2027,Huddersfield Town,Stevenage,1-0,1,0,EFL League One,3,H,0
+2026-12-01,2026/2027,Mansfield Town,Stockport County,0-2,0,2,EFL League One,3,A,0
+2026-12-01,2026/2027,Notts County,AFC Wimbledon,1-1,1,1,EFL League One,3,D,0
+2026-12-01,2026/2027,Oxford United,Sheffield Wednesday,2-1,2,1,EFL League One,3,H,0
+2026-12-01,2026/2027,Plymouth Argyle,Bromley,2-2,2,2,EFL League One,3,D,0
+2026-12-01,2026/2027,Reading,Doncaster Rovers,1-2,1,2,EFL League One,3,A,0
+2026-12-01,2026/2027,Accrington Stanley,Crewe Alexandra,0-2,0,2,EFL League Two,4,A,0
+2026-12-01,2026/2027,Barnet,Rotherham United,3-0,3,0,EFL League Two,4,H,0
+2026-12-01,2026/2027,Cheltenham Town,Rochdale,1-2,1,2,EFL League Two,4,A,0
+2026-12-01,2026/2027,Chesterfield,Exeter City,1-0,1,0,EFL League Two,4,H,0
+2026-12-01,2026/2027,Crawley Town,Port Vale,0-3,0,3,EFL League Two,4,A,0
+2026-12-01,2026/2027,Gillingham,Swindon Town,1-0,1,0,EFL League Two,4,H,0
+2026-12-01,2026/2027,Grimsby Town,Colchester United,2-1,2,1,EFL League Two,4,H,0
+2026-12-01,2026/2027,Newport County,Walsall,2-2,2,2,EFL League Two,4,D,0
+2026-12-01,2026/2027,Northampton Town,Fleetwood Town,0-1,0,1,EFL League Two,4,A,0
+2026-12-01,2026/2027,Oldham Athletic,Bristol Rovers,0-0,0,0,EFL League Two,4,D,0
+2026-12-01,2026/2027,York City,Shrewsbury Town,4-1,4,1,EFL League Two,4,H,0
+2026-12-01,2026/2027,Coventry City,Ipswich Town,2-0,2,0,Premier League,1,H,0
