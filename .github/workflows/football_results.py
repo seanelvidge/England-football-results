@@ -945,7 +945,7 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '\n'
         'A number of tools make use of the data, I have made a few demonstrations such as a [historic league table generator](https://seanelvidge.com/leaguetable), [head-to-head statistics](https://seanelvidge.com/h2h) and a [match outcome predictor](https://seanelvidge.com/matchProbs) which are all available at [seanelvidge.com/tools](https://seanelvidge.com/tools/).\n'
         '\n'
-        'Excellent "third-party" tools both commerical and non-commercial also use the data provided here. These include the incredibly nicely presented [historic league tables built by Jon Sinclair](https://wfc.net/AllLeagues/index.php) and the [FourFours game by Why We Bother](https://whywebother.com/play/four-fours/).
+        'Excellent "third-party" tools both commerical and non-commercial also use the data provided here. These include the incredibly nicely presented [historic league tables built by Jon Sinclair](https://wfc.net/AllLeagues/index.php) and the [FourFours game by Why We Bother](https://whywebother.com/play/four-fours/).\n'
         '\n'
         '## Licence and attribution\n'
         '\n'
