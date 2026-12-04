@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-02",
-  "matches": 213023,
+  "as_of": "2026-12-03",
+  "matches": 213024,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -17,8 +17,8 @@
   },
   "tiers": {
     "1": {
-      "home_advantage": 0.1778011134629061,
-      "log_draw": -0.2804504608734207,
+      "home_advantage": 0.1776309285197368,
+      "log_draw": -0.27971912052604103,
       "log_excess_margin": -0.41390809282942154
     },
     "2": {
@@ -363,9 +363,9 @@
       "tier": 1
     },
     "Fulham": {
-      "skill": 1.367816215765597,
-      "variance": 0.05414590606128323,
-      "date": "2026-11-29",
+      "skill": 1.3761055823350545,
+      "variance": 0.053199480096798424,
+      "date": "2026-12-03",
       "tier": 1
     },
     "Oldham Athletic": {
@@ -381,9 +381,9 @@
       "tier": 4
     },
     "Tottenham Hotspur": {
-      "skill": 1.433831694636591,
-      "variance": 0.051997514433473675,
-      "date": "2026-11-29",
+      "skill": 1.4264179844360783,
+      "variance": 0.051186457892079824,
+      "date": "2026-12-03",
       "tier": 1
     },
     "Huddersfield Town": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "c5329ac17d90ce2f6612925f2b514e3cd8f7a4d4da4a19f32039cdde16bfde83",
+  "ranked_sha256": "f4339c401140a9df0755180a01d2587a75f5bc6bbabc966c850e4815a06e7e1f",
   "source_sha256": "8150633cc2a90f5ef1706fdd04ac34ec2312de4bc6e7fa92009b8bd19002ed70"
 }
