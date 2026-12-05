@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-03",
-  "matches": 213024,
+  "as_of": "2026-12-04",
+  "matches": 213025,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -22,8 +22,8 @@
       "log_excess_margin": -0.41390809282942154
     },
     "2": {
-      "home_advantage": 0.19711754641790621,
-      "log_draw": -0.2378072663178451,
+      "home_advantage": 0.19730685303863854,
+      "log_draw": -0.2370828800982832,
       "log_excess_margin": -0.5071381787901149
     },
     "3": {
@@ -147,9 +147,9 @@
       "tier": 4
     },
     "Sheffield United": {
-      "skill": 0.4775282175344331,
-      "variance": 0.04588290937053941,
-      "date": "2026-11-28",
+      "skill": 0.4843366067713474,
+      "variance": 0.04578519128879907,
+      "date": "2026-12-04",
       "tier": 2
     },
     "Lincoln City": {
@@ -411,9 +411,9 @@
       "tier": 1
     },
     "West Ham United": {
-      "skill": 0.9960367633754622,
-      "variance": 0.05376635933989006,
-      "date": "2026-11-28",
+      "skill": 0.9842230132359127,
+      "variance": 0.05318160655437542,
+      "date": "2026-12-04",
       "tier": 2
     },
     "Cardiff City": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "f4339c401140a9df0755180a01d2587a75f5bc6bbabc966c850e4815a06e7e1f",
+  "ranked_sha256": "a3fa9f30f99f4c247451c3fea63938af17d5117660b1636de3eda22b023b42d8",
   "source_sha256": "8150633cc2a90f5ef1706fdd04ac34ec2312de4bc6e7fa92009b8bd19002ed70"
 }
