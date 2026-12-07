@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-05",
-  "matches": 213045,
+  "as_of": "2026-12-06",
+  "matches": 213049,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -17,13 +17,13 @@
   },
   "tiers": {
     "1": {
-      "home_advantage": 0.17801476247631473,
-      "log_draw": -0.27846788467460376,
-      "log_excess_margin": -0.4130474660925618
+      "home_advantage": 0.17705709925504523,
+      "log_draw": -0.2772478808187388,
+      "log_excess_margin": -0.41335985919105095
     },
     "2": {
-      "home_advantage": 0.1984581029701308,
-      "log_draw": -0.23782439744592623,
+      "home_advantage": 0.19813018948479458,
+      "log_draw": -0.2370854287072355,
       "log_excess_margin": -0.5072019456171003
     },
     "3": {
@@ -51,9 +51,9 @@
       "tier": 2
     },
     "Everton": {
-      "skill": 1.3926238310426466,
-      "variance": 0.05132711695717492,
-      "date": "2026-12-02",
+      "skill": 1.3868002689003114,
+      "variance": 0.05054144817397891,
+      "date": "2026-12-06",
       "tier": 1
     },
     "Accrington F.C.": {
@@ -63,15 +63,15 @@
       "tier": 1
     },
     "Preston North End": {
-      "skill": 0.09207400849038651,
-      "variance": 0.04627593045040848,
-      "date": "2026-11-28",
+      "skill": 0.10664736512800149,
+      "variance": 0.04658390070757081,
+      "date": "2026-12-06",
       "tier": 2
     },
     "Burnley": {
-      "skill": 0.4032135444424726,
-      "variance": 0.051565981683797606,
-      "date": "2026-11-28",
+      "skill": 0.3877704404944517,
+      "variance": 0.051557740223055724,
+      "date": "2026-12-06",
       "tier": 2
     },
     "Stoke City": {
@@ -111,9 +111,9 @@
       "tier": 3
     },
     "Sunderland": {
-      "skill": 1.131582936225081,
-      "variance": 0.05220380833791867,
-      "date": "2026-12-02",
+      "skill": 1.1824080178149736,
+      "variance": 0.05128346939337789,
+      "date": "2026-12-06",
       "tier": 1
     },
     "Darwen": {
@@ -225,15 +225,15 @@
       "tier": 1
     },
     "Arsenal": {
-      "skill": 2.091267063552263,
-      "variance": 0.053853088645556976,
-      "date": "2026-12-02",
+      "skill": 2.075933079696454,
+      "variance": 0.05302441156580585,
+      "date": "2026-12-06",
       "tier": 1
     },
     "Newcastle United": {
-      "skill": 1.4917188481632089,
-      "variance": 0.05142649346182353,
-      "date": "2026-12-02",
+      "skill": 1.4426986546722174,
+      "variance": 0.050556897591722445,
+      "date": "2026-12-06",
       "tier": 1
     },
     "Burton Wanderers": {
@@ -363,9 +363,9 @@
       "tier": 1
     },
     "Fulham": {
-      "skill": 1.3761055823350545,
-      "variance": 0.053199480096798424,
-      "date": "2026-12-03",
+      "skill": 1.3827018946190275,
+      "variance": 0.05213897597693651,
+      "date": "2026-12-06",
       "tier": 1
     },
     "Oldham Athletic": {
@@ -381,9 +381,9 @@
       "tier": 4
     },
     "Tottenham Hotspur": {
-      "skill": 1.4264179844360783,
-      "variance": 0.051186457892079824,
-      "date": "2026-12-03",
+      "skill": 1.4395127151985734,
+      "variance": 0.050353780716919774,
+      "date": "2026-12-06",
       "tier": 1
     },
     "Huddersfield Town": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "8ba9a434cca4df1da8dcc23359efbba40c6950369e0cef116c9e7ac262df1df0",
+  "ranked_sha256": "e51f69c791c422ccaecabbebaabddba08724e701720a326c361eb141917e25af",
   "source_sha256": "8150633cc2a90f5ef1706fdd04ac34ec2312de4bc6e7fa92009b8bd19002ed70"
 }
