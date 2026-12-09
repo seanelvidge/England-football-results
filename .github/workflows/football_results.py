@@ -863,7 +863,7 @@ def write_readme(root_dir: str, update_date: str, num_matches: str) -> None:
         '| ExtraTime | score after extra-time (if applicable, if not, blank) (string; format "P-Q") |\n'
         '| hPen | home team number of penalties scored (if applicable, if not, blank) (integer) |\n'
         '| aPen | away team number of penalties scored (if applicable, if not, blank) (integer) |\n'
-        '| Competition | name of the competition that the match is part of, one of the competitions from `Club_League_Participation.csv` (string) |\n'
+        '| Competition | name of the competition that the match is part of (string) |\n'
         '| Round | round of the competition that the match is part of (string)|\n'
         '| Stage | stage of the compeititon that the match is part of (if applicable; string) |\n'
         '| Leg | leg of the competition that the match is part of (if applicable; integer) |\n'
