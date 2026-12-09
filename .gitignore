@@ -4,8 +4,6 @@ football_results.stats
 rankings.p
 __pycache__/
 # Generated downloads and rebuildable model cache are kept outside Git history.
-sqlite/*.sqlite
-parquet/*.parquet
 .github/rankings.csv
 .github/rankings.csv.meta.json
 .github/.exports-*/
