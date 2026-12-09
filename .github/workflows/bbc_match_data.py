@@ -12,6 +12,7 @@ ADDITIONAL_FILE = "League_Results_Additional.csv"
 CUP_FILE = "Cup_Results.csv"
 CLUB_FILE = "Club_League_Participation.csv"
 HISTORY_FILE = "Club_Name_History.csv"
+NO_GOALS = "-"
 ADDITIONAL_COLUMNS = ("Date Season HomeTeam AwayTeam Score hGoal hScorer hScorerMins "
                       "aGoal aScorer aScorerMins Division Tier Result Attendance Expunged").split()
 CUP_COLUMNS = ("Date Season HomeTeam AwayTeam Score hGoal aGoal ExtraTime hPen aPen "
@@ -74,8 +75,11 @@ def scorer_fields(team, names):
             goals.append(((int(match[1]), int(match[2] or 0)), name, minute))
     # The BBC groups goals by player. Sort before splitting into aligned columns.
     goals.sort(key=lambda goal: goal[0])
-    if len(goals) > goal_count(team["score"]):
+    score = goal_count(team["score"])
+    if len(goals) > score:
         raise ValueError("BBC credited more goals than the final score")
+    if score == 0:
+        return NO_GOALS, NO_GOALS
     return ";".join(g[1] for g in goals), ";".join(g[2] for g in goals)
 
 
@@ -185,19 +189,29 @@ def reconcile_cups(existing, incoming):
 
 def side_complete(row, prefix):
     goals = int(row[prefix + "Goal"])
-    return all(len([s for s in row[prefix + field].split(";") if s]) == goals
-               for field in ("Scorer", "ScorerMins"))
+    fields = (row[prefix + "Scorer"], row[prefix + "ScorerMins"])
+    if goals == 0:
+        return fields == (NO_GOALS, NO_GOALS)
+    return all(len([s for s in field.split(";") if s not in ("", NO_GOALS)]) == goals
+               for field in fields)
 
 
 def detail_updates(row, event, download):
-    missing = [p for p in ("h", "a") if not side_complete(row, p)]
+    changes = {}
+    missing = []
+    for prefix in ("h", "a"):
+        if side_complete(row, prefix):
+            continue
+        if int(row[prefix + "Goal"]) == 0:
+            changes[prefix + "Scorer"] = changes[prefix + "ScorerMins"] = NO_GOALS
+        else:
+            missing.append(prefix)
     if not missing and row["Attendance"]:
-        return {}
+        return changes
     url = fixture_url(event)
     if not url:
-        return {}
+        return changes
     details = fixture_details(download(url), event)
-    changes = {}
     if not row["Attendance"] and details["Attendance"]:
         changes["Attendance"] = details["Attendance"]
     for prefix in missing:

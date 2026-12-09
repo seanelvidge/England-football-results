@@ -38,6 +38,33 @@ def cups_for(clubs, *fixtures):
 
 
 class FixtureDetailTests(unittest.TestCase):
+    def test_scoreless_sides_and_unknown_details(self):
+        for goals, expected in [(0, ("-", "-")), (1, ("", ""))]:
+            with self.subTest(goals=goals):
+                self.assertEqual(data.scorer_fields({"score": goals}, {}), expected)
+
+        for home, away in [(0, 0), (1, 0), (0, 1)]:
+            with self.subTest(home=home, away=away):
+                row = dict.fromkeys(data.ADDITIONAL_COLUMNS, "") | {"hGoal": home, "aGoal": away}
+                # The final score suffices even when there is no fixture detail link.
+                row.update(data.detail_updates(row, {}, self.fail))
+                for prefix, goals in (("h", home), ("a", away)):
+                    value = "" if goals else "-"
+                    self.assertEqual((row[prefix + "Scorer"], row[prefix + "ScorerMins"]), (value, value))
+                if home == away == 0:
+                    row["Attendance"] = "1000"
+                    self.assertEqual(data.detail_updates(row, READING["event"], self.fail), {})
+
+    def test_archived_scorer_markers_match_goals(self):
+        path = Path(__file__).resolve().parents[2] / data.ADDITIONAL_FILE
+        columns = ["hGoal", "aGoal", "hScorer", "aScorer", "hScorerMins", "aScorerMins"]
+        archive = pd.read_csv(path, usecols=columns, keep_default_na=False)
+        for prefix in ("h", "a"):
+            scoreless = archive[prefix + "Goal"].eq(0)
+            for field in ("Scorer", "ScorerMins"):
+                with self.subTest(column=prefix + field):
+                    pd.testing.assert_series_equal(archive[prefix + field].eq("-"), scoreless, check_names=False)
+
     def test_goal_order_full_names_and_repeat_scorer(self):
         result = data.fixture_details(detail_page(VILLA), VILLA["event"])
         self.assertEqual(result["aScorer"], "Jean-Philippe Mateta;Yéremy Jesús Pino Santos;Jean-Philippe Mateta")

@@ -15,7 +15,7 @@
 
 This is a comprehensive, verified, plain text database of all England football (soccer) league results from 1888 to 2026/12/08 (covering 213,057 matches).
 
-The database is updated nightly for the top four tiers in English football: Premier League, EFL Championship, EFL League One and EFL League Two. The independent Football-Data.co.uk check runs on Tuesdays and Saturdays at 03:17 UK time.
+The database is updated nightly for the top four tiers in English football: Premier League, EFL Championship, EFL League One and EFL League Two.
 
 The nine CSV files cover league and cup results, goalscorers, attendances, team-strength ratings, division names, points deductions and additions, club logos and colours, periods of league participation and historic name changes of clubs.
 
@@ -56,15 +56,57 @@ A comma (",") delimited CSV file of English football league results, with the fo
 | Result | the result "H" (home win), "A" (away win), "D" (draw) (string) |
 | Expunged | 1 if the result was removed from the official league standings, otherwise 0 (integer) |
 
-To reproduce official standings, use rows where `Expunged = 0`. Historical flags follow [Jon Sinclair’s list of expunged league matches](https://wfc.net/AllLeagues/Expunged.php).
+To reproduce official standings, use rows where `Expunged = 0`.
 
 ### Additional league results
 
-The league result columns match `League_Results.csv`. In `hScorer` and `hScorerMins` (home) and `aScorer` and `aScorerMins` (away), semicolons separate goals in match order. For example, `45+2;78` gives the minutes of two goals. Newly recorded own goals carry an `OG` suffix on the scoring side. `Attendance` is the reported crowd. Blank fields indicate unavailable information or a side that did not score.
+**File:** [`League_Results_Additional.csv`](League_Results_Additional.csv)
+
+A comma (",") delimited CSV file of English football league results, with the additional fields of goal scorers, goal minutes and attendance (all where known). When a side scores zero goals, its scorer and minute fields both contain `-`. If a side scores, a blank name or minute means that detail is unknown. The data is in the following columns:
+
+| Column | Details |
+| ------ | ------- |
+| Date | the day of the match (string; format "YYYY-MM-DD") |
+| Season | the season the match took place in (string; format "YYYY/YYYY") |
+| HomeTeam | the home team name (string) |
+| AwayTeam | the away team name (string) |
+| Score | the final score (string; format "X-Z") |
+| hGoal | number of goals scored by the home team (integer; "X" from the "Score" column) |
+| hScorer | name of home team goal scorer(s) (if applicable) an "OG" suffix is added after the name if it was an own goal (string, with goals separated by semicolons) |
+| hScorerMins | minute of home team goal(s) (if applicable) a "+M" is added after the minute if the goal was scored in additional time (e.g. 45+2) (string, with goals separated by semicolons) |
+| aGoal | number of goals scored by the away team (integer; "Z" from the "Score" column) |
+| aScorer | name of away team goal scorer(s) (if applicable) an "OG" suffix is added after the name if it was an own goal (string, with goals separated by semicolons) |
+| aScorerMins | minute of away team goal(s) (if applicable) a "+M" is added after the minute if the goal was scored in additional time (e.g. 45+2) (string, with goals separated by semicolons) |
+| Division | name of the division the match was played in (string) |
+| Tier | numerical representation of the tier which the match was from: 1, 2, 3 or 4, where "1" is the top tier (currently the Premier League) (integer) |
+| Result | the result "H" (home win), "A" (away win), "D" (draw) (string) |
+| Attendance | the reported crowd size (many early fixtures report a rounded value) (integer) |
+| Expunged | 1 if the result was removed from the official league standings, otherwise 0 (integer) |
 
 ### Cup results
 
-Each row records `Date`, `Season`, `HomeTeam`, `AwayTeam`, `Score`, `hGoal`, `aGoal`, `ExtraTime`, `hPen`, `aPen`, `Competition`, `Round`, `Stage`, `Leg`, `ReplayNum` and `Result`. The match score includes extra time when played. Shootout scores are recorded separately in `hPen` and `aPen`. The nightly BBC import records completed cup ties involving at least one club from `Club_League_Participation.csv`, using the club identities recorded for the match date.
+**File:** [`Cup_Results.csv`](Cup_Results.csv)
+
+A comma (",") delimited CSV file of cup results featuring teams from the English football league, with the following columns:
+
+| Column | Details |
+| ------ | ------- |
+| Date | the day of the match (string; format "YYYY-MM-DD") |
+| Season | the season the match took place in (string; format "YYYY/YYYY") |
+| HomeTeam | the home team name (string) |
+| AwayTeam | the away team name (string) |
+| Score | the final score (string; format "X-Z") |
+| hGoal | number of goals scored by the home team (integer; "X" from the "Score" column) |
+| aGoal | number of goals scored by the away team (integer; "Z" from the "Score" column) |
+| ExtraTime | score after extra-time (if applicable, if not, blank) (string; format "P-Q") |
+| hPen | home team number of penalties scored (if applicable, if not, blank) (integer) |
+| aPen | away team number of penalties scored (if applicable, if not, blank) (integer) |
+| Competition | name of the competition that the match is part of (string) |
+| Round | round of the competition that the match is part of (string)|
+| Stage | stage of the compeititon that the match is part of (if applicable; string) |
+| Leg | leg of the competition that the match is part of (if applicable; integer) |
+| RepalyNum | if the match was a replay this is the number of that reply (if applicable; integer less than or equal to 4) |
+| Result | the result "H" (home win), "A" (away win), "D" (draw) (string) |
 
 ### League Results with team strength rankings
 
