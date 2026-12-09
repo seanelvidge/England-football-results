@@ -1,0 +1,630 @@
+{
+  "fixtures": [
+    {
+      "event": {
+        "urn": "urn:bbc:sportsdata:football:event:s-2cwkvahj588pl38ycu8nz5no4",
+        "status": "PostEvent",
+        "statusComment": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "periodLabel": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "onwardJourneyLink": "/sport/football/live/cmy49djld40zt",
+        "date": {
+          "isoDate": "2026-12-01"
+        },
+        "home": {
+          "fullName": "Reading",
+          "score": "1",
+          "runningScores": {
+            "halftime": "0",
+            "fulltime": "1"
+          }
+        },
+        "away": {
+          "fullName": "Doncaster Rovers",
+          "score": "2",
+          "runningScores": {
+            "halftime": "0",
+            "fulltime": "2"
+          }
+        }
+      },
+      "header": {
+        "urn": "urn:bbc:sportsdata:football:event:s-2cwkvahj588pl38ycu8nz5no4",
+        "status": "PostEvent",
+        "periodLabel": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "attendance": {
+          "value": 8012
+        },
+        "home": {
+          "fullName": "Reading",
+          "score": "1",
+          "actions": [
+            {
+              "playerName": "J. Knight",
+              "playerUrn": "urn:bbc:sportsdata:football:player:s-azp9bk80ozwjy2xx7tvqot5gp",
+              "actionType": "goal",
+              "actions": [
+                {
+                  "type": "Goal",
+                  "timeLabel": {
+                    "value": "86'"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "away": {
+          "fullName": "Doncaster Rovers",
+          "score": "2",
+          "actions": [
+            {
+              "playerName": "B. Hanlan",
+              "playerUrn": "urn:bbc:sportsdata:football:player:s-99uiqjteov3qby19bs8kozill",
+              "actionType": "goal",
+              "actions": [
+                {
+                  "type": "Goal",
+                  "timeLabel": {
+                    "value": "81'"
+                  }
+                }
+              ]
+            },
+            {
+              "playerName": "J. Reid",
+              "playerUrn": "urn:bbc:sportsdata:football:player:s-yqdecjw3dq8zplqqc9d59mtx",
+              "actionType": "goal",
+              "actions": [
+                {
+                  "type": "Own Goal",
+                  "timeLabel": {
+                    "value": "90'+4"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "lineups": {
+        "homeTeam": {
+          "players": {
+            "starters": [
+              {
+                "urn": "urn:bbc:sportsdata:football:player:s-azp9bk80ozwjy2xx7tvqot5gp",
+                "name": {
+                  "short": "J. Knight",
+                  "first": "Joshua Michael",
+                  "last": "Knight",
+                  "shirt": "Knight"
+                }
+              }
+            ],
+            "substitutes": [
+              {
+                "urn": "urn:bbc:sportsdata:football:player:s-yqdecjw3dq8zplqqc9d59mtx",
+                "name": {
+                  "short": "J. Reid",
+                  "first": "James Tyrrell",
+                  "last": "Reid",
+                  "shirt": "Reid"
+                }
+              }
+            ]
+          }
+        },
+        "awayTeam": {
+          "players": {
+            "starters": [],
+            "substitutes": [
+              {
+                "urn": "urn:bbc:sportsdata:football:player:s-99uiqjteov3qby19bs8kozill",
+                "name": {
+                  "short": "B. Hanlan",
+                  "first": "Brandon Alex Graham",
+                  "last": "Hanlan",
+                  "shirt": "Hanlan"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "event": {
+        "urn": "urn:bbc:sportsdata:football:event:s-55daddblcrppejid4vu4aoaok",
+        "status": "PostEvent",
+        "statusComment": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "periodLabel": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "onwardJourneyLink": "/sport/football/live/crjwj9gj7yqyt",
+        "date": {
+          "isoDate": "2026-12-05"
+        },
+        "home": {
+          "fullName": "Aston Villa",
+          "score": "3",
+          "runningScores": {
+            "halftime": "0",
+            "fulltime": "3"
+          }
+        },
+        "away": {
+          "fullName": "Crystal Palace",
+          "score": "3",
+          "runningScores": {
+            "halftime": "3",
+            "fulltime": "3"
+          }
+        }
+      },
+      "header": {
+        "urn": "urn:bbc:sportsdata:football:event:s-55daddblcrppejid4vu4aoaok",
+        "status": "PostEvent",
+        "periodLabel": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "attendance": {
+          "value": 36212
+        },
+        "home": {
+          "fullName": "Aston Villa",
+          "score": "3",
+          "actions": [
+            {
+              "playerName": "Alysson",
+              "playerUrn": "urn:bbc:sportsdata:football:player:s-7x5very8ubtscmpfk4ghfpwyc",
+              "actionType": "goal",
+              "actions": [
+                {
+                  "type": "Goal",
+                  "timeLabel": {
+                    "value": "79'"
+                  }
+                }
+              ]
+            },
+            {
+              "playerName": "B. Madjo",
+              "playerUrn": "urn:bbc:sportsdata:football:player:s-83nx6hlfsrnmwiwwdccjxiec4",
+              "actionType": "goal",
+              "actions": [
+                {
+                  "type": "Goal",
+                  "timeLabel": {
+                    "value": "84'"
+                  }
+                }
+              ]
+            },
+            {
+              "playerName": "I. Mbaye",
+              "playerUrn": "urn:bbc:sportsdata:football:player:s-20eqyvyrgtafzssdh0zaehdsk",
+              "actionType": "goal",
+              "actions": [
+                {
+                  "type": "Goal",
+                  "timeLabel": {
+                    "value": "90'+5"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "away": {
+          "fullName": "Crystal Palace",
+          "score": "3",
+          "actions": [
+            {
+              "playerName": "J. Mateta",
+              "playerUrn": "urn:bbc:sportsdata:football:player:s-djgqihf08sxqh0zt2xe2xzv1l",
+              "actionType": "goal",
+              "actions": [
+                {
+                  "type": "Goal",
+                  "timeLabel": {
+                    "value": "13'"
+                  }
+                },
+                {
+                  "type": "Goal",
+                  "timeLabel": {
+                    "value": "42'"
+                  }
+                }
+              ]
+            },
+            {
+              "playerName": "Yéremy Pino",
+              "playerUrn": "urn:bbc:sportsdata:football:player:s-4eezya3lwcwur6c8s6rl0rzvu",
+              "actionType": "goal",
+              "actions": [
+                {
+                  "type": "Goal",
+                  "timeLabel": {
+                    "value": "35'"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "lineups": {
+        "homeTeam": {
+          "players": {
+            "starters": [],
+            "substitutes": [
+              {
+                "urn": "urn:bbc:sportsdata:football:player:s-83nx6hlfsrnmwiwwdccjxiec4",
+                "name": {
+                  "short": "B. Madjo",
+                  "first": "Brian Djomeni",
+                  "last": "Madjo",
+                  "shirt": "Madjo"
+                }
+              },
+              {
+                "urn": "urn:bbc:sportsdata:football:player:s-20eqyvyrgtafzssdh0zaehdsk",
+                "name": {
+                  "short": "I. Mbaye",
+                  "first": "Ibrahim",
+                  "last": "Mbaye Sissokho",
+                  "shirt": "Mbaye"
+                }
+              },
+              {
+                "urn": "urn:bbc:sportsdata:football:player:s-7x5very8ubtscmpfk4ghfpwyc",
+                "name": {
+                  "short": "Alysson",
+                  "first": "Alysson Edward Franco",
+                  "last": "da Rocha dos Santos",
+                  "shirt": "Alysson"
+                }
+              }
+            ]
+          }
+        },
+        "awayTeam": {
+          "players": {
+            "starters": [
+              {
+                "urn": "urn:bbc:sportsdata:football:player:s-4eezya3lwcwur6c8s6rl0rzvu",
+                "name": {
+                  "short": "Yéremy Pino",
+                  "first": "Yéremy Jesús",
+                  "last": "Pino Santos",
+                  "shirt": "Pino"
+                }
+              },
+              {
+                "urn": "urn:bbc:sportsdata:football:player:s-djgqihf08sxqh0zt2xe2xzv1l",
+                "name": {
+                  "short": "J. Mateta",
+                  "first": "Jean-Philippe",
+                  "last": "Mateta",
+                  "shirt": "Mateta"
+                }
+              }
+            ],
+            "substitutes": []
+          }
+        }
+      }
+    }
+  ],
+  "cups": [
+    {
+      "day": "2026-12-05",
+      "group": "FA Cup",
+      "subgroup": "2nd Round",
+      "event": {
+        "urn": "urn:bbc:sportsdata:football:event:s-ccdyrrwmdra4o50k95qnp68lw",
+        "status": "PostEvent",
+        "statusComment": {
+          "value": "PENS",
+          "accessible": "Penalty shootout"
+        },
+        "periodLabel": {
+          "value": "PENS",
+          "accessible": "Penalty shootout"
+        },
+        "onwardJourneyLink": "/sport/football/live/cqvg2mj2ned1t",
+        "date": {
+          "isoDate": "2026-12-05"
+        },
+        "stage": {
+          "name": "2nd Round"
+        },
+        "home": {
+          "fullName": "Port Vale",
+          "score": "2",
+          "runningScores": {
+            "halftime": "2",
+            "fulltime": "2",
+            "extratime": "2",
+            "penaltyShootout": "3"
+          }
+        },
+        "away": {
+          "fullName": "Leyton Orient",
+          "score": "2",
+          "runningScores": {
+            "halftime": "0",
+            "fulltime": "2",
+            "extratime": "2",
+            "penaltyShootout": "5"
+          }
+        }
+      }
+    },
+    {
+      "day": "2026-12-06",
+      "group": "FA Cup",
+      "subgroup": "2nd Round",
+      "event": {
+        "urn": "urn:bbc:sportsdata:football:event:s-7zelbp2hmxmmavt1zu71afbis",
+        "status": "PostEvent",
+        "statusComment": {
+          "value": "AET",
+          "accessible": "After extra time"
+        },
+        "periodLabel": {
+          "value": "AET",
+          "accessible": "After extra time"
+        },
+        "onwardJourneyLink": "/sport/football/live/c6y80jkky2pgt",
+        "date": {
+          "isoDate": "2026-12-06"
+        },
+        "stage": {
+          "name": "2nd Round"
+        },
+        "home": {
+          "fullName": "Crewe Alexandra",
+          "score": "3",
+          "runningScores": {
+            "halftime": "1",
+            "fulltime": "2",
+            "extratime": "3"
+          }
+        },
+        "away": {
+          "fullName": "Plymouth Argyle",
+          "score": "2",
+          "runningScores": {
+            "halftime": "0",
+            "fulltime": "2",
+            "extratime": "2"
+          }
+        }
+      }
+    },
+    {
+      "day": "2026-12-08",
+      "group": "UEFA Champions League",
+      "subgroup": "League Stage",
+      "event": {
+        "urn": "urn:bbc:sportsdata:football:event:s-614swjuwdnsr0kw4bej3a189g",
+        "status": "PostEvent",
+        "statusComment": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "periodLabel": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "onwardJourneyLink": "/sport/football/live/cwlym15k0rd7t",
+        "date": {
+          "isoDate": "2026-12-08"
+        },
+        "stage": {
+          "name": "League Stage"
+        },
+        "home": {
+          "fullName": "Viking",
+          "score": "3",
+          "runningScores": {
+            "halftime": "2",
+            "fulltime": "3"
+          }
+        },
+        "away": {
+          "fullName": "Feyenoord",
+          "score": "2",
+          "runningScores": {
+            "halftime": "1",
+            "fulltime": "2"
+          }
+        }
+      }
+    },
+    {
+      "day": "2026-12-08",
+      "group": "UEFA Champions League",
+      "subgroup": "League Stage",
+      "event": {
+        "urn": "urn:bbc:sportsdata:football:event:s-6303lszp8ner5w2iqbdln37ys",
+        "status": "PostEvent",
+        "statusComment": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "periodLabel": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "onwardJourneyLink": "/sport/football/live/cm4gn4ex71v4t",
+        "date": {
+          "isoDate": "2026-12-08"
+        },
+        "stage": {
+          "name": "League Stage"
+        },
+        "home": {
+          "fullName": "Barcelona",
+          "score": "2",
+          "runningScores": {
+            "halftime": "1",
+            "fulltime": "2"
+          }
+        },
+        "away": {
+          "fullName": "Manchester City",
+          "score": "1",
+          "runningScores": {
+            "halftime": "0",
+            "fulltime": "1"
+          }
+        }
+      }
+    },
+    {
+      "day": "2026-11-10",
+      "group": "English Football League Trophy",
+      "subgroup": "Northern Group E",
+      "event": {
+        "urn": "urn:bbc:sportsdata:football:event:s-c76f4xheeo2ugrf6434ej40es",
+        "status": "PostEvent",
+        "statusComment": {
+          "value": "PENS",
+          "accessible": "Penalty shootout"
+        },
+        "periodLabel": {
+          "value": "PENS",
+          "accessible": "Penalty shootout"
+        },
+        "onwardJourneyLink": "/sport/football/live/c893zzql2q9gt",
+        "date": {
+          "isoDate": "2026-11-10"
+        },
+        "stage": {
+          "name": "Group Stage"
+        },
+        "home": {
+          "fullName": "Stockport County",
+          "score": "0",
+          "runningScores": {
+            "halftime": "0",
+            "fulltime": "0",
+            "penaltyShootout": "4"
+          }
+        },
+        "away": {
+          "fullName": "Tranmere Rovers",
+          "score": "0",
+          "runningScores": {
+            "halftime": "0",
+            "fulltime": "0",
+            "penaltyShootout": "3"
+          }
+        }
+      }
+    },
+    {
+      "day": "2026-05-05",
+      "group": "UEFA Champions League",
+      "subgroup": "Semi-finals",
+      "event": {
+        "urn": "urn:bbc:sportsdata:football:event:s-em2v2c6m9jnpx7kkz1fomfz84",
+        "status": "PostEvent",
+        "statusComment": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "periodLabel": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "onwardJourneyLink": "/sport/football/live/clypl3rv82rt",
+        "multiLeg": {
+          "leg": 2,
+          "relatedMatchId": "s-ca2i4o1c3ajp4nhwbvs6tmqs4",
+          "aggregateWinnerId": "s-4dsgumo7d4zupm2ugsvm4zm4d"
+        },
+        "date": {
+          "isoDate": "2026-05-05"
+        },
+        "stage": {
+          "name": "Semi-finals"
+        },
+        "home": {
+          "fullName": "Arsenal",
+          "score": "1",
+          "runningScores": {
+            "halftime": "1",
+            "fulltime": "1",
+            "aggregate": "2"
+          }
+        },
+        "away": {
+          "fullName": "Atlético Madrid",
+          "score": "0",
+          "runningScores": {
+            "halftime": "0",
+            "fulltime": "0",
+            "aggregate": "1"
+          }
+        }
+      }
+    },
+    {
+      "day": "2024-01-16",
+      "group": "FA Cup",
+      "subgroup": "3rd Round Replays",
+      "event": {
+        "urn": "urn:bbc:sportsdata:football:event:s-7nxf1r0dmv8vfdqp1czckpqfo",
+        "status": "PostEvent",
+        "statusComment": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "periodLabel": {
+          "value": "FT",
+          "accessible": "Full time"
+        },
+        "onwardJourneyLink": "/sport/football/live/c3gy2z346eqt",
+        "date": {
+          "isoDate": "2024-01-16"
+        },
+        "stage": {
+          "name": "3rd Round Replays"
+        },
+        "home": {
+          "fullName": "Birmingham City",
+          "score": "2",
+          "runningScores": {
+            "halftime": "0",
+            "fulltime": "2"
+          }
+        },
+        "away": {
+          "fullName": "Hull City",
+          "score": "1",
+          "runningScores": {
+            "halftime": "1",
+            "fulltime": "1"
+          }
+        }
+      }
+    }
+  ]
+}

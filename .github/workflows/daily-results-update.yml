@@ -1,10 +1,10 @@
-name: Nightly Football-Data Consistency Check
+name: Twice-weekly Football-Data Consistency Check
 
 on:
   schedule:
-    # Aim for just after midnight UK time, avoiding GitHub's busy top of the hour.
+    # Tuesday and Saturday mornings, UK local time.
     # Scheduled triggers are best effort and can still be delayed.
-    - cron: '17 0 * * *'
+    - cron: '17 3 * * 2,6'
       timezone: 'Europe/London'
   workflow_dispatch:
 

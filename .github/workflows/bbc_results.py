@@ -1,4 +1,4 @@
-"""Import completed BBC league results, or independently check football-data.
+"""Import BBC league results, match details and cup ties, or independently check football-data.
 
 The BBC embeds JSON in the scores/fixtures page. Parse that data without
 executing JavaScript; fail if its structure changes instead of assuming that
@@ -7,7 +7,6 @@ there were no matches. Neither source may silently correct a stored result.
 import argparse
 from datetime import date, datetime, timedelta
 from io import StringIO
-import json
 from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
@@ -18,6 +17,10 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 import football_results as model
+from bbc_match_data import (
+    ADDITIONAL_COLUMNS, ADDITIONAL_FILE, CLUB_FILE, CUPS, CUP_COLUMNS, CUP_FILE, HISTORY_FILE, MATCH_KEY,
+    bbc_blocks, cup_row, eligible_clubs, goal_count, read_dataset, reconcile_cups, update_additional,
+)
 
 
 BBC_URL = "https://www.bbc.co.uk/sport/football/scores-fixtures"
@@ -49,12 +52,6 @@ def download_text(session, url):
     return response.text
 
 
-def goal_count(value):
-    if not re.fullmatch(r"[0-9]+", str(value)):
-        raise ValueError(f"Invalid goal count: {value!r}")
-    return int(value)
-
-
 def result_row(match_date, season, tier, home, away, home_goals, away_goals):
     if not isinstance(home, str) or not home.strip() or not isinstance(away, str) or not away.strip():
         raise ValueError("Missing team name")
@@ -65,17 +62,10 @@ def result_row(match_date, season, tier, home, away, home_goals, away_goals):
     ]))
 
 
-def parse_bbc_results(html, match_date):
-    """Return regular league matches explicitly marked as full time."""
+def parse_bbc_day(html, match_date, clubs, competitions=CUPS):
+    """Read completed league fixtures (with detail links) and eligible cup fixtures."""
     try:
-        marker = re.search(r"window\.__INITIAL_DATA__\s*=\s*", html)
-        if marker is None:
-            raise ValueError("Missing window.__INITIAL_DATA__")
-        state, _ = json.JSONDecoder().raw_decode(html[marker.end():])
-        if isinstance(state, str):
-            state = json.loads(state)
-        blocks = [part["data"] for part in state["data"].values()
-                  if part.get("name") == "sport-data-scores-fixtures"]
+        blocks = [part["data"] for part in bbc_blocks(html) if part.get("name") == "sport-data-scores-fixtures"]
         if len(blocks) != 1:
             raise ValueError("Expected one scores/fixtures data block")
         data = blocks[0]
@@ -84,40 +74,52 @@ def parse_bbc_results(html, match_date):
         groups = data["eventGroups"]
         if not isinstance(groups, list):
             raise ValueError("eventGroups must be a list")
-        rows = []
+        season = match_date.year if match_date.month >= 7 else match_date.year - 1
+        if match_date.year == 2020 and match_date.month == 7:
+            season = 2019
+        leagues, candidates = [], []
         for group in groups:
             tier = LEAGUES.get(group["displayLabel"])
-            if tier is None:
+            competition = competitions.get(group["displayLabel"])
+            if tier is None and not (competition and clubs):
                 continue
             for secondary in group["secondaryGroups"]:
-                # BBC includes promotion play-offs under the league heading;
-                # these are not regular league fixtures in this database.
                 label = secondary["displayLabel"] or ""
-                if re.search(r"play[ -]?offs?", label, re.IGNORECASE):
+                if tier and re.search(r"play[ -]?offs?", label, re.IGNORECASE):
                     continue
-                if label:
+                if tier and label:
                     raise ValueError(f"Unexpected league subgroup: {label!r}")
                 for event in secondary["events"]:
                     if event["status"] != "PostEvent":
                         continue
-                    if (event["periodLabel"]["value"] != "FT"
-                            or event["statusComment"]["value"] != "FT"):
+                    if competition:
+                        candidates.append({"HomeTeam": event["home"]["fullName"], "AwayTeam": event["away"]["fullName"],
+                                           "Competition": competition, "subgroup": label, "event": event})
+                        continue
+                    if event["periodLabel"]["value"] != "FT" or event["statusComment"]["value"] != "FT":
                         continue
                     if event["date"]["isoDate"] != match_date.isoformat():
                         raise ValueError("Match date disagrees with the requested page")
-                    # Modern seasons can start in late July. The 2020 restart
-                    # was exceptional: July 2020 still belongs to 2019/2020.
-                    season = match_date.year if match_date.month >= 7 else match_date.year - 1
-                    if match_date.year == 2020 and match_date.month == 7:
-                        season = 2019
-                    rows.append(result_row(
-                        match_date, season, tier,
-                        event["home"]["fullName"], event["away"]["fullName"],
-                        event["home"]["score"], event["away"]["score"],
-                    ))
-        return model.normalize_team_names(pd.DataFrame(rows, columns=COLUMNS))
+                    row = result_row(match_date, season, tier, event["home"]["fullName"], event["away"]["fullName"],
+                                     event["home"]["score"], event["away"]["score"])
+                    leagues.append(dict(row, event=event))
+        cups = []
+        if candidates:
+            teams = model.normalize_team_names(pd.DataFrame(candidates))
+            for fixture in teams[teams.HomeTeam.isin(clubs) | teams.AwayTeam.isin(clubs)].itertuples(index=False):
+                row = cup_row(fixture.event, match_date, season, fixture.Competition, fixture.subgroup)
+                if row:
+                    row.update(HomeTeam=fixture.HomeTeam, AwayTeam=fixture.AwayTeam)
+                    cups.append(row)
+        league_frame = model.normalize_team_names(pd.DataFrame(leagues, columns=[*COLUMNS, "event"]))
+        return league_frame, pd.DataFrame(cups, columns=CUP_COLUMNS)
     except (KeyError, TypeError, AttributeError, ValueError) as exc:
         raise ValueError(f"Cannot parse BBC results for {match_date}: {exc}") from exc
+
+
+def parse_bbc_results(html, match_date):
+    leagues, _ = parse_bbc_day(html, match_date, set())
+    return leagues[COLUMNS]
 
 
 def parse_football_data(text, season, tier):
@@ -185,30 +187,59 @@ def bbc_date_range(existing, start_date, end_date):
     return [start_date + timedelta(days=i) for i in range((end_date - start_date).days + 1)]
 
 
-def save_bbc_update(root, updated, added):
-    with model.staged_update(root, RESULTS_FILE, RANKED_FILE, STATE_FILE) as stage:
-        if added:
-            updated.to_csv(stage / RESULTS_FILE, index=False)
-        model.update_rankings(str(stage), RESULTS_FILE, RANKED_FILE, STATE_FILE)
-        model.write_readme(str(stage), updated.Date.max().replace("-", "/"), f"{len(updated):,}")
-
-
 def update_bbc_results(root, start_date=None, end_date=None, dry_run=False):
     root = Path(root)
     end_date = end_date or datetime.now(ZoneInfo("Europe/London")).date()
     existing = pd.read_csv(root / RESULTS_FILE)
-    dates = bbc_date_range(existing, start_date, end_date)
-    frames = []
+    additional = read_dataset(root / ADDITIONAL_FILE, ADDITIONAL_COLUMNS)
+    cups = read_dataset(root / CUP_FILE, CUP_COLUMNS)
+    clubs = set(pd.read_csv(root / CLUB_FILE, keep_default_na=False).Team)
+    history = pd.read_csv(root / HISTORY_FILE, dtype=str, keep_default_na=False)
+    competitions = {name: name for name in cups.Competition.unique() if name} | CUPS
+    if start_date is None:
+        start_date = bbc_date_range(existing, None, end_date)[0]
+        # Each dataset can lag independently. Also catch holes in this season's detail rows.
+        for dataset in (cups, additional):
+            last = dataset.Date.max() if not dataset.empty else ""
+            if last:
+                start_date = min(start_date, date.fromisoformat(last))
+        season = existing.Season.max()
+        current = existing[existing.Season == season]
+        known = additional[additional.Season == season].set_index(MATCH_KEY).index
+        missing = current[~current.set_index(MATCH_KEY).index.isin(known)]
+        if not missing.empty:
+            start_date = min(start_date, date.fromisoformat(missing.Date.min()))
+    league_frames, cup_frames = [], []
     with download_session() as session:
-        for day in dates:
-            matches = parse_bbc_results(download_text(session, f"{BBC_URL}/{day}"), day)
-            frames.append(matches)
-            print(f"BBC {day}: {len(matches)} completed league matches")
-    incoming = pd.concat(frames, ignore_index=True)
-    updated, added = reconcile_results(existing, incoming, "BBC", allow_new=True)
-    print(f"BBC: {added} new matches; {len(updated):,} total{' (dry run)' if dry_run else ''}")
+        for day in bbc_date_range(existing, start_date, end_date):
+            page = download_text(session, f"{BBC_URL}/{day}")
+            leagues, cup = parse_bbc_day(page, day, eligible_clubs(clubs, history, day), competitions)
+            league_frames.append(leagues)
+            cup_frames.append(cup)
+            print(f"BBC {day}: {len(leagues)} completed league matches, {len(cup)} cup matches")
+        fixtures = pd.concat(league_frames, ignore_index=True)
+        updated, added = reconcile_results(existing, fixtures[COLUMNS], "BBC", allow_new=True)
+        cups, cup_count = reconcile_cups(cups, pd.concat(cup_frames, ignore_index=True))
+        additional, detail_count, refreshed = update_additional(
+            additional, updated, fixtures, lambda url: download_text(session, url))
+        # If the BBC omits a fixture from this window, never silently lose its backfill.
+        window = updated[updated.Date.between(start_date.isoformat(), end_date.isoformat())]
+        absent = window[~window.set_index(MATCH_KEY).index.isin(additional.set_index(MATCH_KEY).index)]
+        if not absent.empty:
+            raise ValueError(f"Missing BBC details listing for {absent[MATCH_KEY].to_dict('records')}")
+    print(f"BBC: {added} new league matches, {detail_count} additional rows, {refreshed} refreshed, "
+          f"{cup_count} new cup matches{' (dry run)' if dry_run else ''}")
     if not dry_run:
-        save_bbc_update(root, updated, added)
+        with model.staged_update(root, RESULTS_FILE, RANKED_FILE, STATE_FILE,
+                                 extra_outputs=[ADDITIONAL_FILE, CUP_FILE]) as stage:
+            if added:
+                updated.to_csv(stage / RESULTS_FILE, index=False)
+            if detail_count or refreshed:
+                additional.to_csv(stage / ADDITIONAL_FILE, index=False)
+            if cup_count:
+                cups.to_csv(stage / CUP_FILE, index=False)
+            model.update_rankings(str(stage), RESULTS_FILE, RANKED_FILE, STATE_FILE)
+            model.write_readme(str(stage), updated.Date.max().replace("-", "/"), f"{len(updated):,}")
     return updated, added
 
 

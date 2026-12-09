@@ -47,4 +47,4 @@ Existing clones keep their old objects and branches. After the rewrite, collabor
 
 ## Nightly updates
 
-The **Nightly BBC Football Results Update** runs at 22:30 UK time on the default branch. It commits the results CSVs, README and model snapshot. The rankings cache can be rebuilt from the CSVs. The overnight consistency workflow compares the CSV results with football-data.co.uk.
+The **Nightly BBC Football Results Update** runs at 22:30 UK time on the default branch. It commits the league results, rankings, additional match details and cup results, together with the README and model snapshot. The rankings cache can be rebuilt from the CSVs. At 03:17 UK time on Tuesdays and Saturdays the consistency workflow compares the CSV results with football-data.co.uk.

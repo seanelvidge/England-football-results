@@ -50,14 +50,14 @@ jobs:
           restore-keys: |
             rankings-v1-${{ runner.os }}-${{ hashFiles('.github/workflows/football_results.py', '.github/workflows/requirements.txt') }}-
 
-      - name: Import BBC results and update rankings
+      - name: Import BBC league results, scorers, attendances and cup ties
         run: python .github/workflows/bbc_results.py --root-dir "$GITHUB_WORKSPACE"
 
       - name: Commit and push changed files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md League_Results.csv League_Results_Rankings.csv .github/football_model.json
+          git add README.md League_Results.csv League_Results_Rankings.csv League_Results_Additional.csv Cup_Results.csv .github/football_model.json
 
           if git diff --cached --quiet; then
             echo "No changes to commit."

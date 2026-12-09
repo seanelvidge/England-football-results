@@ -197,6 +197,11 @@ class BBCUpdateTests(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
         stored_results().to_csv(self.root / updater.RESULTS_FILE, index=False)
+        stored_results().reindex(columns=updater.ADDITIONAL_COLUMNS).to_csv(
+            self.root / updater.ADDITIONAL_FILE, index=False)
+        pd.DataFrame(columns=updater.CUP_COLUMNS).to_csv(self.root / updater.CUP_FILE, index=False)
+        pd.DataFrame({"Team": ["Arsenal"]}).to_csv(self.root / updater.CLUB_FILE, index=False)
+        pd.DataFrame(columns=["Team", "StartDate", "EndDate"]).to_csv(self.root / updater.HISTORY_FILE, index=False)
         self.output = io.StringIO()
         self.quiet = contextlib.redirect_stdout(self.output)
         self.quiet.__enter__()
@@ -206,7 +211,17 @@ class BBCUpdateTests(unittest.TestCase):
         return {str(path.relative_to(self.root)): path.read_bytes() for path in self.root.rglob("*") if path.is_file()}
 
     def update(self, html=LIVE_HTML, dry_run=False):
-        with patch.object(updater, "download_text", return_value=html):
+        def response(session, url):
+            if "/scores-fixtures/" in url:
+                return html
+            for group in scores_data(LIVE_STATE)["eventGroups"]:
+                for section in group["secondaryGroups"]:
+                    for event in section["events"]:
+                        if url.endswith(event.get("onwardJourneyLink") or "unused"):
+                            return html_page({"data": {"header": {"name": "live-header", "data": {"sportDataEvent": event}}}})
+            raise AssertionError(f"Unexpected fixture URL: {url}")
+
+        with patch.object(updater, "download_text", side_effect=response):
             return updater.update_bbc_results(self.root, DAY, DAY, dry_run=dry_run)
 
     def test_readme_csv_links_match_the_repository(self):

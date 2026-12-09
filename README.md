@@ -15,9 +15,9 @@
 
 This is a comprehensive, verified, plain text database of all England football (soccer) league results from 1888 to 2026/12/08 (covering 213,057 matches).
 
-The database is updated nightly for the top four tiers in English football: Premier League, EFL Championship, EFL League One and EFL League Two.
+The database is updated nightly for the top four tiers in English football: Premier League, EFL Championship, EFL League One and EFL League Two. The independent Football-Data.co.uk check runs on Tuesdays and Saturdays at 03:17 UK time.
 
-The seven CSV files cover match results, team-strength ratings, division names, points deductions and additions, club logos and colours, periods of league participation and historic name changes of clubs.
+The nine CSV files cover league and cup results, goalscorers, attendances, team-strength ratings, division names, points deductions and additions, club logos and colours, periods of league participation and historic name changes of clubs.
 
 Whilst numerous databases of English football league results are available online, both as interactive websites and downloadable datasets, this database aims to be the most comprehensive, accurate and thoroughly verified record available. An extensive historical audit, combining human expertise with AI-assisted research, has identified and corrected hundreds of errors that have persisted across existing historical databases, including incorrect scorelines and fixture dates. Alongside this, a comprehensive record of league points deductions, additions and reinstatements, together with the reasons behind each adjustment, has been compiled and meticulously fact-checked against historical sources.
 ## Dataset index
@@ -25,6 +25,8 @@ Whilst numerous databases of English football league results are available onlin
 | Dataset file | Contents | Detailed schema |
 | --- | --- | --- |
 | [`League_Results.csv`](League_Results.csv) | Match results from 1888 to 2026/12/08 (213,057 matches). | [View schema](#league-results) |
+| [`League_Results_Additional.csv`](League_Results_Additional.csv) | League results with scorers, minutes and attendance where available. | [View schema](#additional-league-results) |
+| [`Cup_Results.csv`](Cup_Results.csv) | Cup fixtures involving database clubs, including rounds and shootouts. | [View schema](#cup-results) |
 | [`League_Results_Rankings.csv`](League_Results_Rankings.csv) | Match results with chronological team-strength ratings and pre-match probabilities. | [View schema](#league-results-with-team-strength-rankings) |
 | [`League_Divisions.csv`](League_Divisions.csv) | Division names, their active seasons and their tiers. | [View schema](#league-names) |
 | [`Club_Points_Adjustments.csv`](Club_Points_Adjustments.csv) | Points deductions and additions, effective dates and reasons. | [View schema](#team-point-deductions) |
@@ -55,6 +57,14 @@ A comma (",") delimited CSV file of English football league results, with the fo
 | Expunged | 1 if the result was removed from the official league standings, otherwise 0 (integer) |
 
 To reproduce official standings, use rows where `Expunged = 0`. Historical flags follow [Jon Sinclair’s list of expunged league matches](https://wfc.net/AllLeagues/Expunged.php).
+
+### Additional league results
+
+The league result columns match `League_Results.csv`. In `hScorer` and `hScorerMins` (home) and `aScorer` and `aScorerMins` (away), semicolons separate goals in match order. For example, `45+2;78` gives the minutes of two goals. Newly recorded own goals carry an `OG` suffix on the scoring side. `Attendance` is the reported crowd. Blank fields indicate unavailable information or a side that did not score.
+
+### Cup results
+
+Each row records `Date`, `Season`, `HomeTeam`, `AwayTeam`, `Score`, `hGoal`, `aGoal`, `ExtraTime`, `hPen`, `aPen`, `Competition`, `Round`, `Stage`, `Leg`, `ReplayNum` and `Result`. The match score includes extra time when played. Shootout scores are recorded separately in `hPen` and `aPen`. The nightly BBC import records completed cup ties involving at least one club from `Club_League_Participation.csv`, using the club identities recorded for the match date.
 
 ### League Results with team strength rankings
 
