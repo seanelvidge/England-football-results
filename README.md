@@ -17,7 +17,7 @@ This is a comprehensive, verified, plain text database of all England football (
 
 The database is updated nightly for the top four tiers in English football: Premier League, EFL Championship, EFL League One and EFL League Two.
 
-The nine CSV files cover league and cup results, goalscorers, attendances, team-strength ratings, division names, points deductions and additions, club logos and colours, periods of league participation and historic name changes of clubs.
+The eleven CSV files cover league and cup results, goalscorers, attendances, team-strength ratings, division names, points deductions and additions, club logos and colours, periods of league participation, historic name changes, club honours and managerial spells.
 
 Whilst numerous databases of English football league results are available online, both as interactive websites and downloadable datasets, this database aims to be the most comprehensive, accurate and thoroughly verified record available. An extensive historical audit, combining human expertise with AI-assisted research, has identified and corrected hundreds of errors that have persisted across existing historical databases, including incorrect scorelines and fixture dates. Alongside this, a comprehensive record of league points deductions, additions and reinstatements, together with the reasons behind each adjustment, has been compiled and meticulously fact-checked against historical sources.
 ## Dataset index
@@ -33,6 +33,8 @@ Whilst numerous databases of English football league results are available onlin
 | [`Club_Logos_Colours.csv`](Club_Logos_Colours.csv) | Club logos/crests and primary and secondary club colours. | [View schema](#team-logos) |
 | [`Club_League_Participation.csv`](Club_League_Participation.csv) | Club participation periods in the top four tiers, with short team names. | [View schema](#team-active-years) |
 | [`Club_Name_History.csv`](Club_Name_History.csv) | Historical club name changes with dates and notes. | [View schema](#english-team-names) |
+| [`Club_Honours.csv`](Club_Honours.csv) | Club honours by season and award date. | [View schema](#club-honours) |
+| [`Club_Managers.csv`](Club_Managers.csv) | Managerial spells by start date. | [View schema](#club-managers) |
 
 ## Detailed schemas
 
@@ -211,6 +213,14 @@ It has the following columns:
 | StartDate | the date that the `Name` was used from, if the exact month and year are unknown it is set to Jan 1st of the year, format is YYYY-MM-DD |
 | EndDate | the date that the `Name` was no longer used, if the exact month and year are unknown it is set to Dec 31st of the year, format is YYYY-MM-DD, if this is blank then the name is still used |
 | Notes | any additional information about the name change |
+
+### Club honours
+
+Columns in file order are `Club`, `CompetitionName`, `Season`, `Year`, `AwardDate`, `HonourType`, `GeographicalScope`, `Tier`, `SharedHonour` and `Notes`. Rows are sorted by `Season`, then `AwardDate`, with blank values last at each level.
+
+### Club managers
+
+Columns in file order are `ManagerName`, `Club`, `StartDate`, `EndDate`, `ManagerType`, `RoleTitle`, `DepartureReason`, `Status` and `Notes`. Rows are sorted by `StartDate`, with undated starts last.
 
 ## Club naming conventions
 
