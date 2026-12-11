@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-09",
-  "matches": 213061,
+  "as_of": "2026-12-10",
+  "matches": 213062,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -27,9 +27,9 @@
       "log_excess_margin": -0.5067299273451795
     },
     "3": {
-      "home_advantage": 0.1705394036785586,
-      "log_draw": -0.2821585179861639,
-      "log_excess_margin": -0.4578520281685933
+      "home_advantage": 0.17137373247576967,
+      "log_draw": -0.28242120771207524,
+      "log_excess_margin": -0.4577509598158712
     },
     "4": {
       "home_advantage": 0.17332332063552033,
@@ -123,9 +123,9 @@
       "tier": 2
     },
     "Sheffield Wednesday": {
-      "skill": -0.1683391976960863,
-      "variance": 0.048775557742402546,
-      "date": "2026-12-01",
+      "skill": -0.20418667196461504,
+      "variance": 0.048514068407857734,
+      "date": "2026-12-10",
       "tier": 3
     },
     "Nottingham Forest": {
@@ -243,9 +243,9 @@
       "tier": 2
     },
     "Leicester City": {
-      "skill": 0.021201753425201697,
-      "variance": 0.051056763108526665,
-      "date": "2026-12-01",
+      "skill": 0.055706074618157075,
+      "variance": 0.05059960945686552,
+      "date": "2026-12-10",
       "tier": 3
     },
     "Bury": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "94b8c232a6bd34659e66fe978b05438fd9d64d0317d55349bcfd85fca2f05d5f",
-  "source_sha256": "e5611ac4fb62b740cb69ee48b57834fa7c7a284035defe6a70de540126aebfa7"
+  "ranked_sha256": "585860a59fbe195e05228525f280152cc4f75f32ff006903c3a88d5f95987d91",
+  "source_sha256": "6e69777db72e8fbfea0d3f55b3601908f7a96bdfd10061eda3b1fa252a6c8c2c"
 }
