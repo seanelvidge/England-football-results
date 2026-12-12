@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-10",
-  "matches": 213062,
+  "as_of": "2026-12-11",
+  "matches": 213063,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -22,9 +22,9 @@
       "log_excess_margin": -0.41335985919105084
     },
     "2": {
-      "home_advantage": 0.19628473990323136,
-      "log_draw": -0.23527341579222444,
-      "log_excess_margin": -0.5067299273451795
+      "home_advantage": 0.19707450576771127,
+      "log_draw": -0.2355559337660887,
+      "log_excess_margin": -0.5070911005100865
     },
     "3": {
       "home_advantage": 0.17137373247576967,
@@ -39,9 +39,9 @@
   },
   "teams": {
     "Bolton Wanderers": {
-      "skill": 0.18094333599660195,
-      "variance": 0.04889821836183984,
-      "date": "2026-12-08",
+      "skill": 0.2141861680276747,
+      "variance": 0.04785206146831594,
+      "date": "2026-12-11",
       "tier": 2
     },
     "Derby County": {
@@ -621,9 +621,9 @@
       "tier": 4
     },
     "Wrexham": {
-      "skill": 0.49385114963334537,
-      "variance": 0.04495301333816764,
-      "date": "2026-12-08",
+      "skill": 0.4630699486358142,
+      "variance": 0.04416301525353604,
+      "date": "2026-12-11",
       "tier": 2
     },
     "Hartlepool United": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "585860a59fbe195e05228525f280152cc4f75f32ff006903c3a88d5f95987d91",
+  "ranked_sha256": "a9c33794aaccbca7e1ef328373fbbd0c3f7d8d79fd3579a632c10ce24d8726dd",
   "source_sha256": "6e69777db72e8fbfea0d3f55b3601908f7a96bdfd10061eda3b1fa252a6c8c2c"
 }
