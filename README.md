@@ -13,7 +13,7 @@
 
 ## Overview
 
-This is a comprehensive, verified, plain text database of all England football (soccer) league results from 1888 to 2026/12/12 (covering 213,100 matches).
+This is a comprehensive, verified, plain text database of all England football (soccer) league results from 1888 to 2026/12/13 (covering 213,106 matches).
 
 The database is updated nightly for the top four tiers in English football: Premier League, EFL Championship, EFL League One and EFL League Two.
 
@@ -24,7 +24,7 @@ Whilst numerous databases of English football league results are available onlin
 
 | Dataset file | Contents | Detailed schema |
 | --- | --- | --- |
-| [`League_Results.csv`](League_Results.csv) | Match results from 1888 to 2026/12/12 (213,100 matches). | [View schema](#league-results) |
+| [`League_Results.csv`](League_Results.csv) | Match results from 1888 to 2026/12/13 (213,106 matches). | [View schema](#league-results) |
 | [`League_Results_Additional.csv`](League_Results_Additional.csv) | League results with scorers, minutes and attendance where available. | [View schema](#additional-league-results) |
 | [`Cup_Results.csv`](Cup_Results.csv) | Cup fixtures involving database clubs, including rounds and shootouts. | [View schema](#cup-results) |
 | [`League_Results_Rankings.csv`](League_Results_Rankings.csv) | Match results with chronological team-strength ratings and pre-match probabilities. | [View schema](#league-results-with-team-strength-rankings) |

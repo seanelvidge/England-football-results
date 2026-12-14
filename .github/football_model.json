@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-12",
-  "matches": 213100,
+  "as_of": "2026-12-13",
+  "matches": 213106,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -17,13 +17,13 @@
   },
   "tiers": {
     "1": {
-      "home_advantage": 0.17414895910622114,
-      "log_draw": -0.27629294993490616,
-      "log_excess_margin": -0.4125679257859879
+      "home_advantage": 0.17376877477684397,
+      "log_draw": -0.2766030970082151,
+      "log_excess_margin": -0.41069291896395044
     },
     "2": {
-      "home_advantage": 0.19892228569828072,
-      "log_draw": -0.23618091296020646,
+      "home_advantage": 0.19906026359093076,
+      "log_draw": -0.2354602005270944,
       "log_excess_margin": -0.5068569768698175
     },
     "3": {
@@ -51,9 +51,9 @@
       "tier": 2
     },
     "Everton": {
-      "skill": 1.3868002689003114,
-      "variance": 0.05054144817397891,
-      "date": "2026-12-06",
+      "skill": 1.3757690541660084,
+      "variance": 0.050187992710346435,
+      "date": "2026-12-13",
       "tier": 1
     },
     "Accrington F.C.": {
@@ -93,9 +93,9 @@
       "tier": 2
     },
     "Aston Villa": {
-      "skill": 1.5478306360195528,
-      "variance": 0.05193395290461775,
-      "date": "2026-12-05",
+      "skill": 1.651653620471126,
+      "variance": 0.05019880893720029,
+      "date": "2026-12-13",
       "tier": 1
     },
     "Blackburn Rovers": {
@@ -111,9 +111,9 @@
       "tier": 3
     },
     "Sunderland": {
-      "skill": 1.1824080178149736,
-      "variance": 0.05128346939337789,
-      "date": "2026-12-06",
+      "skill": 1.1857074023793959,
+      "variance": 0.05095085340581416,
+      "date": "2026-12-13",
       "tier": 1
     },
     "Darwen": {
@@ -129,15 +129,15 @@
       "tier": 3
     },
     "Nottingham Forest": {
-      "skill": 1.4361035263793098,
-      "variance": 0.05062651470032355,
-      "date": "2026-12-05",
+      "skill": 1.434772771156814,
+      "variance": 0.05049792975936476,
+      "date": "2026-12-13",
       "tier": 1
     },
     "Manchester United": {
-      "skill": 1.373259060499613,
-      "variance": 0.04905444085221283,
-      "date": "2026-12-05",
+      "skill": 1.341011480525452,
+      "variance": 0.048791500561677005,
+      "date": "2026-12-13",
       "tier": 1
     },
     "Walsall": {
@@ -153,9 +153,9 @@
       "tier": 2
     },
     "Lincoln City": {
-      "skill": 0.1323461039589183,
-      "variance": 0.04698866252813536,
-      "date": "2026-12-09",
+      "skill": 0.13845084029218768,
+      "variance": 0.046465849481503035,
+      "date": "2026-12-13",
       "tier": 2
     },
     "Manchester City": {
@@ -225,9 +225,9 @@
       "tier": 1
     },
     "Arsenal": {
-      "skill": 2.075933079696454,
-      "variance": 0.05302441156580585,
-      "date": "2026-12-06",
+      "skill": 2.117811403280499,
+      "variance": 0.05193769290327287,
+      "date": "2026-12-13",
       "tier": 1
     },
     "Newcastle United": {
@@ -405,9 +405,9 @@
       "tier": 3
     },
     "Coventry City": {
-      "skill": 0.9905087743605916,
-      "variance": 0.05336592586885916,
-      "date": "2026-12-05",
+      "skill": 0.8865572472992945,
+      "variance": 0.05144836561578579,
+      "date": "2026-12-13",
       "tier": 1
     },
     "West Ham United": {
@@ -495,9 +495,9 @@
       "tier": 3
     },
     "Norwich City": {
-      "skill": 0.5701919436813039,
-      "variance": 0.04443024265713773,
-      "date": "2026-12-08",
+      "skill": 0.5638799526582476,
+      "variance": 0.04422006539057659,
+      "date": "2026-12-13",
       "tier": 2
     },
     "Queens Park Rangers": {
@@ -519,9 +519,9 @@
       "tier": 4
     },
     "Brighton & Hove Albion": {
-      "skill": 1.782389730822227,
-      "variance": 0.04878170118466716,
-      "date": "2026-12-05",
+      "skill": 1.7920219767890173,
+      "variance": 0.048710744811172095,
+      "date": "2026-12-13",
       "tier": 1
     },
     "Merthyr Town": {
@@ -531,9 +531,9 @@
       "tier": 3
     },
     "Crystal Palace": {
-      "skill": 1.0797128239133942,
-      "variance": 0.0493559160823961,
-      "date": "2026-12-05",
+      "skill": 1.1152799950715353,
+      "variance": 0.049070035879072514,
+      "date": "2026-12-13",
       "tier": 1
     },
     "Millwall": {
@@ -651,9 +651,9 @@
       "tier": 3
     },
     "AFC Bournemouth": {
-      "skill": 1.6568296424366133,
-      "variance": 0.05004356743667688,
-      "date": "2026-12-05",
+      "skill": 1.6134721511893475,
+      "variance": 0.04938288066765092,
+      "date": "2026-12-13",
       "tier": 1
     },
     "Rotherham United": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "9f796675913968abd3b702649c0f4f01bbb40896d9bde696c507f95ff2ea1416",
+  "ranked_sha256": "e47b6fe0e87883c28571a13ecdcc9d0dc6e61176629f25fae486831cc960bcf7",
   "source_sha256": "6e69777db72e8fbfea0d3f55b3601908f7a96bdfd10061eda3b1fa252a6c8c2c"
 }
