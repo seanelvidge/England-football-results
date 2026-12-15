@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-13",
-  "matches": 213106,
+  "as_of": "2026-12-14",
+  "matches": 213107,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -17,9 +17,9 @@
   },
   "tiers": {
     "1": {
-      "home_advantage": 0.17376877477684397,
-      "log_draw": -0.2766030970082151,
-      "log_excess_margin": -0.41069291896395044
+      "home_advantage": 0.17504929658294985,
+      "log_draw": -0.2768763507655692,
+      "log_excess_margin": -0.41044415369934356
     },
     "2": {
       "home_advantage": 0.19906026359093076,
@@ -345,9 +345,9 @@
       "tier": 3
     },
     "Hull City": {
-      "skill": 1.099767074337197,
-      "variance": 0.059440570184915435,
-      "date": "2026-12-05",
+      "skill": 1.1667159512133394,
+      "variance": 0.05815831070807723,
+      "date": "2026-12-14",
       "tier": 1
     },
     "Leeds City": {
@@ -381,9 +381,9 @@
       "tier": 4
     },
     "Tottenham Hotspur": {
-      "skill": 1.4395127151985732,
-      "variance": 0.05035378071691978,
-      "date": "2026-12-06",
+      "skill": 1.3851487573823096,
+      "variance": 0.04976909602954918,
+      "date": "2026-12-14",
       "tier": 1
     },
     "Huddersfield Town": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "e47b6fe0e87883c28571a13ecdcc9d0dc6e61176629f25fae486831cc960bcf7",
+  "ranked_sha256": "d387bf53598e1a16416aae772ca61b365a02e6506bbc070e7257a2c3d05b84d1",
   "source_sha256": "6e69777db72e8fbfea0d3f55b3601908f7a96bdfd10061eda3b1fa252a6c8c2c"
 }
