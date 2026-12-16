@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-14",
-  "matches": 213107,
+  "as_of": "2026-12-15",
+  "matches": 213111,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -27,14 +27,14 @@
       "log_excess_margin": -0.5068569768698175
     },
     "3": {
-      "home_advantage": 0.16991268037292578,
-      "log_draw": -0.2822624066400835,
-      "log_excess_margin": -0.4575606365835046
+      "home_advantage": 0.16956776539748367,
+      "log_draw": -0.28205562833451353,
+      "log_excess_margin": -0.45702570691785604
     },
     "4": {
-      "home_advantage": 0.1760651904572112,
-      "log_draw": -0.24348606803426073,
-      "log_excess_margin": -0.4753579677300544
+      "home_advantage": 0.17680128095101397,
+      "log_draw": -0.2437675711521813,
+      "log_excess_margin": -0.47573641124239074
     }
   },
   "teams": {
@@ -105,9 +105,9 @@
       "tier": 2
     },
     "Notts County": {
-      "skill": -0.29532384911680454,
-      "variance": 0.054679561789287345,
-      "date": "2026-12-12",
+      "skill": -0.22080933945448938,
+      "variance": 0.05263804742856713,
+      "date": "2026-12-15",
       "tier": 3
     },
     "Sunderland": {
@@ -201,9 +201,9 @@
       "tier": 2
     },
     "Port Vale": {
-      "skill": -0.49988291266952767,
-      "variance": 0.050264371510321336,
-      "date": "2026-12-12",
+      "skill": -0.5315929264489193,
+      "variance": 0.04911660397560795,
+      "date": "2026-12-15",
       "tier": 4
     },
     "Rotherham Town": {
@@ -279,9 +279,9 @@
       "tier": 3
     },
     "Barnsley": {
-      "skill": -0.5823044650934066,
-      "variance": 0.04643266549735691,
-      "date": "2026-12-12",
+      "skill": -0.5734636392111077,
+      "variance": 0.04579187162658563,
+      "date": "2026-12-15",
       "tier": 3
     },
     "Glossop North End": {
@@ -315,9 +315,9 @@
       "tier": 3
     },
     "Doncaster Rovers": {
-      "skill": -0.43670185126334715,
-      "variance": 0.04829251863004754,
-      "date": "2026-12-12",
+      "skill": -0.39128509547878765,
+      "variance": 0.04743197601186846,
+      "date": "2026-12-15",
       "tier": 3
     },
     "Bristol City": {
@@ -729,9 +729,9 @@
       "tier": 4
     },
     "Colchester United": {
-      "skill": -0.7268156718786731,
-      "variance": 0.04757981304241878,
-      "date": "2026-12-12",
+      "skill": -0.6967062795789951,
+      "variance": 0.046614021161580206,
+      "date": "2026-12-15",
       "tier": 4
     },
     "Workington": {
@@ -741,15 +741,15 @@
       "tier": 4
     },
     "Peterborough United": {
-      "skill": -0.4708665482168187,
-      "variance": 0.047354022990886965,
-      "date": "2026-12-12",
+      "skill": -0.5351724263546179,
+      "variance": 0.04597053525602195,
+      "date": "2026-12-15",
       "tier": 3
     },
     "Oxford United": {
-      "skill": 0.2685934980789942,
-      "variance": 0.052199533710210196,
-      "date": "2026-12-12",
+      "skill": 0.21865395174412472,
+      "variance": 0.05109283678043296,
+      "date": "2026-12-15",
       "tier": 3
     },
     "Cambridge United": {
@@ -837,9 +837,9 @@
       "tier": 4
     },
     "Milton Keynes Dons": {
-      "skill": -0.07298147323369406,
-      "variance": 0.04982987050088099,
-      "date": "2026-12-12",
+      "skill": -0.08229679394873465,
+      "variance": 0.04899954601916034,
+      "date": "2026-12-15",
       "tier": 3
     },
     "Morecambe": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "d387bf53598e1a16416aae772ca61b365a02e6506bbc070e7257a2c3d05b84d1",
+  "ranked_sha256": "206f620acb09e4568c585576af49940da1d33848e5a059cac375b51a3a6b7593",
   "source_sha256": "6e69777db72e8fbfea0d3f55b3601908f7a96bdfd10061eda3b1fa252a6c8c2c"
 }
