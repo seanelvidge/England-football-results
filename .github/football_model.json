@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-15",
-  "matches": 213111,
+  "as_of": "2026-12-17",
+  "matches": 213112,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -32,8 +32,8 @@
       "log_excess_margin": -0.45702570691785604
     },
     "4": {
-      "home_advantage": 0.17680128095101397,
-      "log_draw": -0.2437675711521813,
+      "home_advantage": 0.17683452435197483,
+      "log_draw": -0.2430488785579391,
       "log_excess_margin": -0.47573641124239074
     }
   },
@@ -189,9 +189,9 @@
       "tier": 2
     },
     "Crewe Alexandra": {
-      "skill": -0.6549255892590149,
-      "variance": 0.046772567716946156,
-      "date": "2026-12-12",
+      "skill": -0.6533786593014601,
+      "variance": 0.046404443983779596,
+      "date": "2026-12-17",
       "tier": 4
     },
     "Birmingham City": {
@@ -897,9 +897,9 @@
       "tier": 4
     },
     "Salford City": {
-      "skill": -0.4061590627927505,
-      "variance": 0.04720800213779325,
-      "date": "2026-12-12",
+      "skill": -0.4082147270903725,
+      "variance": 0.04681398090103145,
+      "date": "2026-12-17",
       "tier": 4
     },
     "Harrogate Town": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "206f620acb09e4568c585576af49940da1d33848e5a059cac375b51a3a6b7593",
+  "ranked_sha256": "b553ed1426600764bd413b998b9ce56e16256f81710d98b2b2cc1b7a733067d3",
   "source_sha256": "6e69777db72e8fbfea0d3f55b3601908f7a96bdfd10061eda3b1fa252a6c8c2c"
 }
