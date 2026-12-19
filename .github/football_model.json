@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-17",
-  "matches": 213112,
+  "as_of": "2026-12-18",
+  "matches": 213114,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -22,14 +22,14 @@
       "log_excess_margin": -0.41044415369934356
     },
     "2": {
-      "home_advantage": 0.19906026359093076,
-      "log_draw": -0.2354602005270944,
-      "log_excess_margin": -0.5068569768698175
+      "home_advantage": 0.19999581699687013,
+      "log_draw": -0.2357368570664928,
+      "log_excess_margin": -0.5067009583925546
     },
     "3": {
-      "home_advantage": 0.16956776539748367,
-      "log_draw": -0.28205562833451353,
-      "log_excess_margin": -0.45702570691785604
+      "home_advantage": 0.17019738936747258,
+      "log_draw": -0.28232862204635134,
+      "log_excess_margin": -0.45743001243281206
     },
     "4": {
       "home_advantage": 0.17683452435197483,
@@ -81,9 +81,9 @@
       "tier": 2
     },
     "West Bromwich Albion": {
-      "skill": 0.6012306940844979,
-      "variance": 0.04505523423727124,
-      "date": "2026-12-12",
+      "skill": 0.6361870277115556,
+      "variance": 0.04457601582307322,
+      "date": "2026-12-18",
       "tier": 2
     },
     "Wolverhampton Wanderers": {
@@ -147,9 +147,9 @@
       "tier": 4
     },
     "Sheffield United": {
-      "skill": 0.5373191365909858,
-      "variance": 0.04428733499258547,
-      "date": "2026-12-12",
+      "skill": 0.5006521663627651,
+      "variance": 0.04386549164058958,
+      "date": "2026-12-18",
       "tier": 2
     },
     "Lincoln City": {
@@ -753,9 +753,9 @@
       "tier": 3
     },
     "Cambridge United": {
-      "skill": -0.2340692176687067,
-      "variance": 0.050789553497477095,
-      "date": "2026-12-12",
+      "skill": -0.20692228001203575,
+      "variance": 0.05007019159007858,
+      "date": "2026-12-18",
       "tier": 3
     },
     "Hereford United": {
@@ -867,9 +867,9 @@
       "tier": 3
     },
     "Stevenage": {
-      "skill": -0.14820892595041996,
-      "variance": 0.0484387382990918,
-      "date": "2026-12-12",
+      "skill": -0.1750554312155459,
+      "variance": 0.04789277211298083,
+      "date": "2026-12-18",
       "tier": 3
     },
     "AFC Wimbledon": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "b553ed1426600764bd413b998b9ce56e16256f81710d98b2b2cc1b7a733067d3",
+  "ranked_sha256": "385beebf054e1f963aa8fb832314f26ce7047394badd52697c6cab8f95293e44",
   "source_sha256": "6e69777db72e8fbfea0d3f55b3601908f7a96bdfd10061eda3b1fa252a6c8c2c"
 }
