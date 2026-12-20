@@ -6335,8 +6335,9 @@ Jim McCalliog,Lincoln City,,,CARETAKER,,,UNKNOWN_END,
 Joe Edwards,Plymouth Argyle,,,CARETAKER,Joint caretaker manager,,UNKNOWN_END,
 Marc Bircham,Queens Park Rangers,,,CARETAKER,Joint caretaker,,UNKNOWN_END,
 Steve Gallen,Queens Park Rangers,,,CARETAKER,Joint caretaker,,UNKNOWN_END,
-James Sharp,Reading,,1902,UNKNOWN,Secretary-manager,,ENDED,
-Fred Ford,Swindon Town,,1971-11,UNKNOWN,Manager,,ENDED,
-Horace Walker,Reading,,,UNKNOWN,Player-manager,,UNKNOWN_END,
+James Sharp,Reading,1898-07,1902,PERMANENT,Secretary and General-Manager,,ENDED,Migrated to South Africa in 1902
+Fred Ford,Swindon Town,1969,1971-11,PERMANENT,Manager,,ENDED,
+Horace Walker,Reading,1889,1893,PERMANENT,Player-Manager and Secretary-Manager,,ENDED,Stepped down as player-manager to just be the manager
+Horace Walker,Reading,1893,1896,PERMANENT,Manager,,ENDED,Stepped down as manager just before club became a limited company
 Vincent Hayes,Rochdale,1913,1919,PERMANENT,Manager and Honorary Secretary,,ENDED,
 Reg Taylor,Blackburn Rovers,1936-10-01,1938-04-01,PERMANENT,Manager,,ENDED,
