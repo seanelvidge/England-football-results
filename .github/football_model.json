@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-19",
-  "matches": 213151,
+  "as_of": "2026-12-20",
+  "matches": 213156,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -17,9 +17,9 @@
   },
   "tiers": {
     "1": {
-      "home_advantage": 0.17382568028119538,
-      "log_draw": -0.27706448186160876,
-      "log_excess_margin": -0.4098964354032642
+      "home_advantage": 0.1750797406319768,
+      "log_draw": -0.27701393298127835,
+      "log_excess_margin": -0.4102315175144128
     },
     "2": {
       "home_advantage": 0.19927286248892967,
@@ -32,9 +32,9 @@
       "log_excess_margin": -0.4602000938540802
     },
     "4": {
-      "home_advantage": 0.1798744460794951,
-      "log_draw": -0.24177733248697972,
-      "log_excess_margin": -0.4758652068971363
+      "home_advantage": 0.17905211481247274,
+      "log_draw": -0.24205756794790007,
+      "log_excess_margin": -0.47622574377511334
     }
   },
   "teams": {
@@ -51,9 +51,9 @@
       "tier": 2
     },
     "Everton": {
-      "skill": 1.3757690541660084,
-      "variance": 0.050187992710346435,
-      "date": "2026-12-13",
+      "skill": 1.3544815579769485,
+      "variance": 0.04970403379526085,
+      "date": "2026-12-20",
       "tier": 1
     },
     "Accrington F.C.": {
@@ -111,9 +111,9 @@
       "tier": 3
     },
     "Sunderland": {
-      "skill": 1.1857074023793959,
-      "variance": 0.05095085340581416,
-      "date": "2026-12-13",
+      "skill": 1.1797433691944672,
+      "variance": 0.05068211381672101,
+      "date": "2026-12-20",
       "tier": 1
     },
     "Darwen": {
@@ -129,15 +129,15 @@
       "tier": 3
     },
     "Nottingham Forest": {
-      "skill": 1.434772771156814,
-      "variance": 0.05049792975936476,
-      "date": "2026-12-13",
+      "skill": 1.457138379657957,
+      "variance": 0.04999071608067933,
+      "date": "2026-12-20",
       "tier": 1
     },
     "Manchester United": {
-      "skill": 1.341011480525452,
-      "variance": 0.048791500561677005,
-      "date": "2026-12-13",
+      "skill": 1.3406136982941996,
+      "variance": 0.04880870371344626,
+      "date": "2026-12-20",
       "tier": 1
     },
     "Walsall": {
@@ -225,9 +225,9 @@
       "tier": 1
     },
     "Arsenal": {
-      "skill": 2.117811403280499,
-      "variance": 0.05193769290327287,
-      "date": "2026-12-13",
+      "skill": 2.115989366154811,
+      "variance": 0.05176986102288597,
+      "date": "2026-12-20",
       "tier": 1
     },
     "Newcastle United": {
@@ -519,9 +519,9 @@
       "tier": 4
     },
     "Brighton & Hove Albion": {
-      "skill": 1.7920219767890173,
-      "variance": 0.048710744811172095,
-      "date": "2026-12-13",
+      "skill": 1.827411419233519,
+      "variance": 0.04810528532131759,
+      "date": "2026-12-20",
       "tier": 1
     },
     "Merthyr Town": {
@@ -531,9 +531,9 @@
       "tier": 3
     },
     "Crystal Palace": {
-      "skill": 1.1152799950715353,
-      "variance": 0.049070035879072514,
-      "date": "2026-12-13",
+      "skill": 1.1244699924201365,
+      "variance": 0.048922506605445996,
+      "date": "2026-12-20",
       "tier": 1
     },
     "Millwall": {
@@ -711,9 +711,9 @@
       "tier": 4
     },
     "Ipswich Town": {
-      "skill": 0.8725818766053809,
-      "variance": 0.05501319023950911,
-      "date": "2026-12-12",
+      "skill": 0.8345901568620704,
+      "variance": 0.05401171936105335,
+      "date": "2026-12-20",
       "tier": 1
     },
     "Scunthorpe United": {
@@ -729,9 +729,9 @@
       "tier": 4
     },
     "Colchester United": {
-      "skill": -0.6967062795789951,
-      "variance": 0.046614021161580206,
-      "date": "2026-12-15",
+      "skill": -0.7293568592333042,
+      "variance": 0.04605516918952638,
+      "date": "2026-12-20",
       "tier": 4
     },
     "Workington": {
@@ -885,9 +885,9 @@
       "tier": 4
     },
     "Fleetwood Town": {
-      "skill": -0.6406873841755898,
-      "variance": 0.047058240567691166,
-      "date": "2026-12-12",
+      "skill": -0.6067875587016206,
+      "variance": 0.046962079772796164,
+      "date": "2026-12-20",
       "tier": 4
     },
     "Forest Green Rovers": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "332133ecffd14467950fedd95da058263f967c36e2b906fcb6a547ae595ba17a",
+  "ranked_sha256": "b53133bed819273a00c3e577b4ed3d20cd67bc4a88f82e854aee000758f08452",
   "source_sha256": "6e69777db72e8fbfea0d3f55b3601908f7a96bdfd10061eda3b1fa252a6c8c2c"
 }
