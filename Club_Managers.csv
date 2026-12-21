@@ -5832,7 +5832,7 @@ Séamus Coleman,Everton,2025-01-09,,INTERIM,,,UNKNOWN_END,
 Leighton Baines,Everton,2025-01-09,,INTERIM,,,UNKNOWN_END,
 Graham Potter,West Ham United,2025-01-09,2025-09-27,UNKNOWN,Head Coach,,ENDED,
 David Moyes,Everton,2025-01-11,,UNKNOWN,,,CURRENT,
-Miron Muslić,Plymouth Argyle,2025-01-12,,UNKNOWN,Head Coach,,UNKNOWN_END,
+Miron Muslić,Plymouth Argyle,2025-01-12,2025-05-31,PERMANENT,Head Coach,,ENDED,
 Matt Bloomfield,Luton Town,2025-01-14,2025-10-06,UNKNOWN,,,ENDED,
 Sam Grace,Wycombe Wanderers,2025-01-15,2025-02-03,UNKNOWN,,,ENDED,
 Lewis Young,Dagenham and Redbridge,2025-01-16,2025-05-08,UNKNOWN,,,ENDED,
@@ -6332,9 +6332,8 @@ Matt Taylor,Exeter City,,,PERMANENT,,,UNKNOWN_END,
 Paul Wotton,Kidderminster Harriers,,,UNKNOWN,First team manager,,CURRENT,
 John Pemberton,Kidderminster Harriers,,2019-11-27,UNKNOWN,Manager,,ENDED,
 Jim McCalliog,Lincoln City,,,CARETAKER,,,UNKNOWN_END,
-Joe Edwards,Plymouth Argyle,,,CARETAKER,Joint caretaker manager,,UNKNOWN_END,
-Marc Bircham,Queens Park Rangers,,,CARETAKER,Joint caretaker,,UNKNOWN_END,
-Steve Gallen,Queens Park Rangers,,,CARETAKER,Joint caretaker,,UNKNOWN_END,
+Joe Edwards,Plymouth Argyle,2024-12-31,2025-01-12,CARETAKER,Joint Caretaker Manager,,ENDED,Joint with Kevin Nacekivell
+Kevin Nacekivell,Plymouth Argyle,2024-12-31,2025-01-12,CARETAKER,Joint Caretaker Manager,,ENDED,Joint with Joe Edwards
 James Sharp,Reading,1898-07,1902,PERMANENT,Secretary and General-Manager,,ENDED,Migrated to South Africa in 1902
 Fred Ford,Swindon Town,1969,1971-11,PERMANENT,Manager,,ENDED,
 Horace Walker,Reading,1889,1893,PERMANENT,Player-Manager and Secretary-Manager,,ENDED,Stepped down as player-manager to just be the manager
