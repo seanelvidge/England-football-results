@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-20",
-  "matches": 213156,
+  "as_of": "2026-12-21",
+  "matches": 213157,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -17,9 +17,9 @@
   },
   "tiers": {
     "1": {
-      "home_advantage": 0.1750797406319768,
-      "log_draw": -0.27701393298127835,
-      "log_excess_margin": -0.4102315175144128
+      "home_advantage": 0.17383675180647176,
+      "log_draw": -0.2772879392345722,
+      "log_excess_margin": -0.4099963719270034
     },
     "2": {
       "home_advantage": 0.19927286248892967,
@@ -93,9 +93,9 @@
       "tier": 2
     },
     "Aston Villa": {
-      "skill": 1.651653620471126,
-      "variance": 0.05019880893720029,
-      "date": "2026-12-13",
+      "skill": 1.7041368632537097,
+      "variance": 0.049601810907049126,
+      "date": "2026-12-21",
       "tier": 1
     },
     "Blackburn Rovers": {
@@ -357,9 +357,9 @@
       "tier": 2
     },
     "Chelsea": {
-      "skill": 1.5588950091110425,
-      "variance": 0.0485898922455828,
-      "date": "2026-12-12",
+      "skill": 1.506634338358791,
+      "variance": 0.04829028197971046,
+      "date": "2026-12-21",
       "tier": 1
     },
     "Fulham": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "b53133bed819273a00c3e577b4ed3d20cd67bc4a88f82e854aee000758f08452",
+  "ranked_sha256": "f597cae813e182296b0c46fd36486d9b3cf612c73b6783e81d9f2e041f0ae1e9",
   "source_sha256": "6e69777db72e8fbfea0d3f55b3601908f7a96bdfd10061eda3b1fa252a6c8c2c"
 }
