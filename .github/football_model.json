@@ -1,7 +1,7 @@
 {
   "model_version": "davidson-margin-v3",
-  "as_of": "2026-12-21",
-  "matches": 213157,
+  "as_of": "2026-12-22",
+  "matches": 213158,
   "beta": 0.9,
   "weekly_rho": 0.995,
   "weekly_process_variance": 0.0017,
@@ -27,8 +27,8 @@
       "log_excess_margin": -0.5070989226347811
     },
     "3": {
-      "home_advantage": 0.16750339465442654,
-      "log_draw": -0.28222771588061846,
+      "home_advantage": 0.16740595300853395,
+      "log_draw": -0.28149973266359973,
       "log_excess_margin": -0.4602000938540802
     },
     "4": {
@@ -339,9 +339,9 @@
       "tier": 3
     },
     "Leyton Orient": {
-      "skill": -0.1794436561513558,
-      "variance": 0.047334994744335286,
-      "date": "2026-12-19",
+      "skill": -0.17572633689968659,
+      "variance": 0.04659983110272058,
+      "date": "2026-12-22",
       "tier": 3
     },
     "Hull City": {
@@ -699,9 +699,9 @@
       "tier": 4
     },
     "Mansfield Town": {
-      "skill": -0.21601526780774707,
-      "variance": 0.0472966444047434,
-      "date": "2026-12-19",
+      "skill": -0.22016834499742308,
+      "variance": 0.04656365949213675,
+      "date": "2026-12-22",
       "tier": 3
     },
     "Aldershot": {
@@ -921,6 +921,6 @@
       "tier": 3
     }
   },
-  "ranked_sha256": "f597cae813e182296b0c46fd36486d9b3cf612c73b6783e81d9f2e041f0ae1e9",
+  "ranked_sha256": "54a424653786a7588daf49a4fa961251031cade5eda7c94c4f884dc257a91bbe",
   "source_sha256": "6e69777db72e8fbfea0d3f55b3601908f7a96bdfd10061eda3b1fa252a6c8c2c"
 }
